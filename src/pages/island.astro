@@ -76,7 +76,7 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
 ---
 
 <Layout
-  title="3D 微縮星球群島｜醫學筆島群 × 讀書筆記島群 - 黃冠智醫師"
+  title="3D 微縮星球群島｜醫學群島 × 讀書筆記島群 - 黃冠智醫師"
   meta_title="3D 微縮星球群島｜人體健康微縮群島 × 知識宇宙 - 黃冠智醫師"
   description="走進黃冠智醫師的 3D 微縮星球群島：完整收錄人體醫學六大領域與經典思想名著全文章與章節。"
   fullWidth={true}
@@ -108,103 +108,118 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
       <div id="canvasMount" class="canvas-mount"></div>
     </div>
 
-    <!-- 頂部浮動 HUD 控制列 -->
+    <!-- 頂部浮動 HUD 控制列 (精簡 3 區：標題 / 群島切換 / 場景與清單) -->
     <header class="island-hud" id="islandHud">
       <div class="hud-brand">
         <div class="hud-icon">🌍</div>
         <div class="hud-titles">
           <h1 class="hud-main-title">3D 微縮星球群島</h1>
-          <span class="hud-badge">雙群島 24 島 · 渡船往來 · 272 篇全收錄</span>
+          <span class="hud-badge">24 座知識島 · 272 篇文章</span>
         </div>
       </div>
 
       <!-- 星系切換鈕 -->
       <div class="hud-realm-tabs">
         <button class="realm-pill active" data-realm="all">
-          <span class="dot all"></span>全部群島 (24)
+          <span class="dot all"></span>全部 (24)
         </button>
         <button class="realm-pill" data-realm="health">
-          <span class="dot health"></span>🏥 醫學筆島群 (16)
+          <span class="dot health"></span>🏥 醫學群島 (16)
         </button>
         <button class="realm-pill" data-realm="wisdom">
-          <span class="dot wisdom"></span>📚 讀書筆記島群 (8)
+          <span class="dot wisdom"></span>📚 讀書群島 (8)
         </button>
       </div>
 
-      <!-- 時序光影與輔助開關 -->
+      <!-- 精簡控制區：場景設定彈窗 + 群島清單 -->
       <div class="hud-controls">
-        <button class="hud-action-btn" id="dayNightQuickToggle" title="點擊切換「☀️ 白天 / 🌙 夜晚」中世紀點燈模式">
-          <span id="dayNightIcon">☀️</span>
-          <span class="btn-text" id="dayNightText">白天</span>
-        </button>
-
-        <div class="hud-divider"></div>
-
-        <div class="time-presets" title="調整星球時序光照">
-          <button class="time-btn" data-time="dawn" title="晨曦 (06:00)">🌅</button>
-          <button class="time-btn active" data-time="noon" title="正午 (12:00)">☀️</button>
-          <button class="time-btn" data-time="dusk" title="暮霞 (18:00)">🌇</button>
-          <button class="time-btn" data-time="night" title="星夜 (21:00)">🌌</button>
-        </div>
-
-        <div class="hud-divider"></div>
-
-        <button class="hud-action-btn active" id="toggleLabelsBtn" title="切換島嶼懸浮標籤">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-          <span class="btn-text">標籤</span>
-        </button>
-
-        <button class="hud-action-btn active" id="toggleWalkersBtn" title="切換漫遊微型小人">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="5" r="3"></circle><path d="m9 20 3-6 3 6"></path><path d="m6 8 6 2 6-2"></path><path d="M12 10v4"></path></svg>
-          <span class="btn-text">漫步</span>
-        </button>
-
-        <button class="hud-action-btn active" id="toggleFlowsBtn" title="切換跨領域能量流動光索">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-          <span class="btn-text">光流</span>
-        </button>
-
-        <button class="hud-action-btn" id="resetCamBtn" title="恢復全景俯瞰視角">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><path d="m10 15 5-3-5-3v6z"></path></svg>
-          <span class="btn-text">全景</span>
-        </button>
-
-        <button class="hud-action-btn" id="summonDragonBtn" title="切換「🐉 騎乘飛龍視角」並噴出黃金烈焰！" style="border-color: #fca5a5; background: #fef2f2; color: #b91c1c;">
-          <span>🐉</span>
-          <span class="btn-text" id="dragonBtnText">騎龍</span>
-        </button>
-
-        <button class="hud-action-btn" id="summonTurtleBtn" title="切換「🐢 聖劍大海龜視角」在海峽乘風破浪！" style="border-color: #6ee7b7; background: #ecfdf5; color: #047857;">
-          <span>🐢</span>
-          <span class="btn-text" id="turtleBtnText">騎龜</span>
-        </button>
-
-        <!-- 奇幻天氣按鈕與快捷選單 -->
-        <div class="weather-btn-wrapper" id="weatherBtnWrapper">
-          <button class="hud-action-btn" id="weatherMagicBtn" title="奇幻天氣切換：晴朗 · 櫻花 · 夕陽 · 秋楓 · 飄雪 · 極光 · 流星" style="border-color: #c4b5fd; background: #f5f3ff; color: #5b21b6;">
-            <span id="weatherBtnIcon">✨</span>
-            <span class="btn-text" id="weatherBtnText">天氣</span>
+        <div class="scene-settings-wrapper" id="sceneSettingsWrapper">
+          <button class="hud-action-btn" id="sceneSettingsBtn" type="button" aria-expanded="false" title="場景光影、天氣、顯示與坐騎設定">
+            <span>⚙️</span>
+            <span class="btn-text">場景</span>
           </button>
-          <div class="weather-dropdown-menu" id="weatherDropdownMenu">
-            <button class="weather-opt-btn active" data-weather="clear"><span>☀️</span> 晴朗清爽</button>
-            <button class="weather-opt-btn" data-weather="sakura"><span>🌸</span> 春日櫻花雨</button>
-            <button class="weather-opt-btn" data-weather="sunset"><span>🌅</span> 魔幻黃金夕陽</button>
-            <button class="weather-opt-btn" data-weather="leaves"><span>🍁</span> 秋楓落下</button>
-            <button class="weather-opt-btn" data-weather="snow"><span>❄️</span> 冬日初雪</button>
-            <button class="weather-opt-btn" data-weather="aurora"><span>🌌</span> 極光螢火</button>
-            <button class="weather-opt-btn" data-weather="meteor"><span>🌠</span> 許願流星雨</button>
+
+          <div class="scene-settings-popover" id="sceneSettingsPopover" role="dialog" aria-label="場景設定">
+            <!-- 1. 日夜與時段 -->
+            <div class="scene-section">
+              <div class="scene-section-header">
+                <span class="scene-section-title">日夜與時段</span>
+                <button class="hud-action-btn scene-compact-btn" id="dayNightQuickToggle" type="button" title="點擊切換「☀️ 白天 / 🌙 夜晚」中世紀點燈模式">
+                  <span id="dayNightIcon">☀️</span>
+                  <span class="btn-text" id="dayNightText">白天</span>
+                </button>
+              </div>
+              <div class="time-presets" title="調整星球時序光照">
+                <button class="time-btn" data-time="dawn" title="晨曦 (06:00)">🌅 晨曦</button>
+                <button class="time-btn active" data-time="noon" title="正午 (12:00)">☀️ 正午</button>
+                <button class="time-btn" data-time="dusk" title="暮霞 (18:00)">🌇 暮霞</button>
+                <button class="time-btn" data-time="night" title="星夜 (21:00)">🌌 星夜</button>
+              </div>
+            </div>
+
+            <!-- 2. 奇幻天氣 -->
+            <div class="scene-section">
+              <div class="scene-section-header">
+                <span class="scene-section-title">奇幻天氣</span>
+                <button class="hud-action-btn scene-compact-btn" id="weatherMagicBtn" type="button" title="循環切換奇幻天氣" style="border-color: #c4b5fd; background: #f5f3ff; color: #5b21b6;">
+                  <span id="weatherBtnIcon">✨</span>
+                  <span class="btn-text" id="weatherBtnText">天氣</span>
+                </button>
+              </div>
+              <div class="weather-popover-grid" id="weatherDropdownMenu">
+                <button class="weather-opt-btn active" data-weather="clear"><span>☀️</span> 晴朗清爽</button>
+                <button class="weather-opt-btn" data-weather="sakura"><span>🌸</span> 春日櫻花雨</button>
+                <button class="weather-opt-btn" data-weather="sunset"><span>🌅</span> 魔幻黃金夕陽</button>
+                <button class="weather-opt-btn" data-weather="leaves"><span>🍁</span> 秋楓落下</button>
+                <button class="weather-opt-btn" data-weather="snow"><span>❄️</span> 冬日初雪</button>
+                <button class="weather-opt-btn" data-weather="aurora"><span>🌌</span> 極光螢火</button>
+                <button class="weather-opt-btn" data-weather="meteor"><span>🌠</span> 許願流星雨</button>
+              </div>
+            </div>
+
+            <!-- 3. 畫面與音效 -->
+            <div class="scene-section">
+              <div class="scene-section-header">
+                <span class="scene-section-title">畫面與音效</span>
+              </div>
+              <div class="scene-grid-2">
+                <button class="hud-action-btn active" id="toggleLabelsBtn" type="button" title="切換島嶼懸浮標籤">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                  <span class="btn-text">標籤</span>
+                </button>
+                <button class="hud-action-btn active" id="toggleWalkersBtn" type="button" title="切換漫遊微型小人">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="5" r="3"></circle><path d="m9 20 3-6 3 6"></path><path d="m6 8 6 2 6-2"></path><path d="M12 10v4"></path></svg>
+                  <span class="btn-text">漫步</span>
+                </button>
+                <button class="hud-action-btn active" id="toggleFlowsBtn" type="button" title="切換跨領域能量流動光索">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                  <span class="btn-text">光流</span>
+                </button>
+                <button class="hud-action-btn active" id="toggleSoundBtn" type="button" title="開啟/關閉 3D 小島互動音效 (巨龍咆哮、貓狗叫聲、寶箱金幣、渡輪汽笛)">
+                  <span id="soundBtnIcon">🔊</span>
+                  <span class="btn-text" id="soundBtnText">音效</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. 奇幻坐騎 -->
+            <div class="scene-section">
+              <div class="scene-section-header">
+                <span class="scene-section-title">奇幻坐騎</span>
+              </div>
+              <div class="scene-grid-2">
+                <button class="hud-action-btn" id="summonDragonBtn" type="button" title="切換「🐉 騎乘飛龍視角」並噴出黃金烈焰！" style="border-color: #fca5a5; background: #fef2f2; color: #b91c1c;">
+                  <span>🐉</span>
+                  <span class="btn-text" id="dragonBtnText">騎龍</span>
+                </button>
+                <button class="hud-action-btn" id="summonTurtleBtn" type="button" title="切換「🐢 聖劍大海龜視角」在海峽乘風破浪！" style="border-color: #6ee7b7; background: #ecfdf5; color: #047857;">
+                  <span>🐢</span>
+                  <span class="btn-text" id="turtleBtnText">騎龜</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-
-        <button class="hud-action-btn active" id="toggleSoundBtn" title="開啟/關閉 3D 小島互動音效 (巨龍咆哮、貓狗叫聲、寶箱金幣、渡輪汽笛)">
-          <span id="soundBtnIcon">🔊</span>
-          <span class="btn-text" id="soundBtnText">音效</span>
-        </button>
-
-        <button class="hud-action-btn" id="birdViewBtn" title="鳥瞰：升空俯視環湖群山，並緩慢環繞">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-          <span class="btn-text">鳥瞰</span>
-        </button>
 
         <button class="hud-action-btn btn-nav-toggle" id="toggleSidebarBtn" title="展開/收合群島清單">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
@@ -277,7 +292,7 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
         <!-- 區塊 1: 人體健康微縮群島 -->
         <div class="realm-group" data-realm-group="health">
           <div class="realm-group-title">
-            <span class="realm-badge health">🏥 醫學筆島群</span>
+            <span class="realm-badge health">🏥 醫學筆記島群</span>
             <span class="realm-stat" id="healthTotalStat">6 座島嶼</span>
           </div>
           <div class="realm-items" id="healthItems"></div>
@@ -310,6 +325,18 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
       <button class="dragon-float-exit-btn" id="dragonFloatExitBtn" type="button">
         <span id="floatExitIcon">⏬</span>
         <span id="floatExitText">結束騎乘</span>
+      </button>
+    </div>
+
+    <!-- 右下角：視角快速操作浮動列 -->
+    <div class="camera-float-dock" id="cameraFloatDock">
+      <button class="hud-action-btn" id="resetCamBtn" type="button" title="恢復全景俯瞰視角">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><path d="m10 15 5-3-5-3v6z"></path></svg>
+        <span class="btn-text">全景</span>
+      </button>
+      <button class="hud-action-btn" id="birdViewBtn" type="button" title="鳥瞰：升空俯視環湖群山，並緩慢環繞">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span class="btn-text">鳥瞰</span>
       </button>
     </div>
 
@@ -419,14 +446,15 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
   .island-hud {
     position: absolute;
     top: 14px;
-    left: 16px;
-    right: 16px;
-    z-index: 30;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1040px, calc(100vw - 32px));
+    z-index: 40;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 8px 18px;
+    padding: 8px 16px;
     background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -525,31 +553,38 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
   }
 
   .time-presets {
-    display: flex;
-    background: rgba(235, 245, 249, 0.85);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: rgba(235, 245, 249, 0.9);
     padding: 3px;
-    border-radius: 9999px;
-    gap: 2px;
+    border-radius: 12px;
+    gap: 3px;
+    width: 100%;
   }
 
   .time-btn {
     border: none;
     background: transparent;
-    padding: 4px 8px;
-    border-radius: 9999px;
-    font-size: 0.9rem;
+    padding: 5px 4px;
+    border-radius: 9px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #4a6b7c;
     cursor: pointer;
+    white-space: nowrap;
+    text-align: center;
     transition: all 0.15s ease;
   }
 
   .time-btn:hover {
-    background: rgba(255, 255, 255, 0.8);
-    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.85);
+    color: #1e3a4c;
   }
 
   .time-btn.active {
     background: #ffffff;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    color: #1e3a4c;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
   }
 
   .hud-divider {
@@ -592,6 +627,112 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
     border-color: #f59e0b;
     color: #fbbf24;
     box-shadow: 0 0 14px rgba(245, 158, 11, 0.4);
+  }
+
+  /* ════════════ 場景設定彈出選單 & 右下視角懸浮列 ════════════ */
+  .scene-settings-wrapper {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .scene-settings-popover {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 310px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 150px);
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1.5px solid rgba(255, 255, 255, 0.98);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: 0 20px 48px rgba(28, 59, 74, 0.22), 0 4px 12px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px) scale(0.97);
+    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s ease;
+  }
+
+  .scene-settings-popover.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+
+  .scene-section {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e7f0f4;
+  }
+
+  .scene-section:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .scene-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .scene-section-title {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #597d91;
+    letter-spacing: 0.04em;
+  }
+
+  .scene-compact-btn {
+    padding: 3px 9px;
+    font-size: 0.75rem;
+  }
+
+  .scene-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .scene-grid-2 .hud-action-btn {
+    justify-content: center;
+    width: 100%;
+    padding: 6px 10px;
+  }
+
+  .camera-float-dock {
+    position: absolute;
+    bottom: 18px;
+    right: 20px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 9999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 24px rgba(44, 83, 100, 0.14);
+    pointer-events: auto;
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .island-app-root.sidebar-open .camera-float-dock {
+    right: 354px;
   }
 
   /* ════════════ 左側：島嶼全文章探索抽屜 ════════════ */
@@ -1251,15 +1392,17 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
     transform: translateX(-50%) translateY(0);
   }
 
-  /* 隱藏標籤狀態與巨龍防遮擋透明狀態 */
+  /* 隱藏標籤狀態、遠景降噪隐藏與巨龍防遮擋透明狀態 */
   .island-3d-badge.labels-hidden,
   .island-3d-badge.dragon-occluded,
   .ferry-label.labels-hidden,
   .ferry-label.dragon-occluded,
   .ferry-label.ride-hidden,
+  .ferry-label.zoom-hidden,
   .animal-mini-pill.labels-hidden,
   .animal-mini-pill.dragon-occluded,
-  .animal-mini-pill.ride-hidden {
+  .animal-mini-pill.ride-hidden,
+  .animal-mini-pill.zoom-hidden {
     opacity: 0 !important;
     pointer-events: none !important;
   }
@@ -1313,61 +1456,42 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
   .viewport-container.bird-mode .badge-pins-count,
   .viewport-container.bird-mode .badge-arrow { display: none; }
 
-  /* 騎乘飛龍模式專屬：底部中央醒目「下龍 / 噴火」懸浮控制列 */  /* 天氣切換快捷選單 */
-  .weather-btn-wrapper {
-    position: relative;
-    display: inline-flex;
-  }
-  .weather-dropdown-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    min-width: 165px;
-    background: rgba(15, 23, 42, 0.94);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(196, 181, 253, 0.4);
-    border-radius: 14px;
-    padding: 6px;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    z-index: 1000;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-8px) scale(0.96);
-    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .weather-btn-wrapper:hover .weather-dropdown-menu,
-  .weather-dropdown-menu.show {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0) scale(1);
+  /* 天氣切換快捷選單 (收斂於場景設定彈窗內) */
+  .weather-popover-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
   }
   .weather-opt-btn {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 7px 12px;
-    background: transparent;
-    border: none;
-    border-radius: 8px;
-    color: #cbd5e1;
-    font-size: 0.82rem;
+    gap: 6px;
+    padding: 6px 9px;
+    background: #f5f9fb;
+    border: 1px solid #e1eff5;
+    border-radius: 10px;
+    color: #355364;
+    font-size: 0.78rem;
     font-weight: 700;
     cursor: pointer;
     text-align: left;
     transition: all 0.16s ease;
   }
+  .weather-opt-btn:first-child {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
   .weather-opt-btn:hover {
-    background: rgba(139, 92, 246, 0.25);
-    color: #f8fafc;
+    background: #ede9fe;
+    border-color: #c4b5fd;
+    color: #4c1d95;
   }
   .weather-opt-btn.active {
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(99, 102, 241, 0.35));
-    color: #fef08a;
+    background: linear-gradient(135deg, #ede9fe, #e0e7ff);
+    border-color: #8b5cf6;
+    color: #4c1d95;
     font-weight: 800;
+    box-shadow: 0 2px 6px rgba(139, 92, 246, 0.18);
   }
 
   /* 頂部沉浸電影級提示條 */
@@ -1412,7 +1536,8 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
   }
   .is-riding-mount .island-nav-sidebar,
   .is-riding-mount .island-detail-drawer,
-  .is-riding-mount .island-floating-tips {
+  .is-riding-mount .island-floating-tips,
+  .is-riding-mount .camera-float-dock {
     opacity: 0 !important;
     pointer-events: none !important;
     transform: translateY(20px);
@@ -1480,41 +1605,45 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
 
   /* 響應式調整 */
   @media (max-width: 900px) {
-    .hud-realm-tabs {
-      display: none;
-    }
-    .hud-badge,
-    .time-presets,
-    .hud-divider,
-    #toggleWalkersBtn,
-    #toggleFlowsBtn {
-      display: none;
-    }
-    .hud-titles {
+    .hud-realm-tabs,
+    .hud-badge {
       display: none;
     }
     .island-hud {
       top: 10px;
       left: 8px;
       right: 8px;
-      padding: 6px 10px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      width: auto;
+      transform: none;
+      padding: 6px 12px;
       gap: 6px;
     }
-    .island-hud::-webkit-scrollbar {
-      display: none;
+    .hud-main-title {
+      font-size: 0.92rem;
     }
     .hud-controls {
-      gap: 5px;
+      gap: 6px;
     }
     .hud-action-btn {
-      padding: 5px 9px;
-      font-size: 0.74rem;
+      padding: 5px 10px;
+      font-size: 0.76rem;
     }
     .hud-action-btn .btn-text {
       display: inline;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
+    }
+    .scene-settings-popover {
+      width: min(310px, calc(100vw - 20px));
+      right: -4px;
+      max-height: 70vh;
+    }
+    .camera-float-dock {
+      bottom: 14px;
+      right: 12px;
+      padding: 4px;
+    }
+    .island-app-root.sidebar-open .camera-float-dock {
+      right: 12px;
     }
     .island-detail-drawer {
       width: calc(100vw - 20px);
@@ -2210,6 +2339,7 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
   let dirLight, hemiLight, ambientLight;
   let activeIsland = null;
   let showLabels = true;
+  let hoveredSecondaryBadge = null;
   let showWalkers = true;
   let showFlows = true;
 
@@ -5394,6 +5524,7 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
   // 9-2. 渡船：兩座群島之間隔著海峽、不架橋，改搭船往返
   // ══════════════════════════════════════════════════════════════════════
   const ferries = [];
+  const ferryPiers = [];
   // 六角島中心的平面座標 (與 hexToPlanet 同一套公式)
   function hexFlat(q, r, realm) {
     return {
@@ -5469,6 +5600,7 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
         harborLampGroup.add(lampPole, lampArm, lamp, pierGroundPool);
         pier.add(harborLampGroup);
         scene.add(pier);
+        ferryPiers.push(pier);
 
         // 碼頭標示 (HTML 浮動標籤，極簡純文字)
         const label = document.createElement('div');
@@ -5487,12 +5619,13 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
         pier.add(labelObj);
         badgeObjects.push(label);
 
-        pier.userData = { isPier: true, ferryIndex: ri, isWobbleable: true };
+        pier.userData = { isPier: true, ferryIndex: ri, isWobbleable: true, _badgeEl: label };
         pier.traverse(c => {
           c.userData.isPier = true;
           c.userData.ferryIndex = ri;
           c.userData.parentWobble = pier;
           c.userData.isWobbleable = true;
+          c.userData._badgeEl = label;
         });
 
         // 渡船停靠點 (碼頭末端再往海面 0.9)
@@ -6262,6 +6395,10 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
       pill._css2dObj = pillObj;
       pill._badgeKind = 'animal';
       creatureMesh.add(pillObj);
+      creatureMesh.userData._badgeEl = pill;
+      creatureMesh.traverse(c => {
+        if (c.userData) c.userData._badgeEl = pill;
+      });
       badgeObjects.push(pill);
     }
   }
@@ -6690,6 +6827,10 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
     dragonBadge._css2dObj = dragonLabelObj;
     dragonBadge._badgeKind = 'dragon';
     dragonGroup.add(dragonLabelObj);
+    dragonGroup.userData._badgeEl = dragonBadge;
+    dragonGroup.traverse(c => {
+      if (c.userData) c.userData._badgeEl = dragonBadge;
+    });
     badgeObjects.push(dragonBadge);
 
     scene.add(dragonGroup);
@@ -7184,6 +7325,10 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
     turtleBadge._css2dObj = turtleLabelObj;
     turtleBadge._badgeKind = 'turtle';
     giantTurtleGroup.add(turtleLabelObj);
+    giantTurtleGroup.userData._badgeEl = turtleBadge;
+    giantTurtleGroup.traverse(c => {
+      if (c.userData) c.userData._badgeEl = turtleBadge;
+    });
     badgeObjects.push(turtleBadge);
 
     scene.add(giantTurtleGroup);
@@ -7558,12 +7703,13 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
       chestGroup.add(badgeObj);
       badgeObjects.push(badge);
 
-      root.userData = { isTreasureChest: true, chestIndex: idx, isWobbleable: true };
+      root.userData = { isTreasureChest: true, chestIndex: idx, isWobbleable: true, _badgeEl: badge };
       root.traverse(c => {
         c.userData.isTreasureChest = true;
         c.userData.chestIndex = idx;
         c.userData.parentWobble = chestGroup;
         c.userData.isWobbleable = true;
+        c.userData._badgeEl = badge;
       });
 
       scene.add(root);
@@ -8412,12 +8558,19 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
       container._startTime = Date.now();
     });
 
-    // 滑鼠移動經過 (Hover Jelly Effect 撥動世界物理反饋)
+    // 滑鼠移動經過 (Hover Jelly Effect 撥動世界物理反饋 + 次要標籤懸浮顯現)
     // 嚴格節流 ~35ms 確保 60 FPS
     container.addEventListener('pointermove', (e) => {
       const now = Date.now();
       if (now - lastHoverTime < 35) return;
       lastHoverTime = now;
+
+      const hoveredBadgeEl = e.target && e.target.closest ? e.target.closest('.ferry-label, .animal-mini-pill') : null;
+      if (hoveredBadgeEl && !hoveredBadgeEl.classList.contains('zoom-hidden')) {
+        hoveredSecondaryBadge = hoveredBadgeEl;
+        container.style.cursor = 'pointer';
+        return;
+      }
 
       const rect = renderer.domElement.getBoundingClientRect();
       mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -8429,6 +8582,7 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
       if (dragonGroup) checkList.push(dragonGroup);
       if (giantTurtleGroup) checkList.push(giantTurtleGroup);
       if (treasureChests && treasureChests.length > 0) checkList.push(...treasureChests.map(tc => tc.root));
+      if (ferryPiers && ferryPiers.length > 0) checkList.push(...ferryPiers);
       if (faunaGroup && faunaGroup.children.length > 0) checkList.push(faunaGroup);
       if (islandsGroup && islandsGroup.children.length > 0) checkList.push(islandsGroup);
       if (ferries && ferries.length > 0) checkList.push(...ferries);
@@ -8437,12 +8591,16 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
       const intersects = raycaster.intersectObjects(checkList, true);
 
       let isHoverInteractive = false;
+      let nextHoverBadge = null;
       if (intersects.length > 0) {
         let cur = intersects[0].object;
         let wobbleObj = null;
 
         while (cur && cur !== scene) {
           if (cur.userData) {
+            if (!nextHoverBadge && cur.userData._badgeEl) {
+              nextHoverBadge = cur.userData._badgeEl;
+            }
             if (cur.userData.isAnimal) {
               wobbleObj = cur.userData.parentCreature || cur;
               isHoverInteractive = true;
@@ -8465,12 +8623,20 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
           cur = cur.parent;
         }
 
+        if (!nextHoverBadge && wobbleObj && wobbleObj.userData && wobbleObj.userData._badgeEl) {
+          nextHoverBadge = wobbleObj.userData._badgeEl;
+        }
         if (wobbleObj) {
           triggerJellyWobble(wobbleObj);
         }
       }
 
+      hoveredSecondaryBadge = nextHoverBadge;
       container.style.cursor = isHoverInteractive ? 'pointer' : 'default';
+    });
+
+    container.addEventListener('pointerleave', () => {
+      hoveredSecondaryBadge = null;
     });
 
     // 短按點擊 (pointerdown + pointerup 位移 <= 5px 且時間 < 500ms)
@@ -8768,7 +8934,33 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
       });
     });
 
-    // 🌙/☀️ 日夜平滑切換快捷鈕 (HUD 右上角)
+    // ⚙️ 場景設定彈窗切換
+    const sceneSettingsWrapper = document.getElementById('sceneSettingsWrapper');
+    const sceneSettingsBtn = document.getElementById('sceneSettingsBtn');
+    const sceneSettingsPopover = document.getElementById('sceneSettingsPopover');
+    function closeSceneSettingsPopover() {
+      if (sceneSettingsPopover) sceneSettingsPopover.classList.remove('open');
+      if (sceneSettingsBtn) {
+        sceneSettingsBtn.classList.remove('active');
+        sceneSettingsBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+    if (sceneSettingsBtn && sceneSettingsPopover) {
+      sceneSettingsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextOpen = !sceneSettingsPopover.classList.contains('open');
+        sceneSettingsPopover.classList.toggle('open', nextOpen);
+        sceneSettingsBtn.classList.toggle('active', nextOpen);
+        sceneSettingsBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (sceneSettingsWrapper && !sceneSettingsWrapper.contains(e.target)) {
+          closeSceneSettingsPopover();
+        }
+      });
+    }
+
+    // 🌙/☀️ 日夜平滑切換快捷鈕
     const dayNightQuickToggle = document.getElementById('dayNightQuickToggle');
     if (dayNightQuickToggle) {
       dayNightQuickToggle.addEventListener('click', () => {
@@ -8780,12 +8972,14 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
     const summonDragonBtn = document.getElementById('summonDragonBtn');
     if (summonDragonBtn) {
       summonDragonBtn.addEventListener('click', () => {
+        closeSceneSettingsPopover();
         toggleDragonRideMode();
       });
     }
     const summonTurtleBtn = document.getElementById('summonTurtleBtn');
     if (summonTurtleBtn) {
       summonTurtleBtn.addEventListener('click', () => {
+        closeSceneSettingsPopover();
         toggleTurtleRideMode();
       });
     }
@@ -8880,9 +9074,11 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
     controls.addEventListener('start', () => { if (isBirdView) controls.autoRotate = false; });
 
     // 側邊欄切換
+    const appRoot = document.getElementById('islandApp');
     const sidebar = document.getElementById('islandNavSidebar');
     const toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
     toggleSidebarBtn.addEventListener('click', () => {
+      closeSceneSettingsPopover();
       if (window.innerWidth <= 900) {
         sidebar.classList.toggle('open-mobile');
         toggleSidebarBtn.classList.toggle('active', sidebar.classList.contains('open-mobile'));
@@ -8891,7 +9087,9 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
         }
       } else {
         sidebar.classList.toggle('collapsed');
-        toggleSidebarBtn.classList.toggle('active', !sidebar.classList.contains('collapsed'));
+        const isSidebarOpen = !sidebar.classList.contains('collapsed');
+        toggleSidebarBtn.classList.toggle('active', isSidebarOpen);
+        if (appRoot) appRoot.classList.toggle('sidebar-open', isSidebarOpen);
       }
     });
 
@@ -8915,9 +9113,10 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
       renderDrawerArticles(query);
     });
 
-    // 鍵盤 Esc 關閉抽屜
+    // 鍵盤 Esc 關閉抽屜與場景設定彈窗
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        closeSceneSettingsPopover();
         closeDetailCard();
       }
     });
@@ -9138,18 +9337,24 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
     const W = container.clientWidth || window.innerWidth;
     const H = container.clientHeight || window.innerHeight;
     const inRide = isDragonRideMode || isTurtleRideMode;
+    const camDist = camera.position.distanceTo(controls.target);
+    const showSecondaryByZoom = camDist < 42;
 
-    // 1. 騎乘飛龍或大海龜時，徹底隱藏坐騎自身頭頂名牌與次要小標籤
+    // 1. 騎乘時隱藏坐騎自身名牌；一般視角下僅於拉近或滑鼠懸停時顯示次要名牌
     if (dragonData && dragonData.dragonBadge) {
+      const showDragonBadge = !inRide && showLabels && (showSecondaryByZoom || hoveredSecondaryBadge === dragonData.dragonBadge);
       dragonData.dragonBadge.classList.toggle('ride-hidden', inRide);
+      dragonData.dragonBadge.classList.toggle('zoom-hidden', !showDragonBadge);
       if (dragonData.dragonLabelObj) {
-        dragonData.dragonLabelObj.visible = !inRide && showLabels;
+        dragonData.dragonLabelObj.visible = showDragonBadge;
       }
     }
     if (giantTurtleData && giantTurtleData.turtleBadge) {
+      const showTurtleBadge = !inRide && showLabels && (showSecondaryByZoom || hoveredSecondaryBadge === giantTurtleData.turtleBadge);
       giantTurtleData.turtleBadge.classList.toggle('ride-hidden', inRide);
+      giantTurtleData.turtleBadge.classList.toggle('zoom-hidden', !showTurtleBadge);
       if (giantTurtleData.turtleLabelObj) {
-        giantTurtleData.turtleLabelObj.visible = !inRide && showLabels;
+        giantTurtleData.turtleLabelObj.visible = showTurtleBadge;
       }
     }
 
@@ -9180,16 +9385,22 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
       if (turtle2D.z < 1) hasTurtleRide = true;
     }
 
-    // 4. 逐一檢查所有 3D 標籤是否與巨龍 / 坐騎重疊
+    // 4. 逐一檢查所有 3D 標籤是否與巨龍 / 坐騎重疊，並套用次要標籤遠景降噪
     for (let i = 0; i < badgeObjects.length; i++) {
       const el = badgeObjects[i];
       const kind = el._badgeKind;
       if (!el._css2dObj || kind === 'dragon') continue;
 
-      // 騎乘模式下自動隱藏動物與碼頭次要小標籤，保持視野純淨
-      if (kind === 'animal' || kind === 'pier') {
+      if (kind === 'turtle' && giantTurtleData && giantTurtleData.turtleLabelObj && !giantTurtleData.turtleLabelObj.visible) {
+        continue;
+      }
+
+      // 次要彩蛋標籤 (動物/碼頭/寶箱)：遠景預設隱藏，拉近 (< 42) 或滑鼠懸停時才浮現
+      if (kind === 'animal' || kind === 'pier' || kind === 'chest') {
+        const showSec = !inRide && showLabels && (showSecondaryByZoom || hoveredSecondaryBadge === el);
         el.classList.toggle('ride-hidden', inRide);
-        if (inRide) continue;
+        el.classList.toggle('zoom-hidden', !showSec);
+        if (!showSec) continue;
       }
 
       // 檢查標籤所在島嶼或父節點是否可見
@@ -9228,8 +9439,8 @@ const ISLAND_ARTICLES_MAP: Record<string, any[]> = {
             break;
           }
         }
-        // 一般視角下，若島名膠囊與巨龍頭頂名牌重疊，亦優先讓位給巨龍名牌
-        if (!occluded && !inRide && crest2D && showLabels) {
+        // 一般視角下，若巨龍名牌正顯示中且與島名膠囊重疊，優先讓位給巨龍名牌
+        if (!occluded && !inRide && crest2D && dragonData && dragonData.dragonLabelObj && dragonData.dragonLabelObj.visible) {
           if (Math.abs(bx - crest2D.x) < 56 + bw && Math.abs(by - crest2D.y) < 18 + bh) {
             occluded = true;
           }
