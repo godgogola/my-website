@@ -1,0 +1,5247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BeadCraft Studio｜拼豆圖卡設計工坊</title>
+  <style>
+/* ==========================================================================
+   BeadCraft Studio — Pro Max UI/UX Design System
+   Supports Dark Pro Studio & Warm Craft Paper Atelier Themes
+   ========================================================================== */
+
+:root {
+  --font-sans: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, monospace;
+  --header-h: 56px;
+  --dock-w: 58px;
+  --inspector-w: 316px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --transition-fast: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-med: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Dark Pro Studio Theme */
+[data-theme="dark"] {
+  --bg-app: #0f1116;
+  --bg-canvas: #13161d;
+  --bg-surface: #191d26;
+  --bg-elevated: #222734;
+  --bg-hover: #2a3040;
+  --bg-input: #141820;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #f4f5f8;
+  --text-secondary: #a1a8b8;
+  --text-muted: #6f7789;
+  --accent: #ff6b4a;
+  --accent-hover: #ff7f62;
+  --accent-soft: rgba(255, 107, 74, 0.16);
+  --accent-ink: #ffffff;
+  --danger: #f05252;
+  --danger-soft: rgba(240, 82, 82, 0.15);
+  --dot-grid: rgba(255, 255, 255, 0.06);
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Warm Craft Atelier Theme */
+[data-theme="light"] {
+  --bg-app: #f3efe6;
+  --bg-canvas: #ebe5d8;
+  --bg-surface: #fdfbf7;
+  --bg-elevated: #f4efe4;
+  --bg-hover: #eae3d5;
+  --bg-input: #f7f3eb;
+  --border-subtle: rgba(45, 36, 24, 0.1);
+  --border-strong: rgba(45, 36, 24, 0.2);
+  --text-primary: #252019;
+  --text-secondary: #62584a;
+  --text-muted: #8f8474;
+  --accent: #e85535;
+  --accent-hover: #d84727;
+  --accent-soft: rgba(232, 85, 53, 0.12);
+  --accent-ink: #ffffff;
+  --danger: #d93838;
+  --danger-soft: rgba(217, 56, 56, 0.12);
+  --dot-grid: rgba(65, 52, 34, 0.09);
+  --shadow-float: 0 10px 28px rgba(42, 32, 18, 0.12), 0 0 0 1px rgba(45, 36, 24, 0.08);
+  --shadow-modal: 0 24px 60px rgba(34, 26, 16, 0.22), 0 0 0 1px rgba(45, 36, 24, 0.1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background: var(--bg-app);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Header Bar
+   ========================================================================== */
+.studio-header {
+  height: var(--header-h);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: 20;
+}
+
+.header-left, .header-center, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.brand-bead {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #ff9b82 0%, var(--accent) 55%, #b83217 100%);
+  position: relative;
+  box-shadow: 0 2px 8px rgba(255, 107, 74, 0.4);
+}
+
+.brand-bead::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.header-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-subtle);
+  margin: 0 4px;
+}
+
+.title-input {
+  width: 156px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.title-input:hover {
+  background: var(--bg-elevated);
+}
+
+.title-input:focus {
+  outline: none;
+  background: var(--bg-input);
+  border-color: var(--accent);
+}
+
+.studio-select {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.studio-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.studio-select.full-width {
+  width: 100%;
+  height: 36px;
+}
+
+/* Segmented Control */
+.segmented-control {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  gap: 2px;
+}
+
+.seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.seg-btn.is-active {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+/* Buttons */
+.btn-group {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; }
+
+.studio-btn {
+  height: 34px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.studio-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.studio-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.studio-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 3px 12px rgba(255, 107, 74, 0.28);
+}
+
+.studio-btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.studio-btn-sm {
+  height: 29px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Main Workspace
+   ========================================================================== */
+.workspace-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left Tool Dock */
+.tool-dock {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--dock-w);
+  padding: 8px 7px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 15;
+}
+
+.tool-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tool-divider {
+  width: 28px;
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 2px 0;
+}
+
+.tool-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.tool-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.tool-btn.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: rgba(255, 107, 74, 0.35);
+}
+
+.tool-btn-danger:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* Tooltips */
+.tool-btn[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: #101218;
+  color: #f8f9fa;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  z-index: 50;
+}
+
+.tool-btn[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Center Canvas Viewport */
+.canvas-viewport {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--dot-grid) 1.3px, transparent 1.3px);
+  background-size: 20px 20px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#bead-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Floating HUD Pills */
+.hud-pill {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-float);
+  font-size: 12.5px;
+  z-index: 12;
+  backdrop-filter: blur(8px);
+}
+
+.hud-top-left {
+  top: 14px;
+  left: 86px;
+}
+
+.hud-coord-label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 34px;
+}
+
+.hud-sep {
+  color: var(--text-muted);
+}
+
+.hud-bead-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+}
+
+.hud-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+}
+
+.hud-bottom-center {
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  gap: 4px;
+}
+
+.hud-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hud-btn:hover {
+  background: var(--bg-elevated);
+}
+
+.hud-zoom-val {
+  min-width: 48px;
+  height: 28px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hud-zoom-val:hover {
+  background: var(--bg-elevated);
+}
+
+.hud-vsep {
+  width: 1px;
+  height: 16px;
+  background: var(--border-subtle);
+  margin: 0 3px;
+}
+
+.hud-btn-text {
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hud-btn-text:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Right Inspector Panel
+   ========================================================================== */
+.inspector-panel {
+  width: var(--inspector-w);
+  flex-shrink: 0;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  z-index: 16;
+}
+
+.inspector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.inspector-tabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+}
+
+.tab-btn {
+  height: 30px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.tab-btn.is-active {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+.badge-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.inspector-body {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  padding: 12px 14px;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.inspector-body.is-active {
+  display: flex;
+}
+
+/* Active Color Hero Card */
+.active-color-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.hero-bead-preview {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  box-shadow: inset -3px -4px 8px rgba(0, 0, 0, 0.28), inset 3px 3px 6px rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.hero-bead-preview::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.hero-color-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.hero-code-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hero-code {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hero-hex {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.hero-name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+.hero-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Search & Family Filter */
+.palette-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.search-wrap:focus-within {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.search-wrap input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.family-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pill-btn {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.pill-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.pill-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Recent Swatches */
+.section-mini-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.recent-swatches {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+}
+
+/* Palette Grid */
+.palette-grid-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  padding: 4px 2px 10px;
+}
+
+.bead-swatch {
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  background-color: var(--swatch-color);
+  box-shadow:
+    inset -2px -2px 4px rgba(0, 0, 0, 0.25),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.25),
+    0 2px 5px rgba(0, 0, 0, 0.22);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.bead-swatch::after {
+  content: "";
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.bead-swatch:hover {
+  transform: scale(1.12);
+  z-index: 2;
+}
+
+.bead-swatch.is-selected {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 0 2px var(--bg-surface),
+    0 0 0 4px var(--accent),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.25);
+  z-index: 3;
+}
+
+.recent-swatches .bead-swatch {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+/* BOM Tab */
+.bom-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stat-card {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-card-wide {
+  grid-column: 1 / -1;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.stat-dimensions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.bom-tip {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.bom-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.bom-row {
+  display: grid;
+  grid-template-columns: 24px 42px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.bom-row:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+}
+
+.bom-row-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: inset -1px -1px 3px rgba(0, 0, 0, 0.28), 0 0 0 1px var(--border-strong);
+}
+
+.bom-row-dot::after {
+  content: "";
+  position: absolute;
+  inset: 6.5px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+}
+
+.bom-row-code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.bom-row-name {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bom-row-count {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.bom-row-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+.empty-state-box {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+/* ==========================================================================
+   Modals
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 14, 0.68);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.modal-card {
+  width: 100%;
+  max-height: 92vh;
+  background: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-wide { max-width: 920px; }
+.modal-xl { max-width: 1120px; }
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.modal-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 22px;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+}
+
+/* Import Modal */
+.import-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 22px;
+}
+
+.import-preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dropzone {
+  aspect-ratio: 1;
+  max-height: 420px;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 2px dashed var(--border-strong);
+  background: var(--bg-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.dropzone:hover, .dropzone.is-dragover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.dropzone-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 24px;
+  color: var(--text-secondary);
+}
+
+.dropzone-empty strong {
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.dropzone-empty span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+#import-preview-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.import-preview-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.import-controls-col, .export-controls-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-group label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.val-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.toggle-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.sub-slider {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--text-primary) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.studio-input {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  font-size: 13.5px;
+}
+
+.studio-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Export Modal */
+.export-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 22px;
+}
+
+.export-preview-stage {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  max-height: 68vh;
+  overflow: auto;
+}
+
+#export-preview-canvas {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.option-pills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 6px;
+}
+
+.opt-pill {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.opt-pill.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.toggle-stack {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  gap: 10px;
+}
+
+.export-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Gallery Modal */
+.gallery-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gallery-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.gallery-section-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.section-note {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.gallery-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.gallery-card {
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.gallery-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.gallery-thumb-box {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.gallery-thumb-box canvas,
+.gallery-thumb-box img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+.gallery-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gallery-card-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.gallery-card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.gallery-card-actions button {
+  flex: 1;
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+#toast-container {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.toast-item {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-float);
+  border-left: 3px solid var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+  animation: toastIn 200ms ease-out;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   Responsive & Tablet Touch Support
+   ========================================================================== */
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .mobile-only {
+    display: inline-flex;
+  }
+
+  .studio-header {
+    padding: 0 10px;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .studio-header::-webkit-scrollbar {
+    display: none;
+  }
+
+  .header-left, .header-center, .header-right {
+    gap: 5px;
+  }
+
+  .brand-text, .header-divider {
+    display: none;
+  }
+
+  .title-input {
+    width: 90px;
+    padding: 0 6px;
+  }
+
+  .seg-btn {
+    padding: 0 7px;
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  .seg-btn svg {
+    display: none;
+  }
+
+  .studio-btn span {
+    display: none;
+  }
+
+  .studio-btn-primary span {
+    display: inline;
+  }
+
+  .inspector-panel {
+    position: fixed;
+    top: var(--header-h);
+    right: 0;
+    bottom: 0;
+    width: min(330px, 88vw);
+    transform: translateX(100%);
+    transition: transform var(--transition-med);
+    box-shadow: var(--shadow-modal);
+    z-index: 40;
+  }
+
+  .inspector-panel.is-open {
+    transform: translateX(0);
+  }
+
+  .import-layout, .export-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .tool-dock {
+    left: 50%;
+    top: auto;
+    bottom: 60px;
+    transform: translateX(-50%);
+    width: auto;
+    max-width: calc(100vw - 20px);
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 6px 8px;
+  }
+
+  .tool-section {
+    flex-direction: row;
+  }
+
+  .tool-divider {
+    width: 1px;
+    height: 24px;
+    margin: 0 2px;
+  }
+
+  .tool-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .tool-btn[data-tooltip]::after {
+    display: none;
+  }
+
+  .hud-top-left {
+    left: 10px;
+    top: 10px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+
+  .hud-bottom-center {
+    bottom: 10px;
+    width: calc(100vw - 20px);
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Print Sheet (@media print)
+   ========================================================================== */
+#print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  html, body {
+    height: auto;
+    overflow: visible;
+    background: #ffffff !important;
+  }
+
+  .app-shell, .modal-backdrop, #toast-container {
+    display: none !important;
+  }
+
+  #print-sheet {
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+  }
+
+  #print-sheet-img {
+    max-width: 100%;
+    max-height: 278mm;
+    object-fit: contain;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="studio-header">
+      <div class="header-left">
+        <div class="brand-mark" title="BeadCraft Studio 拼豆圖卡設計工坊">
+          <span class="brand-bead" aria-hidden="true"></span>
+          <span class="brand-text">BeadCraft</span>
+        </div>
+        <div class="header-divider"></div>
+        <label class="sr-only" for="project-title">作品名稱</label>
+        <input
+          id="project-title"
+          class="title-input"
+          type="text"
+          value="微笑小柴犬"
+          maxlength="40"
+          placeholder="輸入圖卡名稱…"
+          aria-label="圖卡名稱"
+        >
+        <label class="sr-only" for="grid-size-select">畫布尺寸</label>
+        <select id="grid-size-select" class="studio-select" title="豆板尺寸">
+          <option value="16">16 × 16</option>
+          <option value="24" selected>24 × 24</option>
+          <option value="29">29 × 29</option>
+          <option value="32">32 × 32</option>
+          <option value="48">48 × 48</option>
+          <option value="50">50 × 50</option>
+          <option value="64">64 × 64</option>
+        </select>
+      </div>
+
+      <div class="header-center">
+        <div class="segmented-control" role="group" aria-label="畫布豆粒質感">
+          <button type="button" class="seg-btn" data-render-mode="flat" title="平面圖紙檢視">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="14" height="14" rx="3"/></svg>
+            <span>平面</span>
+          </button>
+          <button type="button" class="seg-btn is-active" data-render-mode="bead3d" title="立體中空拼豆質感">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2.3"/></svg>
+            <span>立體豆</span>
+          </button>
+          <button type="button" class="seg-btn" data-render-mode="ironed" title="熨燙融合後效果">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="15" height="15" rx="5.5"/><circle cx="10" cy="10" r="1.4" fill="currentColor" stroke="none"/></svg>
+            <span>熨燙</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="btn-group">
+          <button type="button" id="btn-undo" class="icon-btn" title="復原 (Ctrl+Z)" disabled>
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h9a4 4 0 1 1 0 8H9"/><path d="M7 5L4 8l3 3"/></svg>
+          </button>
+          <button type="button" id="btn-redo" class="icon-btn" title="重做 (Ctrl+Y)" disabled>
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8H7a4 4 0 1 0 0 8h4"/><path d="M13 5l3 3-3 3"/></svg>
+          </button>
+        </div>
+
+        <button type="button" id="btn-open-import" class="studio-btn">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="2.5"/><circle cx="7.5" cy="7.5" r="1.3"/><path d="M17 13l-3.5-3.5L6 17"/></svg>
+          <span>圖片轉豆</span>
+        </button>
+
+        <button type="button" id="btn-open-gallery" class="studio-btn">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.2"/><rect x="11" y="3" width="6" height="6" rx="1.2"/><rect x="3" y="11" width="6" height="6" rx="1.2"/><rect x="11" y="11" width="6" height="6" rx="1.2"/></svg>
+          <span>範例／作品庫</span>
+        </button>
+
+        <button type="button" id="btn-theme-toggle" class="icon-btn" title="切換深色／暖白手作風格">
+          <svg class="icon-sun" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M15.5 4.5l-1.1 1.1M5.6 14.4l-1.1 1.1"/></svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 12.2A6.5 6.5 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg>
+        </button>
+
+        <button type="button" id="btn-open-export" class="studio-btn studio-btn-primary">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5"/><path d="M4 14.5v1.2A1.8 1.8 0 0 0 5.8 17.5h8.4a1.8 1.8 0 0 0 1.8-1.8v-1.2"/></svg>
+          <span>匯出圖卡</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Studio Workspace -->
+    <main class="workspace-main">
+      <!-- Left Floating Tool Dock -->
+      <aside class="tool-dock" aria-label="繪圖工具列">
+        <div class="tool-section">
+          <button type="button" class="tool-btn is-active" data-tool="pen" data-tooltip="畫筆 (B)">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5l3 3L6.5 16.5H3.5v-3L13.5 3.5z"/></svg>
+          </button>
+          <button type="button" class="tool-btn" data-tool="eraser" data-tooltip="橡皮擦 (E)">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l5 5-7.5 7.5H4.5L3 15l8-11z"/><path d="M8.5 16.5H17"/></svg>
+          </button>
+          <button type="button" class="tool-btn" data-tool="bucket" data-tooltip="油漆桶填色 (G)">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5l6-6 6 6-6 6-6-6z"/><path d="M7.5 2.5l3 3"/><path d="M16.5 13.5s1.5 1.7 1.5 2.7a1.5 1.5 0 0 1-3 0c0-1 1.5-2.7 1.5-2.7z" fill="currentColor" stroke="none"/></svg>
+          </button>
+          <button type="button" class="tool-btn" data-tool="eyedropper" data-tooltip="滴管取色 (I)">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5l3 3m-4-2l4 4-8 8H4.5v-3l8-8z"/></svg>
+          </button>
+          <button type="button" class="tool-btn" data-tool="replace" data-tooltip="整色替換 (R)">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9l-2.5-2.5M16 13H7l2.5 2.5"/></svg>
+          </button>
+        </div>
+
+        <div class="tool-divider"></div>
+
+        <div class="tool-section">
+          <button type="button" id="btn-mirror-x" class="tool-btn" data-tooltip="水平對稱鏡像 (X)">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14" stroke-dasharray="2 2"/><path d="M7 6L3.5 10 7 14V6z"/><path d="M13 6l3.5 4-3.5 4V6z"/></svg>
+          </button>
+          <button type="button" id="btn-mirror-y" class="tool-btn" data-tooltip="垂直對稱鏡像 (Y)">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14" stroke-dasharray="2 2"/><path d="M6 7l4-3.5L14 7H6z"/><path d="M6 13l4 3.5 4-3.5H6z"/></svg>
+          </button>
+          <button type="button" id="btn-toggle-codes" class="tool-btn is-active" data-tooltip="顯示色號標註 (#)">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7.5h12M4 12.5h12M8.2 4l-1.4 12M13.2 4l-1.4 12"/></svg>
+          </button>
+          <button type="button" id="btn-toggle-grid" class="tool-btn is-active" data-tooltip="顯示輔助格線 (H)">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M3 10h14M10 3v14"/></svg>
+          </button>
+        </div>
+
+        <div class="tool-divider"></div>
+
+        <div class="tool-section">
+          <button type="button" id="btn-clear-canvas" class="tool-btn tool-btn-danger" data-tooltip="清空畫布">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h12M8 3.5h4M6 5.5l.8 10.5a1.5 1.5 0 0 0 1.5 1.5h3.4a1.5 1.5 0 0 0 1.5-1.5L14 5.5"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Center Canvas Viewport -->
+      <section class="canvas-viewport" id="canvas-viewport" aria-label="拼豆設計畫布">
+        <canvas id="bead-canvas"></canvas>
+
+        <!-- Floating Live Coordinate & Hover Pill -->
+        <div class="hud-pill hud-top-left" id="hud-coords">
+          <span class="hud-coord-label" id="coord-readout">準備就緒</span>
+          <span class="hud-sep">·</span>
+          <span class="hud-bead-info" id="hover-bead-info">
+            <span class="hud-swatch" id="hover-swatch"></span>
+            <span id="hover-code-text">空白豆孔</span>
+          </span>
+        </div>
+
+        <!-- Floating Zoom & Responsive Panel Controls -->
+        <div class="hud-pill hud-bottom-center">
+          <button type="button" id="btn-zoom-out" class="hud-btn" title="縮小 (-)">−</button>
+          <button type="button" id="btn-zoom-reset" class="hud-zoom-val" title="重設並置中畫布">100%</button>
+          <button type="button" id="btn-zoom-in" class="hud-btn" title="放大 (+)">+</button>
+          <div class="hud-vsep"></div>
+          <button type="button" id="btn-fit-view" class="hud-btn-text" title="置中適應視窗 (0)">適應視窗</button>
+          <button type="button" id="btn-mobile-inspector" class="hud-btn-text mobile-only" title="開啟色票與統計面板">色票／統計</button>
+        </div>
+      </section>
+
+      <!-- Right Inspector Panel -->
+      <aside class="inspector-panel" id="inspector-panel" aria-label="色票與用豆統計">
+        <div class="inspector-header">
+          <div class="inspector-tabs" role="tablist">
+            <button type="button" class="tab-btn is-active" data-tab="palette" role="tab" aria-selected="true">色票 (72)</button>
+            <button type="button" class="tab-btn" data-tab="bom" role="tab" aria-selected="false">用豆統計 <span id="bom-tab-badge" class="badge-count">0</span></button>
+          </div>
+          <button type="button" id="btn-close-inspector" class="icon-btn mobile-only" aria-label="關閉面板">✕</button>
+        </div>
+
+        <!-- Palette Tab -->
+        <div class="inspector-body is-active" id="tab-palette">
+          <div class="active-color-hero">
+            <div class="hero-bead-preview" id="active-bead-preview"></div>
+            <div class="hero-color-meta">
+              <div class="hero-code-row">
+                <span class="hero-code" id="active-color-code">A07</span>
+                <span class="hero-hex" id="active-color-hex">#FF7A2F</span>
+              </div>
+              <div class="hero-name" id="active-color-name">鮮橘</div>
+              <div class="hero-hint">MARD 經典 72 色 · 左鍵繪製 / 右鍵擦除</div>
+            </div>
+          </div>
+
+          <div class="palette-controls">
+            <div class="search-wrap">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+              <input type="search" id="palette-search" placeholder="搜尋色號或名稱 (例: A07, 橘)" aria-label="搜尋色票">
+            </div>
+            <div class="family-pills" id="family-pills">
+              <button type="button" class="pill-btn is-active" data-family="ALL">全部</button>
+              <button type="button" class="pill-btn" data-family="FE">紅粉</button>
+              <button type="button" class="pill-btn" data-family="A">橙黃</button>
+              <button type="button" class="pill-btn" data-family="B">綠</button>
+              <button type="button" class="pill-btn" data-family="CD">藍紫</button>
+              <button type="button" class="pill-btn" data-family="G">棕膚</button>
+              <button type="button" class="pill-btn" data-family="H">黑白灰</button>
+            </div>
+          </div>
+
+          <div class="recent-colors-section" id="recent-colors-section">
+            <div class="section-mini-title">最近使用</div>
+            <div class="recent-swatches" id="recent-swatches"></div>
+          </div>
+
+          <div class="palette-grid-wrap">
+            <div class="palette-grid" id="palette-grid"></div>
+          </div>
+        </div>
+
+        <!-- BOM Tab -->
+        <div class="inspector-body" id="tab-bom">
+          <div class="bom-summary-grid">
+            <div class="stat-card">
+              <span class="stat-label">總拼豆數</span>
+              <strong class="stat-value" id="bom-total-beads">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">使用色數</span>
+              <strong class="stat-value" id="bom-color-count">0</strong>
+            </div>
+            <div class="stat-card stat-card-wide">
+              <span class="stat-label">成品實體尺寸估算</span>
+              <div class="stat-dimensions">
+                <span>2.6mm 豆：約 <strong id="bom-size-mini">0 × 0</strong> cm</span>
+                <span>5.0mm 豆：約 <strong id="bom-size-midi">0 × 0</strong> cm</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bom-tip">滑鼠移至色號列可高亮畫布對應豆粒，點擊選為畫筆色</div>
+          <div class="bom-list" id="bom-list"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal 1: Photo-to-Bead Importer -->
+  <div class="modal-backdrop" id="modal-import" hidden>
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="import-modal-title">圖片轉拼豆圖紙</h2>
+          <p class="modal-subtitle">使用 CIELAB 感知色差演算法精準對應 MARD 72 色票，套用後可繼續逐顆精修</p>
+        </div>
+        <button type="button" class="icon-btn modal-close" data-close-modal="modal-import" aria-label="關閉">✕</button>
+      </div>
+
+      <div class="modal-body import-layout">
+        <div class="import-preview-col">
+          <div class="dropzone" id="import-dropzone">
+            <input type="file" id="import-file-input" accept="image/*" hidden>
+            <div class="dropzone-empty" id="import-dropzone-empty">
+              <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <strong>點擊選擇圖片，或直接拖曳到此處</strong>
+              <span>支援 PNG / JPG / WebP / GIF（建議清晰插畫或大頭照）</span>
+            </div>
+            <canvas id="import-preview-canvas" hidden></canvas>
+          </div>
+          <div class="import-preview-meta">
+            <span id="import-stats-badge">尚未載入圖片</span>
+            <button type="button" id="btn-change-import-img" class="studio-btn studio-btn-sm" hidden>更換圖片</button>
+          </div>
+        </div>
+
+        <div class="import-controls-col">
+          <div class="control-group">
+            <label for="imp-grid-size">目標豆板尺寸</label>
+            <select id="imp-grid-size" class="studio-select full-width">
+              <option value="16">16 × 16 格（迷你吊飾）</option>
+              <option value="24" selected>24 × 24 格（精緻圖卡）</option>
+              <option value="29">29 × 29 格（標準單板）</option>
+              <option value="32">32 × 32 格（像素角色）</option>
+              <option value="48">48 × 48 格（高細節插畫）</option>
+              <option value="50">50 × 50 格（大型豆板）</option>
+              <option value="64">64 × 64 格（精緻海報）</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label for="imp-max-colors">最大色數上限</label>
+              <span class="val-badge" id="val-max-colors">18 色</span>
+            </div>
+            <input type="range" id="imp-max-colors" min="4" max="72" value="18">
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label for="imp-contrast">對比度微調</label>
+              <span class="val-badge" id="val-contrast">0</span>
+            </div>
+            <input type="range" id="imp-contrast" min="-50" max="50" value="8">
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label for="imp-saturation">飽和度微調</label>
+              <span class="val-badge" id="val-saturation">0</span>
+            </div>
+            <input type="range" id="imp-saturation" min="-50" max="50" value="10">
+          </div>
+
+          <div class="control-group toggle-box">
+            <label for="imp-bg-mode">智慧去背模式</label>
+            <select id="imp-bg-mode" class="studio-select full-width">
+              <option value="sticker">貼紙／黑框主體去背（推薦：模糊背景／光暈圖）</option>
+              <option value="solid" selected>純色／白底智慧去背（去背圖／素底插畫）</option>
+              <option value="none">保留完整背景（不去背）</option>
+            </select>
+            <div class="sub-slider" id="imp-tolerance-wrap">
+              <div class="label-row">
+                <label for="imp-bg-tolerance" id="lbl-bg-tolerance">去背靈敏度 / 容差</label>
+                <span class="val-badge" id="val-bg-tolerance">32</span>
+              </div>
+              <input type="range" id="imp-bg-tolerance" min="5" max="90" value="32">
+            </div>
+          </div>
+
+          <div class="control-group toggle-box">
+            <label class="checkbox-row">
+              <input type="checkbox" id="imp-dither">
+              <span>Floyd-Steinberg 漸層抖動（適合照片寫實過渡）</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="studio-btn" data-close-modal="modal-import">取消</button>
+        <button type="button" id="btn-apply-import" class="studio-btn studio-btn-primary" disabled>套用到畫布編輯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: High-Res Pattern Card Preview & Export -->
+  <div class="modal-backdrop" id="modal-export" hidden>
+    <div class="modal-card modal-xl" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="export-modal-title">精裝拼豆圖卡預覽與匯出</h2>
+          <p class="modal-subtitle">包含座標軸、每顆色號標註與完整用豆統計表，支援高清 PNG 下載與 A4 列印／另存 PDF</p>
+        </div>
+        <button type="button" class="icon-btn modal-close" data-close-modal="modal-export" aria-label="關閉">✕</button>
+      </div>
+
+      <div class="modal-body export-layout">
+        <div class="export-preview-stage">
+          <canvas id="export-preview-canvas"></canvas>
+        </div>
+
+        <div class="export-controls-col">
+          <div class="control-group">
+            <label for="exp-title">圖卡標題</label>
+            <input type="text" id="exp-title" class="studio-input" maxlength="40" placeholder="輸入圖卡標題">
+          </div>
+
+          <div class="control-group">
+            <label for="exp-author">作者／工作室署名</label>
+            <input type="text" id="exp-author" class="studio-input" maxlength="32" placeholder="例：BeadCraft 手作工坊">
+          </div>
+
+          <div class="control-group">
+            <label>圖卡版面風格</label>
+            <div class="option-pills" id="exp-theme-pills">
+              <button type="button" class="opt-pill is-active" data-exp-theme="atelier">典雅米白</button>
+              <button type="button" class="opt-pill" data-exp-theme="studio">職人深灰</button>
+              <button type="button" class="opt-pill" data-exp-theme="print">省墨純白</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>圖紙豆粒呈現</label>
+            <div class="option-pills" id="exp-style-pills">
+              <button type="button" class="opt-pill is-active" data-exp-style="flat">平面色號</button>
+              <button type="button" class="opt-pill" data-exp-style="bead3d">立體拼豆</button>
+            </div>
+          </div>
+
+          <div class="control-group toggle-stack">
+            <label class="checkbox-row">
+              <input type="checkbox" id="exp-show-codes" checked>
+              <span>顯示每顆豆色號</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="exp-show-coords" checked>
+              <span>顯示 A1 / B2 座標軸與 5×5 輔助線</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="exp-show-bom" checked>
+              <span>底部附帶色號豆數清單 (BOM)</span>
+            </label>
+          </div>
+
+          <div class="export-actions">
+            <button type="button" id="btn-download-png" class="studio-btn studio-btn-primary full-width">
+              下載高清 PNG 圖卡
+            </button>
+            <button type="button" id="btn-print-pdf" class="studio-btn full-width">
+              列印圖卡 ／ 另存為 PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Templates & Local Project Gallery -->
+  <div class="modal-backdrop" id="modal-gallery" hidden>
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="gallery-modal-title">範例圖卡與本機作品庫</h2>
+          <p class="modal-subtitle">點選內建精選範例立即創作，或管理儲存在本機瀏覽器的作品與 JSON 專案檔</p>
+        </div>
+        <button type="button" class="icon-btn modal-close" data-close-modal="modal-gallery" aria-label="關閉">✕</button>
+      </div>
+
+      <div class="modal-body gallery-body">
+        <section class="gallery-section">
+          <div class="gallery-section-head">
+            <h3>內建精選範例圖卡</h3>
+            <span class="section-note">點擊即可載入並自由修改配色</span>
+          </div>
+          <div class="gallery-grid" id="template-gallery-grid"></div>
+        </section>
+
+        <section class="gallery-section">
+          <div class="gallery-section-head">
+            <h3>我的本機作品</h3>
+            <div class="gallery-head-actions">
+              <button type="button" id="btn-save-project" class="studio-btn studio-btn-primary studio-btn-sm">儲存目前作品</button>
+              <button type="button" id="btn-export-json" class="studio-btn studio-btn-sm">匯出 JSON</button>
+              <label class="studio-btn studio-btn-sm" for="import-json-input">匯入 JSON</label>
+              <input type="file" id="import-json-input" accept=".json,application/json" hidden>
+            </div>
+          </div>
+          <div class="gallery-grid" id="saved-projects-grid"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print-Only Container -->
+  <div id="print-sheet" aria-hidden="true">
+    <img id="print-sheet-img" alt="列印拼豆圖卡">
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" aria-live="polite"></div>
+  <script>
+/* === palette.js === */
+/**
+ * BeadCraft Studio — Curated MARD 72-Color Classic Palette & CIELAB Color Matching
+ */
+(function (global) {
+  'use strict';
+
+  const BeadStudio = (global.BeadStudio = global.BeadStudio || {});
+
+  const RAW_PALETTE = [
+    // H: 黑白灰 (8)
+    { code: 'H01', name: '純白', hex: '#FFFFFF', family: 'H' },
+    { code: 'H02', name: '奶白', hex: '#F6F1E6', family: 'H' },
+    { code: 'H03', name: '淺灰', hex: '#D6DADF', family: 'H' },
+    { code: 'H04', name: '銀灰', hex: '#A9B0BA', family: 'H' },
+    { code: 'H05', name: '中灰', hex: '#7C838F', family: 'H' },
+    { code: 'H06', name: '深灰', hex: '#4D535E', family: 'H' },
+    { code: 'H07', name: '炭黑', hex: '#1F2228', family: 'H' },
+    { code: 'H08', name: '霧粉灰', hex: '#E3D5D7', family: 'H' },
+
+    // A: 黃橙系 (10)
+    { code: 'A01', name: '淡奶黃', hex: '#FFF7C8', family: 'A' },
+    { code: 'A02', name: '檸檬淺黃', hex: '#FFF08A', family: 'A' },
+    { code: 'A03', name: '鵝黃', hex: '#FFE14D', family: 'A' },
+    { code: 'A04', name: '亮黃', hex: '#FFD01F', family: 'A' },
+    { code: 'A05', name: '向日葵黃', hex: '#FFB61D', family: 'A' },
+    { code: 'A06', name: '橘黃', hex: '#FF9824', family: 'A' },
+    { code: 'A07', name: '鮮橘', hex: '#FF7526', family: 'A' },
+    { code: 'A08', name: '芒果黃', hex: '#F7C234', family: 'A' },
+    { code: 'A09', name: '焦糖橘', hex: '#EB7E2B', family: 'A' },
+    { code: 'A10', name: '南瓜深橘', hex: '#D9581A', family: 'A' },
+
+    // B: 綠系 (11)
+    { code: 'B01', name: '嫩芽綠', hex: '#DDF3A0', family: 'B' },
+    { code: 'B02', name: '蘋果綠', hex: '#A8E25B', family: 'B' },
+    { code: 'B03', name: '淺薄荷綠', hex: '#B4EDD2', family: 'B' },
+    { code: 'B04', name: '草綠', hex: '#63CB54', family: 'B' },
+    { code: 'B05', name: '翠綠', hex: '#2EB25B', family: 'B' },
+    { code: 'B06', name: '水鴨綠', hex: '#3DBFB4', family: 'B' },
+    { code: 'B07', name: '松綠', hex: '#1B8F63', family: 'B' },
+    { code: 'B08', name: '森林深綠', hex: '#186B49', family: 'B' },
+    { code: 'B09', name: '墨綠', hex: '#174A36', family: 'B' },
+    { code: 'B10', name: '粉藍綠', hex: '#88D8D0', family: 'B' },
+    { code: 'B11', name: '橄欖綠', hex: '#7A8E3E', family: 'B' },
+
+    // C: 藍系 (11)
+    { code: 'C01', name: '冰雪藍', hex: '#DCF2FF', family: 'C' },
+    { code: 'C02', name: '嬰兒藍', hex: '#A5DCFF', family: 'C' },
+    { code: 'C03', name: '天空藍', hex: '#6CC2FA', family: 'C' },
+    { code: 'C04', name: '晴空藍', hex: '#399FF0', family: 'C' },
+    { code: 'C05', name: '蔚藍', hex: '#1B7AD9', family: 'C' },
+    { code: 'C06', name: '矢車菊藍', hex: '#5D87E8', family: 'C' },
+    { code: 'C07', name: '寶藍', hex: '#2B53C4', family: 'C' },
+    { code: 'C08', name: '鈷藍', hex: '#1D3C9B', family: 'C' },
+    { code: 'C09', name: '靛藍', hex: '#253178', family: 'C' },
+    { code: 'C10', name: '湖水藍', hex: '#28A6C7', family: 'C' },
+    { code: 'C11', name: '午夜深藍', hex: '#141E46', family: 'C' },
+
+    // D: 紫系 (8)
+    { code: 'D01', name: '淡薰衣草', hex: '#E3D5FF', family: 'D' },
+    { code: 'D02', name: '淺紫丁香', hex: '#C2A8FA', family: 'D' },
+    { code: 'D03', name: '葡萄紫', hex: '#9467E8', family: 'D' },
+    { code: 'D04', name: '深紫羅蘭', hex: '#683EC4', family: 'D' },
+    { code: 'D05', name: '梅子紫', hex: '#AA4CB8', family: 'D' },
+    { code: 'D06', name: '亮紫', hex: '#B97DF2', family: 'D' },
+    { code: 'D07', name: '茄紫', hex: '#4B277A', family: 'D' },
+    { code: 'D08', name: '藕荷紫', hex: '#C6AACF', family: 'D' },
+
+    // E: 粉系 (8)
+    { code: 'E01', name: '櫻花粉', hex: '#FFDCE8', family: 'E' },
+    { code: 'E02', name: '甜心粉', hex: '#FFB3CD', family: 'E' },
+    { code: 'E03', name: '蜜桃粉', hex: '#FFA2A6', family: 'E' },
+    { code: 'E04', name: '玫瑰粉', hex: '#F572A1', family: 'E' },
+    { code: 'E05', name: '桃紅', hex: '#E63D7F', family: 'E' },
+    { code: 'E06', name: '莓果粉', hex: '#C82A6B', family: 'E' },
+    { code: 'E07', name: '珊瑚粉', hex: '#FF7D78', family: 'E' },
+    { code: 'E08', name: '乾燥玫瑰', hex: '#D88496', family: 'E' },
+
+    // F: 紅系 (7)
+    { code: 'F01', name: '鮭魚紅', hex: '#FF866E', family: 'F' },
+    { code: 'F02', name: '番茄紅', hex: '#F2553F', family: 'F' },
+    { code: 'F03', name: '西瓜紅', hex: '#EB3B4E', family: 'F' },
+    { code: 'F04', name: '朱紅', hex: '#E33224', family: 'F' },
+    { code: 'F05', name: '正紅', hex: '#C81E28', family: 'F' },
+    { code: 'F06', name: '磚紅', hex: '#9E2B25', family: 'F' },
+    { code: 'F07', name: '酒紅', hex: '#6E1423', family: 'F' },
+
+    // G: 膚棕系 (9)
+    { code: 'G01', name: '象牙膚', hex: '#FBE4D2', family: 'G' },
+    { code: 'G02', name: '杏桃膚', hex: '#F4C9A8', family: 'G' },
+    { code: 'G03', name: '暖膚色', hex: '#E8AC82', family: 'G' },
+    { code: 'G04', name: '奶茶色', hex: '#D6B08E', family: 'G' },
+    { code: 'G05', name: '駝色', hex: '#C48D5B', family: 'G' },
+    { code: 'G06', name: '焦糖棕', hex: '#A66A3E', family: 'G' },
+    { code: 'G07', name: '栗子棕', hex: '#854B27', family: 'G' },
+    { code: 'G08', name: '巧克力棕', hex: '#5D331C', family: 'G' },
+    { code: 'G09', name: '濃縮咖啡', hex: '#3A1F14', family: 'G' }
+  ];
+
+  function hexToRgb(hex) {
+    const clean = hex.replace('#', '');
+    return {
+      r: parseInt(clean.slice(0, 2), 16),
+      g: parseInt(clean.slice(2, 4), 16),
+      b: parseInt(clean.slice(4, 6), 16)
+    };
+  }
+
+  function rgbToLab(r, g, b) {
+    let sr = r / 255;
+    let sg = g / 255;
+    let sb = b / 255;
+
+    sr = sr > 0.04045 ? Math.pow((sr + 0.055) / 1.055, 2.4) : sr / 12.92;
+    sg = sg > 0.04045 ? Math.pow((sg + 0.055) / 1.055, 2.4) : sg / 12.92;
+    sb = sb > 0.04045 ? Math.pow((sb + 0.055) / 1.055, 2.4) : sb / 12.92;
+
+    // D65 illuminant
+    let x = (sr * 0.4124564 + sg * 0.3575761 + sb * 0.1804375) / 0.95047;
+    let y = (sr * 0.2126729 + sg * 0.7151522 + sb * 0.0721750) / 1.00000;
+    let z = (sr * 0.0193339 + sg * 0.1191920 + sb * 0.9503041) / 1.08883;
+
+    const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+    x = f(x);
+    y = f(y);
+    z = f(z);
+
+    return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+  }
+
+  function labDistanceSq(lab1, lab2) {
+    const dL = lab1[0] - lab2[0];
+    const da = lab1[1] - lab2[1];
+    const db = lab1[2] - lab2[2];
+    return dL * dL + da * da + db * db;
+  }
+
+  const PALETTE = RAW_PALETTE.map((item) => {
+    const { r, g, b } = hexToRgb(item.hex);
+    const lab = rgbToLab(r, g, b);
+    // Relative perceived luminance for crisp text contrast
+    const luma = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return {
+      code: item.code,
+      name: item.name,
+      hex: item.hex,
+      family: item.family,
+      r,
+      g,
+      b,
+      lab,
+      isDark: luma < 0.56
+    };
+  });
+
+  const BY_CODE = Object.create(null);
+  PALETTE.forEach((c) => {
+    BY_CODE[c.code] = c;
+  });
+
+  function findClosestColor(r, g, b, subset) {
+    const list = subset && subset.length ? subset : PALETTE;
+    const lab = rgbToLab(r, g, b);
+    let best = list[0];
+    let bestDist = Infinity;
+    for (let i = 0; i < list.length; i++) {
+      const d = labDistanceSq(lab, list[i].lab);
+      if (d < bestDist) {
+        bestDist = d;
+        best = list[i];
+      }
+    }
+    return best;
+  }
+
+  function colIndexToLetters(idx) {
+    let n = idx;
+    let str = '';
+    while (n >= 0) {
+      str = String.fromCharCode(65 + (n % 26)) + str;
+      n = Math.floor(n / 26) - 1;
+    }
+    return str;
+  }
+
+  BeadStudio.Palette = {
+    PALETTE,
+    BY_CODE,
+    rgbToLab,
+    labDistanceSq,
+    findClosestColor,
+    colIndexToLetters
+  };
+})(window);
+
+;
+/* === templates.js === */
+/**
+ * BeadCraft Studio — 5 Built-in Cute Pixel Art Templates
+ */
+(function (global) {
+  'use strict';
+
+  const BeadStudio = (global.BeadStudio = global.BeadStudio || {});
+
+  const TEMPLATES = [
+    {
+      id: 'shiba',
+      title: '微笑小柴犬',
+      subtitle: '經典暖橘柴犬大頭',
+      width: 24,
+      height: 24,
+      legend: {
+        '.': null,
+        K: 'G09', // 深咖啡描邊
+        O: 'A09', // 柴犬主橘棕
+        L: 'A06', // 高光亮橘
+        W: 'H02', // 奶白臉頰/眉點
+        P: 'E02', // 腮紅粉
+        N: 'H07', // 鼻頭/眼黑
+        R: 'F02', // 舌頭紅/項圈
+        A: 'A04'  // 鈴鐺金
+      },
+      rows: [
+        '........................',
+        '....KK............KK....',
+        '...KLLK..........KLLK...',
+        '...KLPK..........KPLK...',
+        '..KLOOOK........KOOOLK..',
+        '..KLOOOOKKKKKKKKOOOOLK..',
+        '..KOOOOOOOOOOOOOOOOOOK..',
+        '.KOOOOOOLLLLLLLLOOOOOOK.',
+        '.KOOOOLLLLLLLLLLLLOOOOK.',
+        '.KOOOLLWWLLLLLLWWLLOOOK.',
+        '.KOOLLLLLLLLLLLLLLLLOK..',
+        '.KOOLLNNLLLLLLLLNNLLOK..',
+        '.KOOWWNNWWLLLLWWNNWWOK..',
+        '.KOWWWWWWWLLNNWWWWWWWOK.',
+        '.KOWWPPWWWWWWWWWWPPWWOK.',
+        '.KOWWWWWWWWKNNKWWWWWWOK.',
+        '..KOWWWWWWKRRRRKWWWWOK..',
+        '..KOWWWWWWWKKKKWWWWWWOK.',
+        '...KWWWWWWWWWWWWWWWWK...',
+        '....KKWWWWWWWWWWWWKK....',
+        '......KKKKKKKKKKKK......',
+        '.....KRRRRRRRRRRRRK.....',
+        '......KKKKKAAKKKKK......',
+        '........................'
+      ]
+    },
+    {
+      id: 'dino',
+      title: '森林小恐龍',
+      subtitle: 'Q 版背鰭小恐龍',
+      width: 24,
+      height: 24,
+      legend: {
+        '.': null,
+        K: 'B09', // 墨綠描邊
+        G: 'B04', // 草綠身體
+        D: 'B05', // 陰影翠綠
+        Y: 'A04', // 亮黃背鰭
+        C: 'A01', // 奶黃肚皮
+        W: 'H01', // 眼白
+        E: 'H07', // 眼黑
+        P: 'E02'  // 腮紅
+      },
+      rows: [
+        '........................',
+        '.........KKKKKK.........',
+        '........KGGGGGGK........',
+        '.......KGGGGGGGGK.......',
+        '......KGGWWGGGGGGK......',
+        '.....KGGGWEGGGGGGGYK....',
+        '.....KGGGGGGGGGGKYYK....',
+        '.....KGGPGGGGGGKGGK.....',
+        '.....KGGGGGGGGGGGGYK....',
+        '......KKKKGGGGGGKYYK....',
+        '.........KGGGGGGK.......',
+        '........KCCGGGGGGKYK....',
+        '.......KCCCGGGGGGKYYK...',
+        '..KK...KCCCGGGGGGK......',
+        '.KGGK..KCCCGGGGGGYK.....',
+        '.KGGGK.KCCCGGGGGYYK.....',
+        '..KGGGKCCCCGGGGGGK......',
+        '...KGGGCCCCDDDDDK.......',
+        '....KKKCCCCDDDDK........',
+        '......KGGGK.KGGGK.......',
+        '......KGGGK.KGGGK.......',
+        '......KDDDK.KDDDK.......',
+        '......KKKK...KKKK.......',
+        '........................'
+      ]
+    },
+    {
+      id: 'cake',
+      title: '草莓鮮奶油蛋糕',
+      subtitle: '甜點控最愛切片蛋糕',
+      width: 24,
+      height: 24,
+      legend: {
+        '.': null,
+        K: 'G08', // 巧克力描邊
+        R: 'F04', // 草莓紅
+        L: 'F01', // 草莓亮面
+        G: 'B04', // 草莓葉綠
+        W: 'H01', // 純白鮮奶油
+        P: 'E02', // 草莓糖霜粉
+        S: 'A02', // 海綿蛋糕黃
+        C: 'G03'  // 蛋糕烤邊
+      },
+      rows: [
+        '........................',
+        '..........KKKK..........',
+        '.........KGGGGK.........',
+        '........KRRRRRRK........',
+        '.......KRLLRRRRRK.......',
+        '.......KRRRRRRRRK.......',
+        '........KRRRRRRK........',
+        '......KKKWWWWWWKKK......',
+        '....KKWWWWWWWWWWWWKK....',
+        '...KWWWWWWWWWWWWWWWWK...',
+        '..KWWPPPPPPPPPPPPPPWWK..',
+        '..KPPPPPPPPPPPPPPPPPPK..',
+        '..KPPPKPPPKKKPPPKPPPK...',
+        '..KSSSKSSKSSSKSSKSSSK...',
+        '..KSSSSSSSSSSSSSSSSSK...',
+        '..KWWWWWWWWWWWWWWWWWK...',
+        '..KPPPPPPRRRRRPPPPPPK...',
+        '..KWWWWWWWWWWWWWWWWWK...',
+        '..KSSSSSSSSSSSSSSSSSK...',
+        '..KCCCCCCCCCCCCCCCCCK...',
+        '...KKKKKKKKKKKKKKKKK....',
+        '........................',
+        '........................',
+        '........................'
+      ]
+    },
+    {
+      id: 'heart',
+      title: '彩虹漸層愛心',
+      subtitle: '16×16 繽紛迷你吊飾',
+      width: 16,
+      height: 16,
+      legend: {
+        '.': null,
+        K: 'H07',
+        R: 'F04',
+        O: 'A07',
+        Y: 'A04',
+        G: 'B04',
+        B: 'C04',
+        V: 'D03',
+        W: 'H01'
+      },
+      rows: [
+        '................',
+        '..KKKK....KKKK..',
+        '.KRRRRK..KOOOOOK',
+        'KRRWRRRKKOYYYYOK',
+        'KRRWRROOOYYYYGGK',
+        'KRRRRROOYYYYGGGK',
+        'KRRROOOYYYYGGGBK',
+        '.KROOOYYYYGGGBBK',
+        '..KOOYYYYGGGBBVK',
+        '...KYYYYGGGBBVK.',
+        '....KYYGGGBBVK..',
+        '.....KGGGBBVK...',
+        '......KGBBVK....',
+        '.......KBVK.....',
+        '........KK......',
+        '................'
+      ]
+    },
+    {
+      id: 'cat',
+      title: '打盹小橘貓',
+      subtitle: '29×29 標準豆板療癒作品',
+      width: 29,
+      height: 29,
+      legend: {
+        '.': null,
+        K: 'G09', // 咖啡描邊
+        O: 'A06', // 橘貓底色
+        D: 'A09', // 虎斑深橘條紋
+        W: 'H02', // 奶白肚肚/爪
+        P: 'E03', // 粉嫩肉球/鼻
+        C: 'C03'  // 睡眠 Zzz 藍
+      },
+      rows: [
+        '.............................',
+        '.......................CCC...',
+        '........................C....',
+        '.......................CCC...',
+        '.....KK........KK............',
+        '....KODK......KDOK....CC.....',
+        '...KOOPOK....KOPOOK....C.....',
+        '...KOOOOOKKKKOOOOOK...CC.....',
+        '..KOOOOOODDDDOOOOOOK.........',
+        '..KOOODDDDDDDDDDOOOK.........',
+        '..KOOOOOOOOOOOOOOOOOK........',
+        '..KOOKKOOOOOOOOKKOOK.........',
+        '..KOOOWWOOOPOOOWWOOK.........',
+        '..KOOOWWWWWWWWWWWOK..........',
+        '...KKOWWWWWWWWWWWKK..........',
+        '....KOOOOOOOOOOOOOOOKKK......',
+        '...KOOODDDOOOOODDDOOOOOKK....',
+        '..KOOODDDDDOOODDDDDOOOOOOK...',
+        '..KOOOOOOOOOOOOOOOOOOOOOOOK..',
+        '..KOOOWWWWWOOOOOOOOODDDDOOK..',
+        '..KOOOWWWWWOOOOOOOODDDDDOOK..',
+        '..KOOOOWWWOOOOOOOOOOOOOOOK...',
+        '...KOOOOOOOOOOOOOOOOOOOOK....',
+        '....KKWWKOOOOOOOOOOKWWKK.....',
+        '.....KWWKOOOOOOOOOOKWWK......',
+        '......KKKKKKKKKKKKKKKK.......',
+        '.............................',
+        '.............................',
+        '.............................'
+      ]
+    }
+  ];
+
+  function buildTemplateGrid(template) {
+    const { width, height, rows, legend } = template;
+    const grid = new Array(width * height).fill(null);
+    for (let y = 0; y < height; y++) {
+      const row = rows[y] || '';
+      for (let x = 0; x < width; x++) {
+        const ch = row[x] || '.';
+        grid[y * width + x] = legend[ch] !== undefined ? legend[ch] : null;
+      }
+    }
+    return grid;
+  }
+
+  BeadStudio.Templates = {
+    TEMPLATES,
+    buildTemplateGrid
+  };
+})(window);
+
+;
+/* === renderer.js === */
+/**
+ * BeadCraft Studio — Tactile Canvas Renderer (Flat / 3D Hollow Bead / Ironed)
+ */
+(function (global) {
+  'use strict';
+
+  const BeadStudio = (global.BeadStudio = global.BeadStudio || {});
+
+  function adjustHex(hex, amount) {
+    const clean = hex.replace('#', '');
+    let r = parseInt(clean.slice(0, 2), 16) + amount;
+    let g = parseInt(clean.slice(2, 4), 16) + amount;
+    let b = parseInt(clean.slice(4, 6), 16) + amount;
+    r = Math.max(0, Math.min(255, r));
+    g = Math.max(0, Math.min(255, g));
+    b = Math.max(0, Math.min(255, b));
+    return `rgb(${r}, ${g}, ${b})`;
+  }
+
+  function roundedRectPath(ctx, x, y, w, h, r) {
+    const radius = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.arcTo(x + w, y, x + w, y + h, radius);
+    ctx.arcTo(x + w, y + h, x, y + h, radius);
+    ctx.arcTo(x, y + h, x, y, radius);
+    ctx.arcTo(x, y, x + w, y, radius);
+    ctx.closePath();
+  }
+
+  function drawBead(ctx, x, y, size, colorObj, mode, opts) {
+    if (!colorObj) return;
+    const options = opts || {};
+    const alpha = options.alpha !== undefined ? options.alpha : 1;
+    const holeColor = options.holeColor || 'rgba(20, 22, 28, 0.35)';
+
+    ctx.save();
+    if (alpha < 1) ctx.globalAlpha = alpha;
+
+    if (mode === 'flat') {
+      const pad = size * 0.04;
+      const box = size - pad * 2;
+      roundedRectPath(ctx, x + pad, y + pad, box, box, size * 0.16);
+      ctx.fillStyle = colorObj.hex;
+      ctx.fill();
+
+      ctx.lineWidth = Math.max(0.75, size * 0.03);
+      ctx.strokeStyle = colorObj.isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)';
+      ctx.stroke();
+    } else if (mode === 'ironed') {
+      // Melted-together glossy squircle with tiny pinhole
+      const expand = size * 0.035;
+      const bx = x - expand;
+      const by = y - expand;
+      const bs = size + expand * 2;
+      roundedRectPath(ctx, bx, by, bs, bs, size * 0.33);
+      const grad = ctx.createLinearGradient(bx, by, bx + bs, by + bs);
+      grad.addColorStop(0, adjustHex(colorObj.hex, 14));
+      grad.addColorStop(0.55, colorObj.hex);
+      grad.addColorStop(1, adjustHex(colorObj.hex, -18));
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Tiny softened melted pinhole
+      const cx = x + size / 2;
+      const cy = y + size / 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.max(1.2, size * 0.085), 0, Math.PI * 2);
+      ctx.fillStyle = adjustHex(colorObj.hex, -36);
+      ctx.fill();
+    } else {
+      // 3D Hollow Fuse Bead
+      const cx = x + size / 2;
+      const cy = y + size / 2;
+      const outerR = size * 0.465;
+      const holeR = size * 0.165;
+
+      // Soft bottom drop shadow
+      ctx.beginPath();
+      ctx.arc(cx + size * 0.02, cy + size * 0.045, outerR, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+      ctx.fill();
+
+      // Main cylindrical bead body with specular highlight
+      const grad = ctx.createRadialGradient(
+        cx - outerR * 0.34,
+        cy - outerR * 0.34,
+        outerR * 0.1,
+        cx,
+        cy,
+        outerR
+      );
+      grad.addColorStop(0, adjustHex(colorObj.hex, 34));
+      grad.addColorStop(0.52, colorObj.hex);
+      grad.addColorStop(1, adjustHex(colorObj.hex, -30));
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Subtle outer rim definition for white/very light beads
+      ctx.lineWidth = Math.max(0.7, size * 0.025);
+      ctx.strokeStyle = colorObj.isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.12)';
+      ctx.stroke();
+
+      // Center hollow hole
+      ctx.beginPath();
+      ctx.arc(cx, cy, holeR, 0, Math.PI * 2);
+      ctx.fillStyle = holeColor;
+      ctx.fill();
+
+      // Inner hole bevel highlight
+      ctx.lineWidth = Math.max(0.6, size * 0.022);
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.25)';
+      ctx.stroke();
+    }
+
+    // Optional code label
+    if (options.showCode && size >= 16) {
+      ctx.globalAlpha = alpha;
+      const fontSize = Math.max(7, Math.floor(size * (mode === 'bead3d' ? 0.24 : 0.28)));
+      ctx.font = `700 ${fontSize}px "JetBrains Mono", Consolas, monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = colorObj.isDark ? 'rgba(255,255,255,0.94)' : 'rgba(22,24,28,0.9)';
+      if (mode === 'bead3d') {
+        ctx.lineWidth = Math.max(1.5, size * 0.08);
+        ctx.strokeStyle = colorObj.isDark ? 'rgba(0,0,0,0.5)' : 'rgba(255,255,255,0.65)';
+        ctx.strokeText(colorObj.code, x + size / 2, y + size * 0.8);
+        ctx.fillText(colorObj.code, x + size / 2, y + size * 0.8);
+      } else {
+        ctx.fillText(colorObj.code, x + size / 2, y + size / 2 + 0.5);
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function drawEmptyCell(ctx, x, y, size, mode, isDarkTheme) {
+    if (mode === 'bead3d') {
+      const cx = x + size / 2;
+      const cy = y + size / 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.max(1.2, size * 0.11), 0, Math.PI * 2);
+      ctx.fillStyle = isDarkTheme ? 'rgba(255,255,255,0.11)' : 'rgba(60,48,32,0.14)';
+      ctx.fill();
+    }
+  }
+
+  function computeBoardLayout(canvasWidth, canvasHeight, state) {
+    const baseCell = 28;
+    const cellSize = baseCell * state.zoom;
+    const rulerSize = Math.max(22, Math.min(34, cellSize * 0.92));
+    const boardW = state.width * cellSize;
+    const boardH = state.height * cellSize;
+    const originX = (canvasWidth - boardW) / 2 + state.panX;
+    const originY = (canvasHeight - boardH) / 2 + state.panY;
+    return { cellSize, rulerSize, boardW, boardH, originX, originY };
+  }
+
+  function drawWorkspace(canvas, state) {
+    const dpr = global.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const cssW = Math.max(1, Math.floor(rect.width));
+    const cssH = Math.max(1, Math.floor(rect.height));
+
+    if (canvas.width !== Math.floor(cssW * dpr) || canvas.height !== Math.floor(cssH * dpr)) {
+      canvas.width = Math.floor(cssW * dpr);
+      canvas.height = Math.floor(cssH * dpr);
+    }
+
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    const isDarkTheme = state.theme === 'dark';
+    const layout = computeBoardLayout(cssW, cssH, state);
+    const { cellSize, rulerSize, boardW, boardH, originX, originY } = layout;
+
+    // Pegboard backing card
+    const pad = 8;
+    ctx.save();
+    ctx.shadowColor = isDarkTheme ? 'rgba(0,0,0,0.55)' : 'rgba(42,32,18,0.18)';
+    ctx.shadowBlur = 28;
+    ctx.shadowOffsetY = 10;
+    roundedRectPath(
+      ctx,
+      originX - rulerSize - pad,
+      originY - rulerSize - pad,
+      boardW + rulerSize + pad * 2,
+      boardH + rulerSize + pad * 2,
+      14
+    );
+    ctx.fillStyle = isDarkTheme ? '#1b202b' : '#fbf8f1';
+    ctx.fill();
+    ctx.restore();
+
+    // Board cell background
+    ctx.fillStyle = isDarkTheme ? '#141821' : '#f2ece0';
+    ctx.fillRect(originX, originY, boardW, boardH);
+
+    // Subtle checkerboard pattern on empty cells for depth
+    ctx.fillStyle = isDarkTheme ? 'rgba(255,255,255,0.022)' : 'rgba(65,52,34,0.032)';
+    for (let y = 0; y < state.height; y++) {
+      for (let x = 0; x < state.width; x++) {
+        if ((x + y) % 2 === 1) {
+          ctx.fillRect(originX + x * cellSize, originY + y * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    const holeColor = isDarkTheme ? '#141821' : '#ebe4d5';
+    const { BY_CODE, colIndexToLetters } = BeadStudio.Palette;
+    const canShowCode = state.showCodes && cellSize >= 17;
+
+    // Draw beads & empty pegs
+    for (let y = 0; y < state.height; y++) {
+      for (let x = 0; x < state.width; x++) {
+        const code = state.grid[y * state.width + x];
+        const px = originX + x * cellSize;
+        const py = originY + y * cellSize;
+
+        if (!code || !BY_CODE[code]) {
+          drawEmptyCell(ctx, px, py, cellSize, state.renderMode, isDarkTheme);
+        } else {
+          const isDimmed = state.spotlightColor && state.spotlightColor !== code;
+          drawBead(ctx, px, py, cellSize, BY_CODE[code], state.renderMode, {
+            alpha: isDimmed ? 0.16 : 1,
+            holeColor,
+            showCode: canShowCode
+          });
+
+          if (state.spotlightColor === code) {
+            ctx.save();
+            ctx.strokeStyle = '#ff6b4a';
+            ctx.lineWidth = Math.max(1.5, cellSize * 0.08);
+            ctx.strokeRect(px + 1, py + 1, cellSize - 2, cellSize - 2);
+            ctx.restore();
+          }
+        }
+      }
+    }
+
+    // Grid lines (1x1 minor & 5x5 major)
+    if (state.showGrid) {
+      ctx.save();
+      // Minor lines
+      if (cellSize >= 8) {
+        ctx.beginPath();
+        ctx.strokeStyle = isDarkTheme ? 'rgba(255,255,255,0.07)' : 'rgba(45,36,24,0.09)';
+        ctx.lineWidth = 1;
+        for (let x = 1; x < state.width; x++) {
+          if (x % 5 === 0) continue;
+          const gx = Math.round(originX + x * cellSize) + 0.5;
+          ctx.moveTo(gx, originY);
+          ctx.lineTo(gx, originY + boardH);
+        }
+        for (let y = 1; y < state.height; y++) {
+          if (y % 5 === 0) continue;
+          const gy = Math.round(originY + y * cellSize) + 0.5;
+          ctx.moveTo(originX, gy);
+          ctx.lineTo(originX + boardW, gy);
+        }
+        ctx.stroke();
+      }
+
+      // Major 5x5 lines
+      ctx.beginPath();
+      ctx.strokeStyle = isDarkTheme ? 'rgba(255,255,255,0.22)' : 'rgba(45,36,24,0.24)';
+      ctx.lineWidth = 1.25;
+      for (let x = 5; x < state.width; x += 5) {
+        const gx = Math.round(originX + x * cellSize) + 0.5;
+        ctx.moveTo(gx, originY);
+        ctx.lineTo(gx, originY + boardH);
+      }
+      for (let y = 5; y < state.height; y += 5) {
+        const gy = Math.round(originY + y * cellSize) + 0.5;
+        ctx.moveTo(originX, gy);
+        ctx.lineTo(originX + boardW, gy);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Board Outer Border
+    ctx.strokeStyle = isDarkTheme ? 'rgba(255,255,255,0.22)' : 'rgba(45,36,24,0.25)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(originX, originY, boardW, boardH);
+
+    // Coordinate Rulers (Top & Left)
+    ctx.save();
+    const rulerFont = Math.max(9, Math.min(12, cellSize * 0.42));
+    ctx.font = `600 ${rulerFont}px "JetBrains Mono", Consolas, monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const step = cellSize < 15 ? 2 : 1;
+
+    for (let x = 0; x < state.width; x += step) {
+      const active = state.hoverCell && state.hoverCell.x === x;
+      ctx.fillStyle = active
+        ? '#ff6b4a'
+        : isDarkTheme
+          ? 'rgba(255,255,255,0.52)'
+          : 'rgba(45,36,24,0.58)';
+      ctx.fillText(colIndexToLetters(x), originX + (x + 0.5) * cellSize, originY - rulerSize / 2);
+    }
+
+    for (let y = 0; y < state.height; y += step) {
+      const active = state.hoverCell && state.hoverCell.y === y;
+      ctx.fillStyle = active
+        ? '#ff6b4a'
+        : isDarkTheme
+          ? 'rgba(255,255,255,0.52)'
+          : 'rgba(45,36,24,0.58)';
+      ctx.fillText(String(y + 1), originX - rulerSize / 2, originY + (y + 0.5) * cellSize);
+    }
+    ctx.restore();
+
+    // Symmetry Guide Lines
+    if (state.mirrorX || state.mirrorY) {
+      ctx.save();
+      ctx.strokeStyle = '#ff6b4a';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([5, 5]);
+      if (state.mirrorX) {
+        const mx = originX + boardW / 2;
+        ctx.beginPath();
+        ctx.moveTo(mx, originY);
+        ctx.lineTo(mx, originY + boardH);
+        ctx.stroke();
+      }
+      if (state.mirrorY) {
+        const my = originY + boardH / 2;
+        ctx.beginPath();
+        ctx.moveTo(originX, my);
+        ctx.lineTo(originX + boardW, my);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Hover Ghost Preview (including symmetry cells)
+    if (state.hoverCell && !state.isPanning) {
+      const cells = getSymmetricCells(state.hoverCell.x, state.hoverCell.y, state.width, state.height, state.mirrorX, state.mirrorY);
+      const activeColor = BY_CODE[state.activeColor];
+
+      cells.forEach((pt) => {
+        const gx = originX + pt.x * cellSize;
+        const gy = originY + pt.y * cellSize;
+
+        if ((state.tool === 'pen' || state.tool === 'bucket') && activeColor) {
+          drawBead(ctx, gx, gy, cellSize, activeColor, state.renderMode, {
+            alpha: 0.42,
+            holeColor
+          });
+        }
+
+        ctx.save();
+        ctx.strokeStyle = state.tool === 'eraser' ? '#f05252' : '#ff6b4a';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(gx + 1, gy + 1, cellSize - 2, cellSize - 2);
+        ctx.restore();
+      });
+    }
+  }
+
+  function getSymmetricCells(x, y, width, height, mirrorX, mirrorY) {
+    const map = new Map();
+    const add = (cx, cy) => {
+      if (cx >= 0 && cx < width && cy >= 0 && cy < height) {
+        map.set(`${cx},${cy}`, { x: cx, y: cy });
+      }
+    };
+    add(x, y);
+    if (mirrorX) add(width - 1 - x, y);
+    if (mirrorY) add(x, height - 1 - y);
+    if (mirrorX && mirrorY) add(width - 1 - x, height - 1 - y);
+    return Array.from(map.values());
+  }
+
+  function drawThumbnail(canvas, width, height, grid, mode) {
+    const size = 180;
+    const dpr = global.devicePixelRatio || 1;
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+
+    const pad = 8;
+    const cell = (size - pad * 2) / Math.max(width, height);
+    const ox = (size - width * cell) / 2;
+    const oy = (size - height * cell) / 2;
+    const { BY_CODE } = BeadStudio.Palette;
+
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const code = grid[y * width + x];
+        if (!code || !BY_CODE[code]) continue;
+        drawBead(ctx, ox + x * cell, oy + y * cell, cell, BY_CODE[code], mode || 'bead3d', {
+          holeColor: 'rgba(15,17,22,0.35)'
+        });
+      }
+    }
+  }
+
+  BeadStudio.Renderer = {
+    drawBead,
+    drawEmptyCell,
+    drawWorkspace,
+    drawThumbnail,
+    computeBoardLayout,
+    getSymmetricCells,
+    roundedRectPath,
+    adjustHex
+  };
+})(window);
+
+;
+/* === importer.js === */
+/**
+ * BeadCraft Studio — Photo-to-Bead Converter
+ * Supports Sticker/Outline Extraction, Solid Background Removal, Auto-Crop,
+ * Outline-Preserving Sampling, CIELAB Matching & Floyd-Steinberg Dithering.
+ */
+(function (global) {
+  'use strict';
+
+  const BeadStudio = (global.BeadStudio = global.BeadStudio || {});
+
+  function clampByte(v) {
+    return v < 0 ? 0 : v > 255 ? 255 : Math.round(v);
+  }
+
+  function applyColorAdjustments(r, g, b, contrast, saturation) {
+    const cFactor = (259 * (contrast * 2.2 + 255)) / (255 * (259 - contrast * 2.2));
+    let nr = cFactor * (r - 128) + 128;
+    let ng = cFactor * (g - 128) + 128;
+    let nb = cFactor * (b - 128) + 128;
+
+    const satMult = 1 + saturation / 50;
+    const gray = 0.299 * nr + 0.587 * ng + 0.114 * nb;
+    nr = gray + (nr - gray) * satMult;
+    ng = gray + (ng - gray) * satMult;
+    nb = gray + (nb - gray) * satMult;
+
+    return [clampByte(nr), clampByte(ng), clampByte(nb)];
+  }
+
+  /**
+   * Solid / Uniform Background Removal via border-seeded BFS flood-fill.
+   */
+  function removeSolidBackground(pixels, w, h, tolerance) {
+    const tolSq = tolerance * tolerance * 3;
+    const visited = new Uint8Array(w * h);
+    const queue = [];
+
+    const trySeed = (x, y) => {
+      const k = y * w + x;
+      if (visited[k]) return;
+      const i = k * 4;
+      if (pixels[i + 3] < 128) {
+        visited[k] = 1;
+        return;
+      }
+      visited[k] = 1;
+      queue.push([x, y, pixels[i], pixels[i + 1], pixels[i + 2]]);
+    };
+
+    for (let x = 0; x < w; x++) {
+      trySeed(x, 0);
+      trySeed(x, h - 1);
+    }
+    for (let y = 0; y < h; y++) {
+      trySeed(0, y);
+      trySeed(w - 1, y);
+    }
+
+    let head = 0;
+    while (head < queue.length) {
+      const [x, y, refR, refG, refB] = queue[head++];
+      pixels[(y * w + x) * 4 + 3] = 0;
+
+      const neighbors = [
+        [x - 1, y],
+        [x + 1, y],
+        [x, y - 1],
+        [x, y + 1]
+      ];
+      for (let k = 0; k < 4; k++) {
+        const nx = neighbors[k][0];
+        const ny = neighbors[k][1];
+        if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+        const nKey = ny * w + nx;
+        if (visited[nKey]) continue;
+        const ni = nKey * 4;
+        if (pixels[ni + 3] < 128) {
+          visited[nKey] = 1;
+          continue;
+        }
+        const dr = pixels[ni] - refR;
+        const dg = pixels[ni + 1] - refG;
+        const db = pixels[ni + 2] - refB;
+        if (dr * dr + dg * dg + db * db <= tolSq) {
+          visited[nKey] = 1;
+          queue.push([nx, ny, refR, refG, refB]);
+        }
+      }
+    }
+  }
+
+  /**
+   * Sticker / Black-Outline Subject Extraction:
+   * Uses edge gradient + dark ink barrier, border BFS, largest component selection,
+   * and 1px outer glow fringe trimming.
+   */
+  function removeStickerBackground(pixels, w, h, tolerance) {
+    const total = w * h;
+    const gradThresh = Math.max(45, 165 - tolerance * 1.6);
+    const barrier = new Uint8Array(total);
+
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const idx = y * w + x;
+        const pi = idx * 4;
+        if (pixels[pi + 3] < 128) continue;
+        const r = pixels[pi];
+        const g = pixels[pi + 1];
+        const b = pixels[pi + 2];
+
+        const ri = (idx + 1) * 4;
+        const di = (idx + w) * 4;
+        const grad =
+          Math.abs(r - pixels[ri]) +
+          Math.abs(g - pixels[ri + 1]) +
+          Math.abs(b - pixels[ri + 2]) +
+          Math.abs(r - pixels[di]) +
+          Math.abs(g - pixels[di + 1]) +
+          Math.abs(b - pixels[di + 2]);
+
+        if (grad > gradThresh || (r < 28 && g < 28 && b < 28)) {
+          barrier[idx] = 1;
+        }
+      }
+    }
+
+    // Dilate barrier by 1px (3x3) to seal tiny anti-aliasing gaps
+    const dilated = new Uint8Array(total);
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        if (!barrier[y * w + x]) continue;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            dilated[(y + dy) * w + (x + dx)] = 1;
+          }
+        }
+      }
+    }
+
+    // Flood-fill background from all 4 borders across non-barrier pixels
+    const bgMask = new Uint8Array(total);
+    const queue = new Int32Array(total);
+    let head = 0;
+    let tail = 0;
+
+    const pushBg = (idx) => {
+      if (!bgMask[idx] && !dilated[idx]) {
+        bgMask[idx] = 1;
+        queue[tail++] = idx;
+      }
+    };
+
+    for (let x = 0; x < w; x++) {
+      pushBg(x);
+      pushBg((h - 1) * w + x);
+    }
+    for (let y = 0; y < h; y++) {
+      pushBg(y * w);
+      pushBg(y * w + (w - 1));
+    }
+
+    while (head < tail) {
+      const curr = queue[head++];
+      const x = curr % w;
+      const y = (curr - x) / w;
+      if (x > 0) pushBg(curr - 1);
+      if (x < w - 1) pushBg(curr + 1);
+      if (y > 0) pushBg(curr - w);
+      if (y < h - 1) pushBg(curr + w);
+    }
+
+    // Connected components of remaining foreground: keep ONLY largest central component
+    const compId = new Int32Array(total).fill(-1);
+    const compQueue = new Int32Array(total);
+    let bestId = -1;
+    let bestSize = 0;
+    let nextId = 0;
+
+    for (let i = 0; i < total; i++) {
+      if (bgMask[i] || pixels[i * 4 + 3] < 128 || compId[i] !== -1) continue;
+      const cid = nextId++;
+      let ch = 0;
+      let ct = 0;
+      compId[i] = cid;
+      compQueue[ct++] = i;
+
+      while (ch < ct) {
+        const curr = compQueue[ch++];
+        const x = curr % w;
+        const y = (curr - x) / w;
+        const tryPush = (nIdx) => {
+          if (!bgMask[nIdx] && pixels[nIdx * 4 + 3] >= 128 && compId[nIdx] === -1) {
+            compId[nIdx] = cid;
+            compQueue[ct++] = nIdx;
+          }
+        };
+        if (x > 0) tryPush(curr - 1);
+        if (x < w - 1) tryPush(curr + 1);
+        if (y > 0) tryPush(curr - w);
+        if (y < h - 1) tryPush(curr + w);
+      }
+
+      if (ct > bestSize) {
+        bestSize = ct;
+        bestId = cid;
+      }
+    }
+
+    // Apply mask (mark everything outside largest component as transparent)
+    for (let i = 0; i < total; i++) {
+      if (compId[i] !== bestId) {
+        pixels[i * 4 + 3] = 0;
+      }
+    }
+
+    // Trim 1px bright outer glow fringe touching background while keeping dark outlines
+    const toTrim = [];
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const idx = y * w + x;
+        const pi = idx * 4;
+        if (pixels[pi + 3] < 128) continue;
+        const touchesBg =
+          pixels[(idx - 1) * 4 + 3] < 128 ||
+          pixels[(idx + 1) * 4 + 3] < 128 ||
+          pixels[(idx - w) * 4 + 3] < 128 ||
+          pixels[(idx + w) * 4 + 3] < 128;
+        if (touchesBg && pixels[pi] > 130 && pixels[pi + 1] > 120) {
+          toTrim.push(idx);
+        }
+      }
+    }
+    for (let i = 0; i < toTrim.length; i++) {
+      pixels[toTrim[i] * 4 + 3] = 0;
+    }
+  }
+
+  function convertImage(imgElement, options) {
+    const opts = options || {};
+    const targetWidth = opts.targetWidth || 24;
+    const targetHeight = opts.targetHeight || 24;
+    const maxColors = opts.maxColors || 18;
+    const contrast = opts.contrast || 0;
+    const saturation = opts.saturation || 0;
+    const bgTolerance = opts.bgTolerance !== undefined ? opts.bgTolerance : 32;
+    const dither = Boolean(opts.dither);
+    const bgMode = opts.bgMode || (opts.removeBg === false ? 'none' : 'solid');
+
+    // Step 1: Render image at crisp working resolution BEFORE downsampling
+    const iw = imgElement.naturalWidth || imgElement.width;
+    const ih = imgElement.naturalHeight || imgElement.height;
+    const maxDim = Math.max(iw, ih, 1);
+    const workScale = Math.min(256, maxDim) / maxDim;
+    const ww = Math.max(targetWidth, Math.round(iw * workScale));
+    const wh = Math.max(targetHeight, Math.round(ih * workScale));
+
+    const workCanvas = document.createElement('canvas');
+    workCanvas.width = ww;
+    workCanvas.height = wh;
+    const wCtx = workCanvas.getContext('2d', { willReadFrequently: true });
+    wCtx.imageSmoothingEnabled = true;
+    wCtx.imageSmoothingQuality = 'high';
+    wCtx.drawImage(imgElement, 0, 0, ww, wh);
+
+    const workImg = wCtx.getImageData(0, 0, ww, wh);
+    const wPixels = workImg.data;
+
+    // Step 2: Background removal at working resolution
+    if (bgMode === 'sticker') {
+      removeStickerBackground(wPixels, ww, wh, bgTolerance);
+    } else if (bgMode === 'solid') {
+      removeSolidBackground(wPixels, ww, wh, bgTolerance);
+    }
+
+    // Step 3: Compute tight foreground bounding box for Auto-Crop
+    let minX = ww;
+    let minY = wh;
+    let maxX = -1;
+    let maxY = -1;
+
+    if (bgMode !== 'none') {
+      for (let y = 0; y < wh; y++) {
+        for (let x = 0; x < ww; x++) {
+          if (wPixels[(y * ww + x) * 4 + 3] >= 128) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+    }
+
+    if (maxX < minX || maxY < minY) {
+      minX = 0;
+      minY = 0;
+      maxX = ww - 1;
+      maxY = wh - 1;
+    }
+
+    const cropW = maxX - minX + 1;
+    const cropH = maxY - minY + 1;
+    const margin = bgMode !== 'none' && Math.min(targetWidth, targetHeight) >= 20 ? 1 : 0;
+    const innerW = Math.max(1, targetWidth - margin * 2);
+    const innerH = Math.max(1, targetHeight - margin * 2);
+
+    const fitScale = Math.min(innerW / cropW, innerH / cropH);
+    const mappedW = cropW * fitScale;
+    const mappedH = cropH * fitScale;
+    const offsetGridX = (targetWidth - mappedW) / 2;
+    const offsetGridY = (targetHeight - mappedH) / 2;
+
+    // Step 4: Outline-preserving cell sampling into target grid
+    const total = targetWidth * targetHeight;
+    const rgbBuf = new Float32Array(total * 3);
+    const opaqueMask = new Uint8Array(total);
+
+    for (let gy = 0; gy < targetHeight; gy++) {
+      const wyStart = minY + (gy - offsetGridY) / fitScale;
+      const wyEnd = minY + (gy + 1 - offsetGridY) / fitScale;
+      const y0 = Math.max(0, Math.floor(wyStart));
+      const y1 = Math.min(wh, Math.ceil(wyEnd));
+
+      for (let gx = 0; gx < targetWidth; gx++) {
+        const idx = gy * targetWidth + gx;
+        const wxStart = minX + (gx - offsetGridX) / fitScale;
+        const wxEnd = minX + (gx + 1 - offsetGridX) / fitScale;
+        const x0 = Math.max(0, Math.floor(wxStart));
+        const x1 = Math.min(ww, Math.ceil(wxEnd));
+
+        if (x1 <= x0 || y1 <= y0) {
+          opaqueMask[idx] = 0;
+          continue;
+        }
+
+        let sampleTotal = 0;
+        let fgCount = 0;
+        let darkCount = 0;
+        let darkR = 0, darkG = 0, darkB = 0;
+        let lightCount = 0;
+        let lightR = 0, lightG = 0, lightB = 0;
+
+        for (let py = y0; py < y1; py++) {
+          for (let px = x0; px < x1; px++) {
+            sampleTotal++;
+            const pi = (py * ww + px) * 4;
+            if (wPixels[pi + 3] < 128) continue;
+            fgCount++;
+            const r = wPixels[pi];
+            const g = wPixels[pi + 1];
+            const b = wPixels[pi + 2];
+            const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+            if (luma < 52) {
+              darkCount++;
+              darkR += r;
+              darkG += g;
+              darkB += b;
+            } else {
+              lightCount++;
+              lightR += r;
+              lightG += g;
+              lightB += b;
+            }
+          }
+        }
+
+        if (sampleTotal === 0 || fgCount / sampleTotal < 0.38) {
+          opaqueMask[idx] = 0;
+          continue;
+        }
+
+        let sr, sg, sb;
+        if (darkCount / fgCount >= 0.30 || lightCount === 0) {
+          sr = darkR / darkCount;
+          sg = darkG / darkCount;
+          sb = darkB / darkCount;
+        } else {
+          sr = lightR / lightCount;
+          sg = lightG / lightCount;
+          sb = lightB / lightCount;
+        }
+
+        opaqueMask[idx] = 1;
+        const [ar, ag, ab] = applyColorAdjustments(sr, sg, sb, contrast, saturation);
+        rgbBuf[idx * 3] = ar;
+        rgbBuf[idx * 3 + 1] = ag;
+        rgbBuf[idx * 3 + 2] = ab;
+      }
+    }
+
+    const { PALETTE, BY_CODE, findClosestColor, labDistanceSq } = BeadStudio.Palette;
+
+    // Step 5: Initial palette mapping & frequency counting
+    const counts = Object.create(null);
+    for (let i = 0; i < total; i++) {
+      if (!opaqueMask[i]) continue;
+      const c = findClosestColor(rgbBuf[i * 3], rgbBuf[i * 3 + 1], rgbBuf[i * 3 + 2], PALETTE);
+      counts[c.code] = (counts[c.code] || 0) + 1;
+    }
+
+    // Prune least significant colors down to maxColors
+    const activeList = Object.keys(counts).map((code) => ({
+      color: BY_CODE[code],
+      count: counts[code]
+    }));
+
+    if (activeList.length > maxColors) {
+      while (activeList.length > maxColors) {
+        let worstIdx = 0;
+        let worstScore = Infinity;
+        for (let i = 0; i < activeList.length; i++) {
+          let nearestDist = Infinity;
+          for (let j = 0; j < activeList.length; j++) {
+            if (i === j) continue;
+            const d = labDistanceSq(activeList[i].color.lab, activeList[j].color.lab);
+            if (d < nearestDist) nearestDist = d;
+          }
+          const score = activeList[i].count * Math.sqrt(nearestDist);
+          if (score < worstScore) {
+            worstScore = score;
+            worstIdx = i;
+          }
+        }
+        activeList.splice(worstIdx, 1);
+      }
+    }
+
+    const subset = activeList.map((item) => item.color);
+    if (subset.length === 0) {
+      return { grid: new Array(total).fill(null), usedColorCount: 0, totalBeads: 0 };
+    }
+
+    // Step 6: Final constrained palette mapping + optional Floyd-Steinberg dithering
+    const grid = new Array(total).fill(null);
+    const usedSet = new Set();
+    let totalBeads = 0;
+
+    for (let y = 0; y < targetHeight; y++) {
+      for (let x = 0; x < targetWidth; x++) {
+        const idx = y * targetWidth + x;
+        if (!opaqueMask[idx]) continue;
+
+        const r = clampByte(rgbBuf[idx * 3]);
+        const g = clampByte(rgbBuf[idx * 3 + 1]);
+        const b = clampByte(rgbBuf[idx * 3 + 2]);
+        const chosen = findClosestColor(r, g, b, subset);
+
+        grid[idx] = chosen.code;
+        usedSet.add(chosen.code);
+        totalBeads++;
+
+        if (dither) {
+          const errR = Math.max(-56, Math.min(56, r - chosen.r));
+          const errG = Math.max(-56, Math.min(56, g - chosen.g));
+          const errB = Math.max(-56, Math.min(56, b - chosen.b));
+
+          const distribute = (nx, ny, weight) => {
+            if (nx < 0 || nx >= targetWidth || ny >= targetHeight) return;
+            const nIdx = ny * targetWidth + nx;
+            if (!opaqueMask[nIdx]) return;
+            rgbBuf[nIdx * 3] += errR * weight;
+            rgbBuf[nIdx * 3 + 1] += errG * weight;
+            rgbBuf[nIdx * 3 + 2] += errB * weight;
+          };
+
+          distribute(x + 1, y, 7 / 16);
+          distribute(x - 1, y + 1, 3 / 16);
+          distribute(x, y + 1, 5 / 16);
+          distribute(x + 1, y + 1, 1 / 16);
+        }
+      }
+    }
+
+    return {
+      grid,
+      usedColorCount: usedSet.size,
+      totalBeads
+    };
+  }
+
+  BeadStudio.Importer = {
+    convertImage
+  };
+})(window);
+
+;
+/* === exporter.js === */
+/**
+ * BeadCraft Studio — High-Resolution Pattern Card Exporter & A4 Print Engine
+ */
+(function (global) {
+  'use strict';
+
+  const BeadStudio = (global.BeadStudio = global.BeadStudio || {});
+
+  const CARD_THEMES = {
+    atelier: {
+      bg: '#FAF6EE',
+      cardBg: '#FFFDF9',
+      boardBg: '#F1EAE0',
+      border: '#DFD6C7',
+      gridMinor: 'rgba(65, 52, 34, 0.14)',
+      gridMajor: 'rgba(65, 52, 34, 0.42)',
+      textPrimary: '#241F19',
+      textSecondary: '#665B4D',
+      pillBg: '#EFE8DB',
+      accent: '#E25435',
+      holeColor: '#EAE1D2'
+    },
+    studio: {
+      bg: '#11141B',
+      cardBg: '#181C26',
+      boardBg: '#12161E',
+      border: 'rgba(255, 255, 255, 0.14)',
+      gridMinor: 'rgba(255, 255, 255, 0.1)',
+      gridMajor: 'rgba(255, 255, 255, 0.36)',
+      textPrimary: '#F4F5F8',
+      textSecondary: '#9CA4B5',
+      pillBg: '#232837',
+      accent: '#FF6B4A',
+      holeColor: '#12161E'
+    },
+    print: {
+      bg: '#FFFFFF',
+      cardBg: '#FFFFFF',
+      boardBg: '#FAFAFA',
+      border: '#D4D7DD',
+      gridMinor: 'rgba(0, 0, 0, 0.15)',
+      gridMajor: 'rgba(0, 0, 0, 0.5)',
+      textPrimary: '#14161A',
+      textSecondary: '#585F6B',
+      pillBg: '#F2F4F7',
+      accent: '#D94326',
+      holeColor: '#F3F4F6'
+    }
+  };
+
+  function computeBom(grid) {
+    const { BY_CODE } = BeadStudio.Palette;
+    const counts = Object.create(null);
+    let total = 0;
+
+    for (let i = 0; i < grid.length; i++) {
+      const code = grid[i];
+      if (!code || !BY_CODE[code]) continue;
+      counts[code] = (counts[code] || 0) + 1;
+      total++;
+    }
+
+    const items = Object.keys(counts)
+      .map((code) => ({
+        color: BY_CODE[code],
+        count: counts[code]
+      }))
+      .sort((a, b) => b.count - a.count || a.color.code.localeCompare(b.color.code));
+
+    return { items, total };
+  }
+
+  function renderPatternCard(state, options) {
+    const opts = Object.assign(
+      {
+        title: state.title || '未命名拼豆圖卡',
+        author: 'BeadCraft 手作工坊',
+        cardTheme: 'atelier',
+        beadStyle: 'flat',
+        showCodes: true,
+        showCoords: true,
+        showBom: true
+      },
+      options || {}
+    );
+
+    const theme = CARD_THEMES[opts.cardTheme] || CARD_THEMES.atelier;
+    const { BY_CODE, colIndexToLetters } = BeadStudio.Palette;
+    const { drawBead, roundedRectPath } = BeadStudio.Renderer;
+    const bom = computeBom(state.grid);
+
+    const cardW = 2100;
+    const outerPad = 92;
+    const innerW = cardW - outerPad * 2;
+    const headerH = 215;
+
+    // Grid calculation
+    const coordPad = opts.showCoords ? 54 : 16;
+    const maxBoardArea = innerW - coordPad * 2;
+    const cellSize = Math.floor(Math.min(maxBoardArea / state.width, 1340 / state.height));
+    const boardW = cellSize * state.width;
+    const boardH = cellSize * state.height;
+    const boardBoxH = boardH + coordPad * 2;
+
+    // BOM grid layout calculation
+    const bomCols = 5;
+    const bomRowH = 74;
+    const bomGap = 14;
+    const bomRows = opts.showBom && bom.items.length > 0 ? Math.ceil(bom.items.length / bomCols) : 0;
+    const bomHeaderH = opts.showBom ? 88 : 0;
+    const bomGridH = bomRows > 0 ? bomRows * bomRowH + (bomRows - 1) * bomGap : opts.showBom ? 64 : 0;
+    const footerH = 88;
+
+    const cardH = outerPad + headerH + boardBoxH + 36 + bomHeaderH + bomGridH + footerH + outerPad * 0.65;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = cardW;
+    canvas.height = Math.ceil(cardH);
+    const ctx = canvas.getContext('2d');
+
+    // Outer Backdrop
+    ctx.fillStyle = theme.bg;
+    ctx.fillRect(0, 0, cardW, canvas.height);
+
+    // Card Frame
+    roundedRectPath(ctx, outerPad * 0.45, outerPad * 0.45, cardW - outerPad * 0.9, canvas.height - outerPad * 0.9, 32);
+    ctx.fillStyle = theme.cardBg;
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = theme.border;
+    ctx.stroke();
+
+    // Header Section
+    const hx = outerPad;
+    let cy = outerPad;
+
+    // Brand tag
+    ctx.fillStyle = theme.accent;
+    ctx.font = '700 24px "JetBrains Mono", Consolas, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText('BEADCRAFT STUDIO · PATTERN CARD', hx, cy);
+
+    // Title
+    ctx.fillStyle = theme.textPrimary;
+    ctx.font = '800 58px "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+    ctx.fillText(opts.title || '未命名拼豆圖卡', hx, cy + 40);
+
+    // Metadata Pills
+    const miniW = (state.width * 0.26).toFixed(1);
+    const miniH = (state.height * 0.26).toFixed(1);
+    const pills = [
+      `${state.width} × ${state.height} 格`,
+      `共 ${bom.total} 顆拼豆`,
+      `${bom.items.length} 種色號`,
+      `2.6mm 約 ${miniW}×${miniH} cm`
+    ];
+
+    let px = hx;
+    const py = cy + 122;
+    ctx.font = '600 24px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+    pills.forEach((label) => {
+      const tw = ctx.measureText(label).width;
+      const pw = tw + 38;
+      roundedRectPath(ctx, px, py, pw, 48, 24);
+      ctx.fillStyle = theme.pillBg;
+      ctx.fill();
+      ctx.fillStyle = theme.textPrimary;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, px + 19, py + 24);
+      px += pw + 14;
+    });
+
+    // Divider line
+    ctx.beginPath();
+    ctx.moveTo(hx, cy + headerH - 22);
+    ctx.lineTo(cardW - outerPad, cy + headerH - 22);
+    ctx.strokeStyle = theme.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Pattern Board Area
+    cy += headerH;
+    const boardX = (cardW - boardW) / 2;
+    const boardY = cy + coordPad;
+
+    // Board Backing
+    roundedRectPath(ctx, boardX - 6, boardY - 6, boardW + 12, boardH + 12, 12);
+    ctx.fillStyle = theme.boardBg;
+    ctx.fill();
+
+    // Draw each cell
+    for (let y = 0; y < state.height; y++) {
+      for (let x = 0; x < state.width; x++) {
+        const code = state.grid[y * state.width + x];
+        const cellX = boardX + x * cellSize;
+        const cellY = boardY + y * cellSize;
+        if (!code || !BY_CODE[code]) {
+          // Subtle empty dot
+          ctx.beginPath();
+          ctx.arc(cellX + cellSize / 2, cellY + cellSize / 2, Math.max(1.5, cellSize * 0.09), 0, Math.PI * 2);
+          ctx.fillStyle = theme.gridMinor;
+          ctx.fill();
+          continue;
+        }
+        drawBead(ctx, cellX, cellY, cellSize, BY_CODE[code], opts.beadStyle, {
+          holeColor: theme.holeColor,
+          showCode: opts.showCodes && cellSize >= 18
+        });
+      }
+    }
+
+    // Grid lines
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = theme.gridMinor;
+    ctx.lineWidth = 1;
+    for (let x = 1; x < state.width; x++) {
+      if (x % 5 === 0) continue;
+      const gx = boardX + x * cellSize;
+      ctx.moveTo(gx, boardY);
+      ctx.lineTo(gx, boardY + boardH);
+    }
+    for (let y = 1; y < state.height; y++) {
+      if (y % 5 === 0) continue;
+      const gy = boardY + y * cellSize;
+      ctx.moveTo(boardX, gy);
+      ctx.lineTo(boardX + boardW, gy);
+    }
+    ctx.stroke();
+
+    // 5x5 major lines
+    ctx.beginPath();
+    ctx.strokeStyle = theme.gridMajor;
+    ctx.lineWidth = 2.4;
+    for (let x = 5; x < state.width; x += 5) {
+      const gx = boardX + x * cellSize;
+      ctx.moveTo(gx, boardY);
+      ctx.lineTo(gx, boardY + boardH);
+    }
+    for (let y = 5; y < state.height; y += 5) {
+      const gy = boardY + y * cellSize;
+      ctx.moveTo(boardX, gy);
+      ctx.lineTo(boardX + boardW, gy);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = theme.gridMajor;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(boardX, boardY, boardW, boardH);
+    ctx.restore();
+
+    // Coordinate Axes (Top, Bottom, Left, Right)
+    if (opts.showCoords) {
+      ctx.save();
+      const axisFontSize = Math.max(14, Math.min(24, Math.floor(cellSize * 0.44)));
+      ctx.font = `700 ${axisFontSize}px "JetBrains Mono", Consolas, monospace`;
+      ctx.fillStyle = theme.textSecondary;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const step = state.width > 40 ? 2 : 1;
+      for (let x = 0; x < state.width; x += step) {
+        const label = colIndexToLetters(x);
+        const cx = boardX + (x + 0.5) * cellSize;
+        ctx.fillText(label, cx, boardY - 26);
+        ctx.fillText(label, cx, boardY + boardH + 26);
+      }
+      for (let y = 0; y < state.height; y += step) {
+        const label = String(y + 1);
+        const ry = boardY + (y + 0.5) * cellSize;
+        ctx.fillText(label, boardX - 28, ry);
+        ctx.fillText(label, boardX + boardW + 28, ry);
+      }
+      ctx.restore();
+    }
+
+    cy += boardBoxH + 36;
+
+    // BOM Material Table
+    if (opts.showBom) {
+      ctx.fillStyle = theme.textPrimary;
+      ctx.font = '700 30px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText('用豆色號清單 · BILL OF MATERIALS', hx, cy + 8);
+
+      ctx.fillStyle = theme.textSecondary;
+      ctx.font = '500 22px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`MARD 經典色票（共 ${bom.items.length} 色 / ${bom.total} 顆）`, cardW - outerPad, cy + 14);
+
+      cy += bomHeaderH;
+
+      if (bom.items.length === 0) {
+        ctx.fillStyle = theme.textSecondary;
+        ctx.textAlign = 'left';
+        ctx.font = '500 24px "Noto Sans TC", sans-serif';
+        ctx.fillText('畫布目前尚無拼豆', hx, cy);
+        cy += bomGridH;
+      } else {
+        const itemW = (innerW - bomGap * (bomCols - 1)) / bomCols;
+        bom.items.forEach((item, idx) => {
+          const col = idx % bomCols;
+          const row = Math.floor(idx / bomCols);
+          const ix = hx + col * (itemW + bomGap);
+          const iy = cy + row * (bomRowH + bomGap);
+
+          roundedRectPath(ctx, ix, iy, itemW, bomRowH, 16);
+          ctx.fillStyle = theme.pillBg;
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = theme.border;
+          ctx.stroke();
+
+          // Mini bead dot
+          drawBead(ctx, ix + 14, iy + 13, 48, item.color, 'bead3d', {
+            holeColor: theme.pillBg
+          });
+
+          // Code & Name
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = theme.textPrimary;
+          ctx.font = '700 24px "JetBrains Mono", Consolas, monospace';
+          ctx.fillText(item.color.code, ix + 74, iy + 26);
+
+          ctx.fillStyle = theme.textSecondary;
+          ctx.font = '500 20px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+          ctx.fillText(item.color.name, ix + 74, iy + 52);
+
+          // Count
+          ctx.textAlign = 'right';
+          ctx.fillStyle = theme.textPrimary;
+          ctx.font = '700 26px "JetBrains Mono", Consolas, monospace';
+          ctx.fillText(`×${item.count}`, ix + itemW - 18, iy + bomRowH / 2);
+        });
+        cy += bomGridH;
+      }
+    }
+
+    // Footer
+    const fy = canvas.height - outerPad * 0.65 - 48;
+    ctx.beginPath();
+    ctx.moveTo(hx, fy - 18);
+    ctx.lineTo(cardW - outerPad, fy - 18);
+    ctx.strokeStyle = theme.border;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    const today = new Date().toISOString().slice(0, 10);
+    ctx.fillStyle = theme.textSecondary;
+    ctx.font = '500 22px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`設計者：${opts.author || 'BeadCraft 手作工坊'}`, hx, fy + 16);
+
+    ctx.textAlign = 'right';
+    ctx.fillText(`製作日期：${today} · BeadCraft Studio`, cardW - outerPad, fy + 16);
+
+    return canvas;
+  }
+
+  function downloadPNG(canvas, filename) {
+    const safeName = (filename || 'beadcraft-pattern').replace(/[\\/:*?"<>|]/g, '_') + '.png';
+    if (canvas.toBlob) {
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = safeName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }, 'image/png');
+    } else {
+      const link = document.createElement('a');
+      link.href = canvas.toDataURL('image/png');
+      link.download = safeName;
+      link.click();
+    }
+  }
+
+  function printCard(canvas) {
+    const img = document.getElementById('print-sheet-img');
+    if (!img) return;
+    img.onload = () => {
+      global.print();
+    };
+    img.src = canvas.toDataURL('image/png');
+  }
+
+  BeadStudio.Exporter = {
+    computeBom,
+    renderPatternCard,
+    downloadPNG,
+    printCard
+  };
+})(window);
+
+;
+/* === storage.js === */
+/**
+ * BeadCraft Studio — Local Storage Persistence & JSON Project Portability
+ */
+(function (global) {
+  'use strict';
+
+  const BeadStudio = (global.BeadStudio = global.BeadStudio || {});
+
+  const KEYS = {
+    DRAFT: 'beadcraft_draft_v1',
+    PROJECTS: 'beadcraft_projects_v1',
+    THEME: 'beadcraft_theme_v1'
+  };
+
+  function safeGet(key) {
+    try {
+      return global.localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function safeSet(key, val) {
+    try {
+      global.localStorage.setItem(key, val);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function saveTheme(theme) {
+    safeSet(KEYS.THEME, theme);
+  }
+
+  function loadTheme() {
+    const t = safeGet(KEYS.THEME);
+    return t === 'light' || t === 'dark' ? t : 'dark';
+  }
+
+  function validateProject(data) {
+    if (!data || typeof data !== 'object') return false;
+    if (!Number.isInteger(data.width) || !Number.isInteger(data.height)) return false;
+    if (data.width < 8 || data.width > 128 || data.height < 8 || data.height > 128) return false;
+    if (!Array.isArray(data.grid) || data.grid.length !== data.width * data.height) return false;
+    return true;
+  }
+
+  function sanitizeGrid(grid) {
+    const { BY_CODE } = BeadStudio.Palette;
+    return grid.map((cell) => (cell && BY_CODE[cell] ? cell : null));
+  }
+
+  function saveDraft(projectData) {
+    const payload = {
+      title: String(projectData.title || '未命名拼豆'),
+      width: projectData.width,
+      height: projectData.height,
+      grid: projectData.grid,
+      updatedAt: Date.now()
+    };
+    return safeSet(KEYS.DRAFT, JSON.stringify(payload));
+  }
+
+  function loadDraft() {
+    const raw = safeGet(KEYS.DRAFT);
+    if (!raw) return null;
+    try {
+      const parsed = JSON.parse(raw);
+      if (!validateProject(parsed)) return null;
+      parsed.grid = sanitizeGrid(parsed.grid);
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function listProjects() {
+    const raw = safeGet(KEYS.PROJECTS);
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveProject(projectData, thumbnailUrl) {
+    const list = listProjects();
+    const entry = {
+      id: 'proj_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      title: String(projectData.title || '未命名拼豆圖卡'),
+      width: projectData.width,
+      height: projectData.height,
+      grid: projectData.grid.slice(),
+      thumbnail: thumbnailUrl || '',
+      updatedAt: Date.now()
+    };
+    list.unshift(entry);
+    // Keep up to 24 saved projects to fit comfortably within localStorage limits
+    const trimmed = list.slice(0, 24);
+    safeSet(KEYS.PROJECTS, JSON.stringify(trimmed));
+    return entry;
+  }
+
+  function deleteProject(id) {
+    const list = listProjects().filter((p) => p.id !== id);
+    safeSet(KEYS.PROJECTS, JSON.stringify(list));
+    return list;
+  }
+
+  function exportJSON(projectData) {
+    const payload = {
+      app: 'BeadCraft Studio',
+      version: 1,
+      title: projectData.title || '未命名拼豆',
+      width: projectData.width,
+      height: projectData.height,
+      grid: projectData.grid,
+      exportedAt: new Date().toISOString()
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = (payload.title || 'beadcraft').replace(/[\\/:*?"<>|]/g, '_') + '.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function importJSON(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          if (!validateProject(parsed)) {
+            reject(new Error('JSON 格式不正確或缺少畫布資料'));
+            return;
+          }
+          parsed.grid = sanitizeGrid(parsed.grid);
+          resolve(parsed);
+        } catch (err) {
+          reject(new Error('無法解析 JSON 檔案'));
+        }
+      };
+      reader.onerror = () => reject(new Error('讀取檔案失敗'));
+      reader.readAsText(file);
+    });
+  }
+
+  BeadStudio.Storage = {
+    saveTheme,
+    loadTheme,
+    saveDraft,
+    loadDraft,
+    listProjects,
+    saveProject,
+    deleteProject,
+    exportJSON,
+    importJSON
+  };
+})(window);
+
+;
+/* === app.js === */
+/**
+ * BeadCraft Studio — Main Application Controller & Editor Engine
+ */
+(function (global) {
+  'use strict';
+
+  const BeadStudio = (global.BeadStudio = global.BeadStudio || {});
+
+  const { Palette, Templates, Renderer, Importer, Exporter, Storage } = BeadStudio;
+
+  const state = {
+    title: '微笑小柴犬',
+    width: 24,
+    height: 24,
+    grid: [],
+    theme: 'dark',
+    renderMode: 'bead3d',
+    tool: 'pen',
+    activeColor: 'A07',
+    recentColors: ['A07', 'A06', 'H02', 'G09', 'E02', 'F02'],
+    mirrorX: false,
+    mirrorY: false,
+    showCodes: true,
+    showGrid: true,
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    hoverCell: null,
+    spotlightColor: null,
+    isPanning: false,
+    spaceHeld: false,
+    undoStack: [],
+    redoStack: [],
+    familyFilter: 'ALL',
+    searchQuery: ''
+  };
+
+  // DOM Cache
+  const el = {};
+
+  function cacheDom() {
+    el.canvas = document.getElementById('bead-canvas');
+    el.viewport = document.getElementById('canvas-viewport');
+    el.titleInput = document.getElementById('project-title');
+    el.gridSizeSelect = document.getElementById('grid-size-select');
+    el.btnUndo = document.getElementById('btn-undo');
+    el.btnRedo = document.getElementById('btn-redo');
+    el.btnTheme = document.getElementById('btn-theme-toggle');
+    el.btnMirrorX = document.getElementById('btn-mirror-x');
+    el.btnMirrorY = document.getElementById('btn-mirror-y');
+    el.btnToggleCodes = document.getElementById('btn-toggle-codes');
+    el.btnToggleGrid = document.getElementById('btn-toggle-grid');
+    el.btnClear = document.getElementById('btn-clear-canvas');
+
+    el.coordReadout = document.getElementById('coord-readout');
+    el.hoverSwatch = document.getElementById('hover-swatch');
+    el.hoverCodeText = document.getElementById('hover-code-text');
+    el.zoomReset = document.getElementById('btn-zoom-reset');
+
+    el.inspectorPanel = document.getElementById('inspector-panel');
+    el.activeBeadPreview = document.getElementById('active-bead-preview');
+    el.activeColorCode = document.getElementById('active-color-code');
+    el.activeColorHex = document.getElementById('active-color-hex');
+    el.activeColorName = document.getElementById('active-color-name');
+    el.paletteSearch = document.getElementById('palette-search');
+    el.familyPills = document.getElementById('family-pills');
+    el.recentSwatches = document.getElementById('recent-swatches');
+    el.paletteGrid = document.getElementById('palette-grid');
+
+    el.bomBadge = document.getElementById('bom-tab-badge');
+    el.bomTotal = document.getElementById('bom-total-beads');
+    el.bomColorCount = document.getElementById('bom-color-count');
+    el.bomSizeMini = document.getElementById('bom-size-mini');
+    el.bomSizeMidi = document.getElementById('bom-size-midi');
+    el.bomList = document.getElementById('bom-list');
+
+    // Import Modal
+    el.modalImport = document.getElementById('modal-import');
+    el.importDropzone = document.getElementById('import-dropzone');
+    el.importDropEmpty = document.getElementById('import-dropzone-empty');
+    el.importFileInput = document.getElementById('import-file-input');
+    el.importPreviewCanvas = document.getElementById('import-preview-canvas');
+    el.importStatsBadge = document.getElementById('import-stats-badge');
+    el.btnChangeImportImg = document.getElementById('btn-change-import-img');
+    el.impGridSize = document.getElementById('imp-grid-size');
+    el.impMaxColors = document.getElementById('imp-max-colors');
+    el.impContrast = document.getElementById('imp-contrast');
+    el.impSaturation = document.getElementById('imp-saturation');
+    el.impBgMode = document.getElementById('imp-bg-mode');
+    el.impBgTolerance = document.getElementById('imp-bg-tolerance');
+    el.impToleranceWrap = document.getElementById('imp-tolerance-wrap');
+    el.impDither = document.getElementById('imp-dither');
+    el.btnApplyImport = document.getElementById('btn-apply-import');
+
+    // Export Modal
+    el.modalExport = document.getElementById('modal-export');
+    el.exportPreviewCanvas = document.getElementById('export-preview-canvas');
+    el.expTitle = document.getElementById('exp-title');
+    el.expAuthor = document.getElementById('exp-author');
+    el.expShowCodes = document.getElementById('exp-show-codes');
+    el.expShowCoords = document.getElementById('exp-show-coords');
+    el.expShowBom = document.getElementById('exp-show-bom');
+
+    // Gallery Modal
+    el.modalGallery = document.getElementById('modal-gallery');
+    el.templateGalleryGrid = document.getElementById('template-gallery-grid');
+    el.savedProjectsGrid = document.getElementById('saved-projects-grid');
+    el.importJsonInput = document.getElementById('import-json-input');
+
+    el.toastContainer = document.getElementById('toast-container');
+  }
+
+  function showToast(msg) {
+    const item = document.createElement('div');
+    item.className = 'toast-item';
+    item.textContent = msg;
+    el.toastContainer.appendChild(item);
+    setTimeout(() => {
+      item.style.opacity = '0';
+      item.style.transform = 'translateY(8px)';
+      item.style.transition = 'all 180ms ease';
+      setTimeout(() => item.remove(), 190);
+    }, 2400);
+  }
+
+  /* ========================================================================
+     Undo / Redo & History
+     ======================================================================== */
+  function snapshot() {
+    return {
+      width: state.width,
+      height: state.height,
+      grid: state.grid.slice()
+    };
+  }
+
+  function pushUndo(prevSnap) {
+    state.undoStack.push(prevSnap);
+    if (state.undoStack.length > 80) state.undoStack.shift();
+    state.redoStack = [];
+    updateHistoryButtons();
+  }
+
+  function undo() {
+    if (state.undoStack.length === 0) return;
+    state.redoStack.push(snapshot());
+    const prev = state.undoStack.pop();
+    state.width = prev.width;
+    state.height = prev.height;
+    state.grid = prev.grid;
+    el.gridSizeSelect.value = String(state.width);
+    updateHistoryButtons();
+    renderAll();
+    scheduleDraftSave();
+  }
+
+  function redo() {
+    if (state.redoStack.length === 0) return;
+    state.undoStack.push(snapshot());
+    const next = state.redoStack.pop();
+    state.width = next.width;
+    state.height = next.height;
+    state.grid = next.grid;
+    el.gridSizeSelect.value = String(state.width);
+    updateHistoryButtons();
+    renderAll();
+    scheduleDraftSave();
+  }
+
+  function updateHistoryButtons() {
+    el.btnUndo.disabled = state.undoStack.length === 0;
+    el.btnRedo.disabled = state.redoStack.length === 0;
+  }
+
+  let draftTimer = null;
+  function scheduleDraftSave() {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(() => {
+      Storage.saveDraft({
+        title: state.title,
+        width: state.width,
+        height: state.height,
+        grid: state.grid
+      });
+    }, 350);
+  }
+
+  /* ========================================================================
+     Theme, Zoom & Canvas Rendering
+     ======================================================================== */
+  function applyTheme(theme) {
+    state.theme = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    Storage.saveTheme(state.theme);
+    requestDraw();
+  }
+
+  function fitView() {
+    const rect = el.viewport.getBoundingClientRect();
+    const padX = global.innerWidth <= 640 ? 40 : 140;
+    const padY = global.innerWidth <= 640 ? 150 : 120;
+    const availW = Math.max(160, rect.width - padX);
+    const availH = Math.max(160, rect.height - padY);
+    const targetZoom = Math.min(availW / (state.width * 28), availH / (state.height * 28));
+    state.zoom = Math.max(0.35, Math.min(2.4, targetZoom));
+    state.panX = 0;
+    state.panY = 0;
+    updateZoomReadout();
+    requestDraw();
+  }
+
+  function setZoom(newZoom, anchorX, anchorY) {
+    const clamped = Math.max(0.28, Math.min(3.5, newZoom));
+    if (anchorX !== undefined && anchorY !== undefined) {
+      const rect = el.canvas.getBoundingClientRect();
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const ratio = clamped / state.zoom;
+      state.panX = (anchorX - cx) - (anchorX - cx - state.panX) * ratio;
+      state.panY = (anchorY - cy) - (anchorY - cy - state.panY) * ratio;
+    }
+    state.zoom = clamped;
+    updateZoomReadout();
+    requestDraw();
+  }
+
+  function updateZoomReadout() {
+    el.zoomReset.textContent = Math.round(state.zoom * 100) + '%';
+  }
+
+  let rafPending = false;
+  function requestDraw() {
+    if (rafPending) return;
+    rafPending = true;
+    global.requestAnimationFrame(() => {
+      rafPending = false;
+      Renderer.drawWorkspace(el.canvas, state);
+    });
+  }
+
+  function renderAll() {
+    requestDraw();
+    renderBom();
+  }
+
+  /* ========================================================================
+     Palette & BOM Inspector
+     ======================================================================== */
+  function setActiveColor(code) {
+    const color = Palette.BY_CODE[code];
+    if (!color) return;
+    state.activeColor = code;
+
+    el.activeBeadPreview.style.background = `radial-gradient(circle at 32% 30%, ${Renderer.adjustHex(color.hex, 30)} 0%, ${color.hex} 62%, ${Renderer.adjustHex(color.hex, -28)} 100%)`;
+    el.activeColorCode.textContent = color.code;
+    el.activeColorHex.textContent = color.hex;
+    el.activeColorName.textContent = color.name;
+
+    // Update recent colors
+    state.recentColors = [code].concat(state.recentColors.filter((c) => c !== code)).slice(0, 8);
+    renderRecentSwatches();
+
+    // Update selected swatch highlight
+    const swatches = el.paletteGrid.querySelectorAll('.bead-swatch');
+    swatches.forEach((btn) => {
+      btn.classList.toggle('is-selected', btn.dataset.code === code);
+    });
+  }
+
+  function createSwatchButton(color) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bead-swatch' + (state.activeColor === color.code ? ' is-selected' : '');
+    btn.dataset.code = color.code;
+    btn.title = `${color.code} ${color.name} (${color.hex})`;
+    btn.style.setProperty('--swatch-color', color.hex);
+    btn.setAttribute('aria-label', `${color.code} ${color.name}`);
+    btn.addEventListener('click', () => {
+      setActiveColor(color.code);
+      if (state.tool === 'eraser' || state.tool === 'eyedropper') {
+        setTool('pen');
+      }
+    });
+    return btn;
+  }
+
+  function renderRecentSwatches() {
+    el.recentSwatches.innerHTML = '';
+    state.recentColors.forEach((code) => {
+      const color = Palette.BY_CODE[code];
+      if (!color) return;
+      el.recentSwatches.appendChild(createSwatchButton(color));
+    });
+  }
+
+  function renderPaletteGrid() {
+    const q = state.searchQuery.trim().toUpperCase();
+    const fam = state.familyFilter;
+    el.paletteGrid.innerHTML = '';
+
+    const filtered = Palette.PALETTE.filter((c) => {
+      if (fam !== 'ALL') {
+        if (fam === 'FE' && c.family !== 'F' && c.family !== 'E') return false;
+        if (fam === 'CD' && c.family !== 'C' && c.family !== 'D') return false;
+        if (fam.length === 1 && c.family !== fam) return false;
+      }
+      if (q && !c.code.includes(q) && !c.name.toUpperCase().includes(q)) return false;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      el.paletteGrid.innerHTML = '<div class="empty-state-box" style="grid-column: 1 / -1;">找不到符合的色號</div>';
+      return;
+    }
+
+    filtered.forEach((color) => {
+      el.paletteGrid.appendChild(createSwatchButton(color));
+    });
+  }
+
+  function renderBom() {
+    const bom = Exporter.computeBom(state.grid);
+    el.bomBadge.textContent = String(bom.items.length);
+    el.bomTotal.textContent = String(bom.total);
+    el.bomColorCount.textContent = String(bom.items.length);
+    el.bomSizeMini.textContent = `${(state.width * 0.26).toFixed(1)} × ${(state.height * 0.26).toFixed(1)}`;
+    el.bomSizeMidi.textContent = `${(state.width * 0.5).toFixed(1)} × ${(state.height * 0.5).toFixed(1)}`;
+
+    el.bomList.innerHTML = '';
+    if (bom.items.length === 0) {
+      el.bomList.innerHTML = '<div class="empty-state-box">畫布目前空白，開始點繪拼豆吧！</div>';
+      return;
+    }
+
+    const maxCount = bom.items[0].count;
+    bom.items.forEach(({ color, count }) => {
+      const row = document.createElement('div');
+      row.className = 'bom-row';
+      row.innerHTML = `
+        <span class="bom-row-dot" style="background:${color.hex}"></span>
+        <span class="bom-row-code">${color.code}</span>
+        <span class="bom-row-name">${color.name}</span>
+        <span class="bom-row-count">× ${count}</span>
+        <span class="bom-row-bar" style="width:${Math.max(8, (count / maxCount) * 100)}%"></span>
+      `;
+      row.addEventListener('mouseenter', () => {
+        state.spotlightColor = color.code;
+        requestDraw();
+      });
+      row.addEventListener('mouseleave', () => {
+        state.spotlightColor = null;
+        requestDraw();
+      });
+      row.addEventListener('click', () => {
+        setActiveColor(color.code);
+        setTool('pen');
+        showToast(`已切換畫筆色號：${color.code} ${color.name}`);
+      });
+      el.bomList.appendChild(row);
+    });
+  }
+
+  /* ========================================================================
+     Canvas Drawing Tools & Pointer Interactions (Mouse + Touch + Pinch)
+     ======================================================================== */
+  function setTool(tool) {
+    state.tool = tool;
+    document.querySelectorAll('.tool-btn[data-tool]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.tool === tool);
+    });
+    el.canvas.style.cursor = tool === 'eyedropper' ? 'copy' : 'crosshair';
+  }
+
+  function screenToCell(clientX, clientY) {
+    const rect = el.canvas.getBoundingClientRect();
+    const lx = clientX - rect.left;
+    const ly = clientY - rect.top;
+    const layout = Renderer.computeBoardLayout(rect.width, rect.height, state);
+    const gx = Math.floor((lx - layout.originX) / layout.cellSize);
+    const gy = Math.floor((ly - layout.originY) / layout.cellSize);
+    if (gx < 0 || gx >= state.width || gy < 0 || gy >= state.height) return null;
+    return { x: gx, y: gy };
+  }
+
+  function updateHoverHud(cell) {
+    if (!cell) {
+      el.coordReadout.textContent = `${state.width}×${state.height}`;
+      el.hoverSwatch.style.background = 'transparent';
+      el.hoverCodeText.textContent = '移動至豆板查看座標';
+      return;
+    }
+
+    const colLabel = Palette.colIndexToLetters(cell.x);
+    el.coordReadout.textContent = `${colLabel}${cell.y + 1}`;
+    const code = state.grid[cell.y * state.width + cell.x];
+    const color = code ? Palette.BY_CODE[code] : null;
+    if (color) {
+      el.hoverSwatch.style.background = color.hex;
+      el.hoverCodeText.textContent = `${color.code} ${color.name}`;
+    } else {
+      el.hoverSwatch.style.background = 'transparent';
+      el.hoverCodeText.textContent = '空白豆孔';
+    }
+  }
+
+  function paintCell(x, y, value) {
+    const pts = Renderer.getSymmetricCells(x, y, state.width, state.height, state.mirrorX, state.mirrorY);
+    let changed = false;
+    pts.forEach((pt) => {
+      const idx = pt.y * state.width + pt.x;
+      if (state.grid[idx] !== value) {
+        state.grid[idx] = value;
+        changed = true;
+      }
+    });
+    return changed;
+  }
+
+  function paintLine(x0, y0, x1, y1, value) {
+    let changed = false;
+    let dx = Math.abs(x1 - x0);
+    let dy = Math.abs(y1 - y0);
+    let sx = x0 < x1 ? 1 : -1;
+    let sy = y0 < y1 ? 1 : -1;
+    let err = dx - dy;
+
+    let cx = x0;
+    let cy = y0;
+    while (true) {
+      if (paintCell(cx, cy, value)) changed = true;
+      if (cx === x1 && cy === y1) break;
+      const e2 = 2 * err;
+      if (e2 > -dy) {
+        err -= dy;
+        cx += sx;
+      }
+      if (e2 < dx) {
+        err += dx;
+        cy += sy;
+      }
+    }
+    return changed;
+  }
+
+  function floodFillAt(startX, startY, newValue) {
+    const seeds = Renderer.getSymmetricCells(startX, startY, state.width, state.height, state.mirrorX, state.mirrorY);
+    let changed = false;
+
+    seeds.forEach((seed) => {
+      const target = state.grid[seed.y * state.width + seed.x];
+      if (target === newValue) return;
+      const queue = [[seed.x, seed.y]];
+      const visited = new Uint8Array(state.width * state.height);
+      visited[seed.y * state.width + seed.x] = 1;
+
+      let head = 0;
+      while (head < queue.length) {
+        const [cx, cy] = queue[head++];
+        const idx = cy * state.width + cx;
+        state.grid[idx] = newValue;
+        changed = true;
+
+        const neighbors = [
+          [cx - 1, cy],
+          [cx + 1, cy],
+          [cx, cy - 1],
+          [cx, cy + 1]
+        ];
+        for (let i = 0; i < 4; i++) {
+          const nx = neighbors[i][0];
+          const ny = neighbors[i][1];
+          if (nx < 0 || nx >= state.width || ny < 0 || ny >= state.height) continue;
+          const nIdx = ny * state.width + nx;
+          if (visited[nIdx]) continue;
+          if (state.grid[nIdx] === target) {
+            visited[nIdx] = 1;
+            queue.push([nx, ny]);
+          }
+        }
+      }
+    });
+
+    return changed;
+  }
+
+  function replaceColorAt(x, y, newValue) {
+    const target = state.grid[y * state.width + x];
+    if (target === newValue) return false;
+    let changed = false;
+    for (let i = 0; i < state.grid.length; i++) {
+      if (state.grid[i] === target) {
+        state.grid[i] = newValue;
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
+  function setupCanvasPointers() {
+    const activePointers = new Map();
+    let drawingActive = false;
+    let strokeButton = 0;
+    let strokeSnap = null;
+    let strokeMutated = false;
+    let lastCell = null;
+    let panStart = null;
+    let pinchState = null;
+
+    el.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    el.canvas.addEventListener('pointerdown', (e) => {
+      el.canvas.setPointerCapture(e.pointerId);
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      // 2-finger pinch zoom & pan on touch devices
+      if (activePointers.size === 2) {
+        drawingActive = false;
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const midX = (pts[0].x + pts[1].x) / 2;
+        const midY = (pts[0].y + pts[1].y) / 2;
+        pinchState = { dist, zoom: state.zoom, midX, midY, panX: state.panX, panY: state.panY };
+        return;
+      }
+
+      // Middle click or Space+drag panning
+      if (e.button === 1 || state.spaceHeld) {
+        state.isPanning = true;
+        panStart = { x: e.clientX, y: e.clientY, panX: state.panX, panY: state.panY };
+        el.canvas.style.cursor = 'grabbing';
+        return;
+      }
+
+      if (e.button !== 0 && e.button !== 2) return;
+
+      const cell = screenToCell(e.clientX, e.clientY);
+      state.hoverCell = cell;
+      updateHoverHud(cell);
+      if (!cell) return;
+
+      // Eyedropper
+      if (state.tool === 'eyedropper' && e.button === 0) {
+        const picked = state.grid[cell.y * state.width + cell.x];
+        if (picked) {
+          setActiveColor(picked);
+          setTool('pen');
+          showToast(`已吸取色號：${picked}`);
+        }
+        return;
+      }
+
+      const paintValue = e.button === 2 || state.tool === 'eraser' ? null : state.activeColor;
+      const preSnap = snapshot();
+
+      if (state.tool === 'bucket' && e.button === 0) {
+        if (floodFillAt(cell.x, cell.y, paintValue)) {
+          pushUndo(preSnap);
+          renderAll();
+          scheduleDraftSave();
+        }
+        return;
+      }
+
+      if (state.tool === 'replace' && e.button === 0) {
+        if (replaceColorAt(cell.x, cell.y, paintValue)) {
+          pushUndo(preSnap);
+          renderAll();
+          scheduleDraftSave();
+          showToast('已完成整色替換');
+        }
+        return;
+      }
+
+      // Continuous Pen / Eraser stroke
+      drawingActive = true;
+      strokeButton = e.button;
+      strokeSnap = preSnap;
+      strokeMutated = paintCell(cell.x, cell.y, paintValue);
+      lastCell = cell;
+      if (strokeMutated) renderAll();
+      else requestDraw();
+    });
+
+    el.canvas.addEventListener('pointermove', (e) => {
+      if (activePointers.has(e.pointerId)) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+
+      if (pinchState && activePointers.size === 2) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const midX = (pts[0].x + pts[1].x) / 2;
+        const midY = (pts[0].y + pts[1].y) / 2;
+        const factor = dist / Math.max(10, pinchState.dist);
+        state.zoom = Math.max(0.28, Math.min(3.5, pinchState.zoom * factor));
+        state.panX = pinchState.panX + (midX - pinchState.midX);
+        state.panY = pinchState.panY + (midY - pinchState.midY);
+        updateZoomReadout();
+        requestDraw();
+        return;
+      }
+
+      if (state.isPanning && panStart) {
+        state.panX = panStart.panX + (e.clientX - panStart.x);
+        state.panY = panStart.panY + (e.clientY - panStart.y);
+        requestDraw();
+        return;
+      }
+
+      const cell = screenToCell(e.clientX, e.clientY);
+      state.hoverCell = cell;
+      updateHoverHud(cell);
+
+      if (drawingActive && cell) {
+        const paintValue = strokeButton === 2 || state.tool === 'eraser' ? null : state.activeColor;
+        const from = lastCell || cell;
+        if (paintLine(from.x, from.y, cell.x, cell.y, paintValue)) {
+          strokeMutated = true;
+          renderAll();
+        }
+        lastCell = cell;
+      } else {
+        requestDraw();
+      }
+    });
+
+    function endPointer(e) {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinchState = null;
+
+      if (state.isPanning) {
+        state.isPanning = false;
+        panStart = null;
+        el.canvas.style.cursor = state.spaceHeld ? 'grab' : state.tool === 'eyedropper' ? 'copy' : 'crosshair';
+      }
+
+      if (drawingActive) {
+        drawingActive = false;
+        if (strokeMutated && strokeSnap) {
+          pushUndo(strokeSnap);
+          scheduleDraftSave();
+        }
+        strokeSnap = null;
+        strokeMutated = false;
+        lastCell = null;
+      }
+    }
+
+    el.canvas.addEventListener('pointerup', endPointer);
+    el.canvas.addEventListener('pointercancel', endPointer);
+    el.canvas.addEventListener('pointerleave', () => {
+      state.hoverCell = null;
+      updateHoverHud(null);
+      requestDraw();
+    });
+
+    el.canvas.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+        const rect = el.canvas.getBoundingClientRect();
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        setZoom(state.zoom * factor, e.clientX - rect.left, e.clientY - rect.top);
+      },
+      { passive: false }
+    );
+  }
+
+  /* ========================================================================
+     Grid Resize & Clear
+     ======================================================================== */
+  function resizeBoard(newSize) {
+    if (newSize === state.width && newSize === state.height) return;
+    pushUndo(snapshot());
+
+    const nextGrid = new Array(newSize * newSize).fill(null);
+    const offsetX = Math.floor((newSize - state.width) / 2);
+    const offsetY = Math.floor((newSize - state.height) / 2);
+
+    for (let y = 0; y < state.height; y++) {
+      for (let x = 0; x < state.width; x++) {
+        const nx = x + offsetX;
+        const ny = y + offsetY;
+        if (nx >= 0 && nx < newSize && ny >= 0 && ny < newSize) {
+          nextGrid[ny * newSize + nx] = state.grid[y * state.width + x];
+        }
+      }
+    }
+
+    state.width = newSize;
+    state.height = newSize;
+    state.grid = nextGrid;
+    fitView();
+    renderAll();
+    scheduleDraftSave();
+    showToast(`畫布已調整為 ${newSize} × ${newSize}`);
+  }
+
+  /* ========================================================================
+     Modals Helpers
+     ======================================================================== */
+  function openModal(modalEl) {
+    modalEl.hidden = false;
+  }
+
+  function closeModal(modalEl) {
+    modalEl.hidden = true;
+  }
+
+  /* ========================================================================
+     Photo-to-Bead Importer Modal
+     ======================================================================== */
+  let loadedImportImage = null;
+  let lastImportResult = null;
+  let importPreviewTimer = null;
+
+  function loadImportFile(file) {
+    if (!file || !file.type.startsWith('image/')) {
+      showToast('請選擇圖片檔案 (PNG / JPG / WebP)');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        loadedImportImage = img;
+        el.importDropEmpty.hidden = true;
+        el.importPreviewCanvas.hidden = false;
+        el.btnChangeImportImg.hidden = false;
+        el.btnApplyImport.disabled = false;
+        runImportPreview();
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function runImportPreview() {
+    if (!loadedImportImage) return;
+    const size = parseInt(el.impGridSize.value, 10) || 24;
+    const opts = {
+      targetWidth: size,
+      targetHeight: size,
+      maxColors: parseInt(el.impMaxColors.value, 10),
+      contrast: parseInt(el.impContrast.value, 10),
+      saturation: parseInt(el.impSaturation.value, 10),
+      bgMode: el.impBgMode.value,
+      bgTolerance: parseInt(el.impBgTolerance.value, 10),
+      dither: el.impDither.checked
+    };
+
+    lastImportResult = Importer.convertImage(loadedImportImage, opts);
+    Renderer.drawThumbnail(el.importPreviewCanvas, size, size, lastImportResult.grid, 'bead3d');
+    el.importStatsBadge.textContent = `${size}×${size} 格 · 使用 ${lastImportResult.usedColorCount} 色 · 共 ${lastImportResult.totalBeads} 顆`;
+  }
+
+  function scheduleImportPreview() {
+    clearTimeout(importPreviewTimer);
+    importPreviewTimer = setTimeout(runImportPreview, 60);
+  }
+
+  function setupImportModal() {
+    el.importDropzone.addEventListener('click', () => el.importFileInput.click());
+    el.btnChangeImportImg.addEventListener('click', () => el.importFileInput.click());
+
+    el.importFileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        loadImportFile(e.target.files[0]);
+      }
+      e.target.value = '';
+    });
+
+    el.importDropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      el.importDropzone.classList.add('is-dragover');
+    });
+    el.importDropzone.addEventListener('dragleave', () => {
+      el.importDropzone.classList.remove('is-dragover');
+    });
+    el.importDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      el.importDropzone.classList.remove('is-dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        loadImportFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    const syncLabels = () => {
+      document.getElementById('val-max-colors').textContent = `${el.impMaxColors.value} 色`;
+      document.getElementById('val-contrast').textContent = el.impContrast.value;
+      document.getElementById('val-saturation').textContent = el.impSaturation.value;
+      document.getElementById('val-bg-tolerance').textContent = el.impBgTolerance.value;
+      el.impToleranceWrap.style.display = el.impBgMode.value !== 'none' ? 'block' : 'none';
+    };
+
+    const syncLabelsAndPreview = () => {
+      syncLabels();
+      scheduleImportPreview();
+    };
+
+    syncLabels();
+
+    [el.impGridSize, el.impMaxColors, el.impContrast, el.impSaturation, el.impBgMode, el.impBgTolerance, el.impDither].forEach((input) => {
+      input.addEventListener('input', syncLabelsAndPreview);
+      input.addEventListener('change', syncLabelsAndPreview);
+    });
+
+    el.btnApplyImport.addEventListener('click', () => {
+      if (!lastImportResult) return;
+      const newSize = parseInt(el.impGridSize.value, 10) || 24;
+      pushUndo(snapshot());
+      state.width = newSize;
+      state.height = newSize;
+      state.grid = lastImportResult.grid.slice();
+      el.gridSizeSelect.value = String(newSize);
+      fitView();
+      renderAll();
+      scheduleDraftSave();
+      closeModal(el.modalImport);
+      showToast(`已套用轉換結果（${lastImportResult.totalBeads} 顆拼豆），可繼續微調修色！`);
+    });
+  }
+
+  /* ========================================================================
+     Pattern Card Export Modal
+     ======================================================================== */
+  let exportSettings = {
+    cardTheme: 'atelier',
+    beadStyle: 'flat'
+  };
+  let renderedExportCanvas = null;
+  let exportTimer = null;
+
+  function updateExportPreview() {
+    renderedExportCanvas = Exporter.renderPatternCard(state, {
+      title: el.expTitle.value.trim() || state.title || '未命名拼豆圖卡',
+      author: el.expAuthor.value.trim() || 'BeadCraft 手作工坊',
+      cardTheme: exportSettings.cardTheme,
+      beadStyle: exportSettings.beadStyle,
+      showCodes: el.expShowCodes.checked,
+      showCoords: el.expShowCoords.checked,
+      showBom: el.expShowBom.checked
+    });
+
+    const target = el.exportPreviewCanvas;
+    target.width = renderedExportCanvas.width;
+    target.height = renderedExportCanvas.height;
+    const ctx = target.getContext('2d');
+    ctx.drawImage(renderedExportCanvas, 0, 0);
+  }
+
+  function scheduleExportPreview() {
+    clearTimeout(exportTimer);
+    exportTimer = setTimeout(updateExportPreview, 80);
+  }
+
+  function setupExportModal() {
+    document.getElementById('btn-open-export').addEventListener('click', () => {
+      el.expTitle.value = state.title;
+      openModal(el.modalExport);
+      updateExportPreview();
+    });
+
+    document.querySelectorAll('#exp-theme-pills .opt-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#exp-theme-pills .opt-pill').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        exportSettings.cardTheme = btn.dataset.expTheme;
+        updateExportPreview();
+      });
+    });
+
+    document.querySelectorAll('#exp-style-pills .opt-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#exp-style-pills .opt-pill').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        exportSettings.beadStyle = btn.dataset.expStyle;
+        updateExportPreview();
+      });
+    });
+
+    [el.expTitle, el.expAuthor, el.expShowCodes, el.expShowCoords, el.expShowBom].forEach((input) => {
+      input.addEventListener('input', scheduleExportPreview);
+      input.addEventListener('change', scheduleExportPreview);
+    });
+
+    document.getElementById('btn-download-png').addEventListener('click', () => {
+      updateExportPreview();
+      if (renderedExportCanvas) {
+        Exporter.downloadPNG(renderedExportCanvas, el.expTitle.value.trim() || state.title);
+        showToast('高清拼豆圖卡 PNG 已下載');
+      }
+    });
+
+    document.getElementById('btn-print-pdf').addEventListener('click', () => {
+      updateExportPreview();
+      if (renderedExportCanvas) {
+        Exporter.printCard(renderedExportCanvas);
+      }
+    });
+  }
+
+  /* ========================================================================
+     Templates & Local Project Gallery Modal
+     ======================================================================== */
+  function loadPatternIntoEditor(data, toastMsg) {
+    pushUndo(snapshot());
+    state.title = data.title || '未命名拼豆';
+    state.width = data.width;
+    state.height = data.height;
+    state.grid = data.grid.slice();
+    el.titleInput.value = state.title;
+    el.gridSizeSelect.value = String(state.width);
+    fitView();
+    renderAll();
+    scheduleDraftSave();
+    closeModal(el.modalGallery);
+    if (toastMsg) showToast(toastMsg);
+  }
+
+  function renderGalleryModal() {
+    // 5 Built-in Templates
+    el.templateGalleryGrid.innerHTML = '';
+    Templates.TEMPLATES.forEach((tpl) => {
+      const grid = Templates.buildTemplateGrid(tpl);
+      const card = document.createElement('div');
+      card.className = 'gallery-card';
+
+      const thumbBox = document.createElement('div');
+      thumbBox.className = 'gallery-thumb-box';
+      const thumbCanvas = document.createElement('canvas');
+      Renderer.drawThumbnail(thumbCanvas, tpl.width, tpl.height, grid, 'bead3d');
+      thumbBox.appendChild(thumbCanvas);
+
+      const title = document.createElement('div');
+      title.className = 'gallery-card-title';
+      title.textContent = tpl.title;
+
+      const meta = document.createElement('div');
+      meta.className = 'gallery-card-meta';
+      meta.textContent = `${tpl.width}×${tpl.height} · ${tpl.subtitle}`;
+
+      const actions = document.createElement('div');
+      actions.className = 'gallery-card-actions';
+      const loadBtn = document.createElement('button');
+      loadBtn.type = 'button';
+      loadBtn.className = 'studio-btn studio-btn-sm';
+      loadBtn.textContent = '載入編輯';
+      const onLoad = () => loadPatternIntoEditor({ title: tpl.title, width: tpl.width, height: tpl.height, grid }, `已載入範例：${tpl.title}`);
+      thumbBox.addEventListener('click', onLoad);
+      loadBtn.addEventListener('click', onLoad);
+      actions.appendChild(loadBtn);
+
+      card.append(thumbBox, title, meta, actions);
+      el.templateGalleryGrid.appendChild(card);
+    });
+
+    // Saved Local Projects
+    el.savedProjectsGrid.innerHTML = '';
+    const projects = Storage.listProjects();
+    if (projects.length === 0) {
+      el.savedProjectsGrid.innerHTML = '<div class="empty-state-box" style="grid-column: 1 / -1;">尚無本機儲存作品，點擊上方「儲存目前作品」即可收藏至作品庫</div>';
+      return;
+    }
+
+    projects.forEach((proj) => {
+      const card = document.createElement('div');
+      card.className = 'gallery-card';
+
+      const thumbBox = document.createElement('div');
+      thumbBox.className = 'gallery-thumb-box';
+      if (proj.thumbnail) {
+        const img = document.createElement('img');
+        img.src = proj.thumbnail;
+        img.alt = proj.title;
+        thumbBox.appendChild(img);
+      } else {
+        const tc = document.createElement('canvas');
+        Renderer.drawThumbnail(tc, proj.width, proj.height, proj.grid, 'bead3d');
+        thumbBox.appendChild(tc);
+      }
+
+      const title = document.createElement('div');
+      title.className = 'gallery-card-title';
+      title.textContent = proj.title;
+
+      const dateStr = new Date(proj.updatedAt).toLocaleDateString('zh-TW');
+      const meta = document.createElement('div');
+      meta.className = 'gallery-card-meta';
+      meta.textContent = `${proj.width}×${proj.height} · ${dateStr}`;
+
+      const actions = document.createElement('div');
+      actions.className = 'gallery-card-actions';
+
+      const loadBtn = document.createElement('button');
+      loadBtn.type = 'button';
+      loadBtn.className = 'studio-btn studio-btn-sm';
+      loadBtn.textContent = '開啟';
+      const onOpen = () => loadPatternIntoEditor(proj, `已開啟作品：${proj.title}`);
+      thumbBox.addEventListener('click', onOpen);
+      loadBtn.addEventListener('click', onOpen);
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'studio-btn studio-btn-sm';
+      delBtn.textContent = '刪除';
+      delBtn.addEventListener('click', () => {
+        Storage.deleteProject(proj.id);
+        renderGalleryModal();
+        showToast('已刪除作品');
+      });
+
+      actions.append(loadBtn, delBtn);
+      card.append(thumbBox, title, meta, actions);
+      el.savedProjectsGrid.appendChild(card);
+    });
+  }
+
+  function setupGalleryModal() {
+    document.getElementById('btn-open-gallery').addEventListener('click', () => {
+      renderGalleryModal();
+      openModal(el.modalGallery);
+    });
+
+    document.getElementById('btn-save-project').addEventListener('click', () => {
+      const thumbCanvas = document.createElement('canvas');
+      Renderer.drawThumbnail(thumbCanvas, state.width, state.height, state.grid, 'bead3d');
+      Storage.saveProject(
+        {
+          title: state.title,
+          width: state.width,
+          height: state.height,
+          grid: state.grid
+        },
+        thumbCanvas.toDataURL('image/png')
+      );
+      renderGalleryModal();
+      showToast(`已儲存「${state.title}」至本機作品庫`);
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      Storage.exportJSON({
+        title: state.title,
+        width: state.width,
+        height: state.height,
+        grid: state.grid
+      });
+      showToast('JSON 專案檔已匯出');
+    });
+
+    el.importJsonInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const proj = await Storage.importJSON(file);
+        loadPatternIntoEditor(proj, `已匯入專案：${proj.title}`);
+      } catch (err) {
+        showToast(err.message || '匯入 JSON 失敗');
+      }
+    });
+  }
+
+  /* ========================================================================
+     UI Wiring & Keyboard Shortcuts
+     ======================================================================== */
+  function setupUiControls() {
+    el.titleInput.addEventListener('input', () => {
+      state.title = el.titleInput.value.trim() || '未命名拼豆';
+      scheduleDraftSave();
+    });
+
+    el.gridSizeSelect.addEventListener('change', () => {
+      resizeBoard(parseInt(el.gridSizeSelect.value, 10));
+    });
+
+    // Render mode segmented control
+    document.querySelectorAll('.seg-btn[data-render-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seg-btn[data-render-mode]').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.renderMode = btn.dataset.renderMode;
+        requestDraw();
+      });
+    });
+
+    el.btnUndo.addEventListener('click', undo);
+    el.btnRedo.addEventListener('click', redo);
+
+    el.btnTheme.addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    document.getElementById('btn-open-import').addEventListener('click', () => {
+      el.impGridSize.value = String(state.width);
+      openModal(el.modalImport);
+    });
+
+    // Tool dock
+    document.querySelectorAll('.tool-btn[data-tool]').forEach((btn) => {
+      btn.addEventListener('click', () => setTool(btn.dataset.tool));
+    });
+
+    el.btnMirrorX.addEventListener('click', () => {
+      state.mirrorX = !state.mirrorX;
+      el.btnMirrorX.classList.toggle('is-active', state.mirrorX);
+      requestDraw();
+    });
+
+    el.btnMirrorY.addEventListener('click', () => {
+      state.mirrorY = !state.mirrorY;
+      el.btnMirrorY.classList.toggle('is-active', state.mirrorY);
+      requestDraw();
+    });
+
+    el.btnToggleCodes.addEventListener('click', () => {
+      state.showCodes = !state.showCodes;
+      el.btnToggleCodes.classList.toggle('is-active', state.showCodes);
+      requestDraw();
+    });
+
+    el.btnToggleGrid.addEventListener('click', () => {
+      state.showGrid = !state.showGrid;
+      el.btnToggleGrid.classList.toggle('is-active', state.showGrid);
+      requestDraw();
+    });
+
+    el.btnClear.addEventListener('click', () => {
+      const hasBeads = state.grid.some(Boolean);
+      if (!hasBeads) return;
+      pushUndo(snapshot());
+      state.grid = new Array(state.width * state.height).fill(null);
+      renderAll();
+      scheduleDraftSave();
+      showToast('已清空畫布（可用 Ctrl+Z 復原）');
+    });
+
+    // Zoom controls
+    document.getElementById('btn-zoom-in').addEventListener('click', () => setZoom(state.zoom * 1.18));
+    document.getElementById('btn-zoom-out').addEventListener('click', () => setZoom(state.zoom * 0.84));
+    el.zoomReset.addEventListener('click', fitView);
+    document.getElementById('btn-fit-view').addEventListener('click', fitView);
+
+    // Inspector tabs
+    document.querySelectorAll('.tab-btn[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn[data-tab]').forEach((b) => {
+          b.classList.toggle('is-active', b === btn);
+          b.setAttribute('aria-selected', String(b === btn));
+        });
+        document.getElementById('tab-palette').classList.toggle('is-active', target === 'palette');
+        document.getElementById('tab-bom').classList.toggle('is-active', target === 'bom');
+      });
+    });
+
+    // Mobile inspector drawer
+    document.getElementById('btn-mobile-inspector').addEventListener('click', () => {
+      el.inspectorPanel.classList.toggle('is-open');
+    });
+    document.getElementById('btn-close-inspector').addEventListener('click', () => {
+      el.inspectorPanel.classList.remove('is-open');
+    });
+
+    // Palette search & filters
+    el.paletteSearch.addEventListener('input', () => {
+      state.searchQuery = el.paletteSearch.value;
+      renderPaletteGrid();
+    });
+
+    el.familyPills.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        el.familyPills.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.familyFilter = btn.dataset.family;
+        renderPaletteGrid();
+      });
+    });
+
+    // Modal close buttons & backdrop click (delegated for reliability)
+    document.addEventListener('click', (e) => {
+      const closeBtn = e.target.closest('[data-close-modal]');
+      if (closeBtn) {
+        const targetModal = document.getElementById(closeBtn.dataset.closeModal);
+        if (targetModal) closeModal(targetModal);
+      }
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeModal(backdrop);
+      });
+    });
+
+    // Global resize
+    global.addEventListener('resize', () => requestDraw());
+  }
+
+  function setupKeyboardShortcuts() {
+    global.addEventListener('keydown', (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+      if (e.key === 'Escape') {
+        [el.modalImport, el.modalExport, el.modalGallery].forEach(closeModal);
+        el.inspectorPanel.classList.remove('is-open');
+        return;
+      }
+
+      if (inField) return;
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) redo();
+        else undo();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+        e.preventDefault();
+        redo();
+        return;
+      }
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        state.spaceHeld = true;
+        if (!state.isPanning) el.canvas.style.cursor = 'grab';
+        return;
+      }
+
+      switch (e.key.toLowerCase()) {
+        case 'b': setTool('pen'); break;
+        case 'e': setTool('eraser'); break;
+        case 'g': setTool('bucket'); break;
+        case 'i': setTool('eyedropper'); break;
+        case 'r': setTool('replace'); break;
+        case 'x': el.btnMirrorX.click(); break;
+        case 'y': el.btnMirrorY.click(); break;
+        case 'h': el.btnToggleGrid.click(); break;
+        case '#': el.btnToggleCodes.click(); break;
+        case '0': fitView(); break;
+        case '=':
+        case '+': setZoom(state.zoom * 1.18); break;
+        case '-': setZoom(state.zoom * 0.84); break;
+      }
+    });
+
+    global.addEventListener('keyup', (e) => {
+      if (e.code === 'Space') {
+        state.spaceHeld = false;
+        if (!state.isPanning) {
+          el.canvas.style.cursor = state.tool === 'eyedropper' ? 'copy' : 'crosshair';
+        }
+      }
+    });
+  }
+
+  /* ========================================================================
+     Boot
+     ======================================================================== */
+  function init() {
+    cacheDom();
+    applyTheme(Storage.loadTheme());
+
+    const draft = Storage.loadDraft();
+    if (draft) {
+      state.title = draft.title;
+      state.width = draft.width;
+      state.height = draft.height;
+      state.grid = draft.grid;
+    } else {
+      const def = Templates.TEMPLATES[0];
+      state.title = def.title;
+      state.width = def.width;
+      state.height = def.height;
+      state.grid = Templates.buildTemplateGrid(def);
+    }
+
+    el.titleInput.value = state.title;
+    el.gridSizeSelect.value = String(state.width);
+
+    renderPaletteGrid();
+    setActiveColor('A07');
+    setupCanvasPointers();
+    setupImportModal();
+    setupExportModal();
+    setupGalleryModal();
+    setupUiControls();
+    setupKeyboardShortcuts();
+
+    updateHistoryButtons();
+    fitView();
+    renderAll();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})(window);
+
+  </script>
+</body>
+</html>
