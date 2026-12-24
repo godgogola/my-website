@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8efda">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Say! 口說練習＆複習台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f8efda;
+      --paper-light: #fffaf0;
+      --paper-warm: #f3e6c8;
+      --ink: #25231f;
+      --muted: #6c665c;
+      --yellow: #f4c84d;
+      --yellow-soft: #fff2be;
+      --coral: #ef806b;
+      --coral-deep: #d95d47;
+      --coral-soft: #fde2dc;
+      --mint: #91c9ae;
+      --mint-soft: #dcf0e5;
+      --blue: #86b8cf;
+      --blue-soft: #ddeef5;
+      --pink: #eab2b1;
+      --line: #2d2924;
+      --shadow: 4px 4px 0 rgba(37, 35, 31, 0.9);
+      --shadow-sm: 2px 3px 0 rgba(37, 35, 31, 0.85);
+      --shadow-soft: 4px 5px 0 rgba(37, 35, 31, 0.14);
+      --radius: 14px;
+      --font: "Plus Jakarta Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      min-height: 100dvh;
+      line-height: 1.5;
+    }
+    body {
+      padding-bottom: calc(env(safe-area-inset-bottom) + 18px);
+      overflow-x: hidden;
+    }
+    .paper-noise {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(45, 38, 29, 0.11) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 78% 64%, rgba(45, 38, 29, 0.08) 0 1px, transparent 1.2px);
+      background-size: 20px 24px, 32px 30px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+    button { cursor: pointer; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(248, 239, 218, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--line);
+      padding: calc(env(safe-area-inset-top) + 10px) 14px 10px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-bubble {
+      background: var(--yellow);
+      border: 2px solid var(--line);
+      border-radius: 48% 52% 45% 55%;
+      padding: 6px 9px;
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1;
+      box-shadow: 2px 2px 0 var(--line);
+      transform: rotate(-3deg);
+    }
+    .brand-text b {
+      display: block;
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .brand-text small {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn {
+      border: 2px solid var(--line);
+      background: var(--paper-light);
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .tab-btn.active {
+      background: var(--yellow);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--coral);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1.5px solid var(--line);
+    }
+    .settings-btn {
+      border: 2px solid var(--line);
+      background: var(--paper-light);
+      padding: 7px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .key-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #e09124;
+      border: 1.5px solid var(--line);
+      display: inline-block;
+    }
+    .key-dot.ready { background: #3da86d; }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+
+    /* Paper Cards */
+    .card {
+      background: rgba(255, 250, 240, 0.94);
+      border: 2px solid var(--line);
+      border-radius: 10px 16px 12px 15px;
+      box-shadow: var(--shadow-soft);
+      padding: 18px;
+    }
+    .card + .card { margin-top: 14px; }
+
+    .eyebrow-tag {
+      display: inline-block;
+      background: var(--pink);
+      border: 1.6px solid var(--line);
+      border-radius: 6px 10px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      transform: rotate(-1deg);
+      box-shadow: 2px 2px 0 var(--line);
+    }
+    .eyebrow-tag.mint { background: var(--mint-soft); transform: rotate(1deg); }
+    .eyebrow-tag.yellow { background: var(--yellow-soft); }
+
+    h1 {
+      font-size: clamp(24px, 5vw, 32px);
+      font-weight: 900;
+      margin: 10px 0 6px;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 900;
+      margin: 0 0 10px;
+    }
+    h3 {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      background: var(--paper-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--line) !important; }
+    .btn-primary {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: var(--shadow);
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 15px;
+    }
+    .btn-dark {
+      background: var(--ink);
+      color: #fffaf0;
+      box-shadow: 3px 4px 0 var(--yellow);
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 15px;
+    }
+    .btn-mint {
+      background: var(--mint-soft);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-yellow {
+      background: var(--yellow);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 10px;
+      border-width: 1.6px;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1.6px dashed rgba(37, 35, 31, 0.55);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 10px;
+    }
+    .speak-btn {
+      border: 1.5px solid var(--line);
+      background: var(--yellow-soft);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+    .speak-btn:active { background: var(--yellow); }
+    .speak-btn.slow { background: var(--blue-soft); }
+
+    /* Setup Stage */
+    .key-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: var(--yellow-soft);
+      font-size: 13px;
+    }
+    .key-banner b { display: block; font-size: 13px; }
+    .key-banner span { color: var(--muted); font-size: 12px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0 10px;
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .step-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--line);
+      background: var(--mint);
+      display: inline-grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .step-dot.coral { background: var(--coral); color: #fff; }
+    .step-dot.yellow { background: var(--yellow); }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    @media (min-width: 680px) {
+      .topic-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .topic-card {
+      text-align: left;
+      border: 2px solid var(--line);
+      background: var(--paper-light);
+      border-radius: 12px;
+      padding: 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .topic-card.selected {
+      background: var(--yellow-soft);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+    .topic-card .emoji { font-size: 22px; line-height: 1.2; }
+    .topic-card b { font-size: 13px; font-weight: 800; }
+    .topic-card small { font-size: 11px; color: var(--muted); line-height: 1.3; }
+
+    .text-input {
+      width: 100%;
+      border: 2px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .text-input:focus {
+      border-color: var(--coral-deep);
+      box-shadow: 0 0 0 3px rgba(239, 128, 107, 0.22);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      border: 1.8px solid var(--line);
+      background: var(--paper-light);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.12s ease;
+    }
+    .pill.selected {
+      background: var(--yellow);
+      box-shadow: 2px 2px 0 var(--line);
+      font-weight: 900;
+    }
+    .hint-desc {
+      margin: 8px 0 0;
+      padding: 8px 11px;
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 680px) {
+      .option-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Preview Card */
+    .preview-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .mission-box {
+      padding: 11px 13px;
+      border-left: 5px solid var(--yellow);
+      background: var(--yellow-soft);
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .mission-box p { margin: 4px 0 0; }
+    .role-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .vocab-item {
+      border: 1.6px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 9px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .vocab-item b { display: block; font-size: 13px; line-height: 1.25; }
+    .vocab-item small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .list-stack {
+      display: grid;
+      gap: 8px;
+    }
+    .list-row {
+      border: 1.5px dashed rgba(37, 35, 31, 0.35);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .list-row b { display: block; font-size: 13.5px; line-height: 1.35; }
+    .list-row small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tip-box {
+      padding: 11px 13px;
+      background: var(--mint-soft);
+      border: 1.6px solid var(--line);
+      border-radius: 10px;
+      font-size: 12.5px;
+      margin-top: 12px;
+    }
+    .preview-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Role-Play Chat Stage */
+    .chat-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-header {
+      background: var(--paper-light);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .chat-header-title b { font-size: 14px; display: block; }
+    .chat-header-title small { font-size: 11px; color: var(--muted); display: block; }
+    .chat-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .timer-pill {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: var(--yellow-soft);
+    }
+
+    .cheat-drawer {
+      background: var(--yellow-soft);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+    }
+    .cheat-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .cheat-tag {
+      background: #fff;
+      border: 1.4px solid var(--line);
+      border-radius: 8px;
+      padding: 3px 7px;
+      font-size: 11.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 4px 0 8px;
+      min-height: 220px;
+      max-height: 56dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .msg {
+      display: flex;
+      flex-direction: column;
+      max-width: 90%;
+      gap: 5px;
+    }
+    .msg.coach { align-self: flex-start; }
+    .msg.learner { align-self: flex-end; align-items: flex-end; }
+    .msg-role {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+    .msg-bubble {
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 11px 13px;
+      font-size: 15px;
+      line-height: 1.45;
+      box-shadow: 2px 3px 0 rgba(37, 35, 31, 0.2);
+      word-break: break-word;
+    }
+    .msg.coach .msg-bubble {
+      background: #fff;
+      border-top-left-radius: 5px;
+    }
+    .msg.learner .msg-bubble {
+      background: var(--mint-soft);
+      border-top-right-radius: 5px;
+    }
+    .msg-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+    .intent-hint-box {
+      background: var(--yellow-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .micro-repair-box {
+      background: var(--coral-soft);
+      border: 1.5px solid var(--line);
+      border-left: 4px solid var(--coral-deep);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .pron-note-box {
+      background: var(--blue-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      max-width: 100%;
+    }
+    .ladder-box {
+      background: #fff;
+      border: 1.6px dashed var(--coral-deep);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Composer / Mic Control Dock */
+    .composer-card {
+      background: var(--paper-light);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow-soft);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mic-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mic-btn {
+      flex: 1;
+      border: 2.2px solid var(--line);
+      border-radius: 999px;
+      background: var(--coral);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .mic-btn.recording {
+      background: #c93326;
+      animation: pulse-rec 1.15s infinite ease-in-out;
+    }
+    @keyframes pulse-rec {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201, 51, 38, 0.55), var(--shadow-sm); }
+      50% { box-shadow: 0 0 0 9px rgba(201, 51, 38, 0), var(--shadow-sm); }
+    }
+    .cancel-rec-btn {
+      border: 2px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 13px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--coral-deep);
+    }
+    .helper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .type-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .type-row .text-input {
+      padding: 9px 11px;
+      font-size: 14px;
+    }
+    .send-btn {
+      border: 2px solid var(--line);
+      background: var(--yellow);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .status-line {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      min-height: 18px;
+    }
+    .status-line.error { color: #b92d21; font-weight: 700; }
+
+    /* Report Stage */
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    @media (min-width: 560px) {
+      .score-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .score-box {
+      border: 1.8px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .score-box b { display: block; font-size: 20px; font-weight: 900; }
+    .score-box span { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    .target-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .target-tag {
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 5px 9px;
+      background: var(--mint-soft);
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .target-tag.developing { background: var(--yellow-soft); }
+    .target-tag.needs_review { background: var(--coral-soft); }
+    .target-tag.not_observed { background: #ece8df; }
+    .target-tag small {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .repair-list { display: grid; gap: 9px; }
+    .repair-item {
+      border: 1.6px solid var(--line);
+      border-left: 5px solid var(--coral);
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .repair-item p { margin: 0 0 4px; display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
+    .repair-label {
+      display: inline-block;
+      min-width: 64px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+    .repair-natural {
+      color: #1f6144;
+      font-weight: 800;
+    }
+    .repair-reason {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .focus-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .focus-chip {
+      border: 1.5px solid var(--line);
+      background: var(--yellow-soft);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .drill-box {
+      margin-top: 12px;
+      background: var(--mint-soft);
+      border: 1.8px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13px;
+    }
+    .drill-box b { display: block; margin-bottom: 4px; font-size: 12.5px; }
+
+    /* Workbench Tab */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .stat-card {
+      border: 2px solid var(--line);
+      background: var(--paper-light);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-card.mint { background: var(--mint-soft); }
+    .stat-card.coral { background: var(--coral-soft); }
+    .stat-card b { display: block; font-size: 24px; font-weight: 900; line-height: 1.1; }
+    .stat-card span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .topic-review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .topic-review-header h2 { margin: 0; font-size: 17px; }
+    .progress-bar {
+      width: 120px;
+      height: 12px;
+      border: 1.8px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .progress-bar i {
+      display: block;
+      height: 100%;
+      background: var(--mint);
+      border-right: 1.5px solid var(--line);
+    }
+    .review-meta {
+      margin: 6px 0 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .review-section {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1.5px dashed rgba(37, 35, 31, 0.25);
+    }
+    .empty-box {
+      text-align: center;
+      padding: 42px 18px;
+    }
+    .empty-face { font-size: 46px; display: block; margin-bottom: 8px; }
+
+    /* Loading Overlay Inline */
+    .loading-card {
+      text-align: center;
+      padding: 36px 20px;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 4px solid rgba(37, 35, 31, 0.16);
+      border-top-color: var(--coral);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(37, 35, 31, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal {
+      width: min(480px, 100%);
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--paper-light);
+      border: 2.5px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 6px 7px 0 var(--line);
+      padding: 18px;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .modal-header h2 { margin: 0; }
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .field small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .input-with-btn {
+      display: flex;
+      gap: 6px;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom) + 18px);
+      transform: translate(-50%, 120px);
+      z-index: 80;
+      background: var(--ink);
+      color: #fff;
+      border: 2px solid #fff;
+      box-shadow: 3px 4px 0 var(--coral);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-noise" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#practice" id="brand-home">
+        <span class="brand-bubble">Say!</span>
+        <span class="brand-text">
+          <b>口說教練</b>
+          <small>美式口語 × 台灣繁中</small>
+        </span>
+      </a>
+      <div class="nav-group">
+        <button class="tab-btn active" id="tab-practice" type="button">🎙️ 開口練</button>
+        <button class="tab-btn" id="tab-review" type="button">📒 複習台 <span class="badge" id="review-badge">0</span></button>
+        <button class="settings-btn" id="open-settings" type="button" aria-label="設定">
+          <i class="key-dot" id="key-dot"></i>
+          <span>⚙️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ========== TAB 1: PRACTICE ========== -->
+    <section id="view-practice">
+      <!-- Stage A: Setup -->
+      <div id="stage-setup">
+        <div class="key-banner hidden" id="key-missing-banner">
+          <div>
+            <b>尚未設定 Gemini API Key</b>
+            <span>請先點右側設定貼上 Key，或用電腦版 QR Code 掃碼匯入（只存在此手機本機）。</span>
+          </div>
+          <button class="btn btn-sm btn-yellow" id="banner-open-settings" type="button">設定 Key</button>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow-tag">SPEAK, REPAIR, RETRY</span>
+          <h1>今天想練哪一個美式情境？</h1>
+          <p class="subtitle">選好場景就能直接用手機麥克風開口對話；練完自動整理「更道地美語」存進複習台。</p>
+
+          <div class="section-title"><span class="step-dot">1</span> 選擇生活／工作情境</div>
+          <div class="topic-grid" id="topic-grid"></div>
+
+          <div style="margin-top:12px;">
+            <input class="text-input" id="custom-topic" type="text" placeholder="或輸入自訂情境（例如：在美國租車取車、消化科國際研討會茶敘…）">
+          </div>
+
+          <div class="option-grid" style="margin-top:6px;">
+            <div>
+              <div class="section-title"><span class="step-dot yellow">2</span> 練習時長</div>
+              <div class="pill-row" id="duration-pills">
+                <button class="pill" data-val="5" type="button">5 分鐘</button>
+                <button class="pill selected" data-val="10" type="button">10 分鐘</button>
+                <button class="pill" data-val="20" type="button">20 分鐘</button>
+              </div>
+            </div>
+            <div>
+              <div class="section-title"><span class="step-dot yellow">3</span> 難度等級</div>
+              <div class="pill-row" id="level-pills">
+                <button class="pill" data-val="beginner" type="button">初級</button>
+                <button class="pill selected" data-val="intermediate" type="button">中級</button>
+                <button class="pill" data-val="advanced" type="button">進階</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-title"><span class="step-dot coral">4</span> 提示模式</div>
+          <div class="pill-row" id="mode-pills">
+            <button class="pill selected" data-val="guided" type="button">引導式 Guided</button>
+            <button class="pill" data-val="learning" type="button">學習式 Learning</button>
+            <button class="pill" data-val="immersion" type="button">沉浸式 Immersion</button>
+          </div>
+          <p class="hint-desc" id="mode-desc"></p>
+
+          <div style="margin-top:18px;">
+            <button class="btn btn-primary" id="btn-generate-preview" type="button">產生預習卡 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage Loading -->
+      <div id="stage-loading" class="card loading-card hidden">
+        <div class="spinner"></div>
+        <h2 id="loading-title">正在準備預習卡…</h2>
+        <p class="subtitle" id="loading-sub">AI 教練正在幫你整理美式道地用語</p>
+      </div>
+
+      <!-- Stage B: Preview Card -->
+      <div id="stage-preview" class="hidden">
+        <div class="card">
+          <div class="preview-header">
+            <div>
+              <span class="eyebrow-tag mint" id="preview-meta-tag">10 分鐘 · 中級 · 引導式</span>
+              <h1 id="preview-title" style="font-size:24px; margin-bottom:4px;">☕ 咖啡廳點餐</h1>
+            </div>
+            <button class="btn btn-sm" id="btn-back-setup" type="button">← 重選</button>
+          </div>
+
+          <div class="role-chips" id="preview-roles"></div>
+          <div class="mission-box">
+            <b>🎯 本次任務</b>
+            <p id="preview-mission"></p>
+            <p style="margin-top:6px; font-size:12px; color:#574f43;" id="preview-challenge"></p>
+          </div>
+
+          <h3>📚 關鍵單字（點喇叭聽美式發音）</h3>
+          <div class="vocab-grid" id="preview-keywords"></div>
+
+          <h3 style="margin-top:16px;">🔗 常用片語與搭配</h3>
+          <div class="list-stack" id="preview-phrases"></div>
+
+          <h3 style="margin-top:16px;">💬 實用美式句型</h3>
+          <div class="list-stack" id="preview-patterns"></div>
+
+          <h3 style="margin-top:16px;">❓ 對方可能會問的問題</h3>
+          <div class="list-stack" id="preview-questions"></div>
+
+          <div class="tip-box" id="preview-tip"></div>
+
+          <div class="preview-actions">
+            <button class="btn btn-dark" id="btn-start-chat" type="button">🎙️ 我準備好了，開始對話！(I'm ready)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage C: Active Voice Role-Play -->
+      <div id="stage-chat" class="chat-shell hidden">
+        <div class="chat-header">
+          <div class="chat-header-title">
+            <b id="chat-topic-title">☕ 咖啡廳點餐</b>
+            <small id="chat-roles-sub"></small>
+          </div>
+          <div class="chat-header-actions">
+            <span class="timer-pill" id="chat-timer">00:00 / 10:00</span>
+            <button class="btn btn-sm btn-yellow" id="btn-toggle-cheat" type="button">📖 小抄</button>
+            <button class="btn btn-sm" id="btn-wrap-up" type="button" style="background:var(--coral-soft);">🏁 結束看報告</button>
+          </div>
+        </div>
+
+        <div class="cheat-drawer hidden" id="cheat-drawer">
+          <b>📖 快速小抄（點一下聽發音）</b>
+          <div class="cheat-tags" id="cheat-tags"></div>
+        </div>
+
+        <div class="card" style="padding:12px 12px 10px;">
+          <div class="chat-messages" id="chat-messages"></div>
+        </div>
+
+        <div class="composer-card">
+          <div class="mic-row">
+            <button class="mic-btn" id="btn-mic" type="button">🎙️ 點擊開始說英文</button>
+            <button class="cancel-rec-btn hidden" id="btn-cancel-rec" type="button">✕ 取消</button>
+          </div>
+          <div class="status-line" id="chat-status">按一下大按鈕講英文，講完再按一次送出；也支援下方打字。</div>
+          <div class="helper-row">
+            <button class="btn btn-sm btn-yellow" id="btn-hint-ladder" type="button">💡 給提示</button>
+            <button class="btn btn-sm" id="btn-replay-last" type="button">🔊 重聽教練</button>
+            <button class="btn btn-sm btn-ghost" id="btn-toggle-typing" type="button">⌨️ 切換打字</button>
+          </div>
+          <div class="type-row" id="type-row">
+            <input class="text-input" id="chat-text-input" type="text" placeholder="或直接輸入英文（或說 Let's wrap up 結束）">
+            <button class="send-btn" id="btn-send-text" type="button">送出</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage D: Report -->
+      <div id="stage-report" class="hidden">
+        <div class="card">
+          <span class="eyebrow-tag mint">SESSION COMPLETE · 已自動存檔</span>
+          <h1 id="report-title" style="font-size:24px; margin-bottom:4px;">練習報告</h1>
+          <p class="subtitle" id="report-meta"></p>
+
+          <div class="score-grid" id="report-scores"></div>
+
+          <div class="review-section">
+            <h3>✨ 本次亮點表現</h3>
+            <ul id="report-wins" style="margin:6px 0 0; padding-left:20px; font-size:13.5px;"></ul>
+          </div>
+
+          <div class="review-section">
+            <h3>🎯 目標表達掌握狀態</h3>
+            <div class="target-tags" id="report-targets"></div>
+          </div>
+
+          <div class="review-section" id="report-repairs-section">
+            <h3>✏️ 重點修正（原本說法 → 更道地美語）</h3>
+            <div class="repair-list" id="report-repairs"></div>
+          </div>
+
+          <div class="review-section" id="report-pron-section">
+            <h3>🎙️ 語音與發音觀察</h3>
+            <p id="report-pron" style="margin:4px 0 0; font-size:13px; color:var(--muted);"></p>
+          </div>
+
+          <div class="review-section">
+            <h3>📌 下次重點</h3>
+            <div class="focus-list" id="report-focus"></div>
+            <div class="drill-box">
+              <b>🚀 延伸小任務（2–5 分鐘）</b>
+              <span id="report-drill"></span>
+            </div>
+          </div>
+
+          <div class="preview-actions" style="grid-template-columns:1fr 1fr;">
+            <button class="btn btn-yellow" id="btn-report-to-review" type="button">📒 前往複習台</button>
+            <button class="btn btn-primary" id="btn-report-new" type="button" style="padding:11px 14px; font-size:14px;">🔄 開新練習</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TAB 2: REVIEW WORKBENCH ========== -->
+    <section id="view-review" class="hidden">
+      <div class="card" style="background:linear-gradient(120deg, rgba(255,242,190,0.92), rgba(220,240,229,0.92));">
+        <span class="eyebrow-tag mint">REVIEW, REPAIR, RETRY</span>
+        <h1 style="font-size:26px; margin-bottom:4px;">我的複習台</h1>
+        <p class="subtitle">每次練完自動存在這支手機裡，也可以匯出 JSON 跟電腦版 kouyu 互通。</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><b id="stat-sessions">0</b><span>次練習</span></div>
+        <div class="stat-card mint"><b id="stat-mastered">0</b><span>已掌握</span></div>
+        <div class="stat-card coral"><b id="stat-review">0</b><span>待複習</span></div>
+      </div>
+
+      <div class="toolbar-row">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm btn-yellow" id="btn-export-json" type="button">📤 匯出 JSON</button>
+          <button class="btn btn-sm btn-mint" id="btn-import-json" type="button">📥 匯入 JSON</button>
+          <input type="file" id="import-file-input" accept=".json,application/json" class="hidden">
+        </div>
+        <button class="btn btn-sm btn-ghost" id="btn-clear-history" type="button">🗑️ 清空紀錄</button>
+      </div>
+
+      <div id="review-empty" class="card empty-box hidden">
+        <span class="empty-face">◡̈</span>
+        <h2>這裡還很安靜</h2>
+        <p class="subtitle">切到「開口練」完成第一次美式情境對話，複習紀錄就會自動出現在這裡！</p>
+      </div>
+
+      <div id="review-list" style="display:grid; gap:14px;"></div>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="settings-title">⚙️ 設定</h2>
+        <button class="btn btn-sm" id="close-settings" type="button">✕ 關閉</button>
+      </div>
+
+      <div class="field">
+        <label for="input-api-key">Gemini API Key（只存在此裝置瀏覽器）</label>
+        <div class="input-with-btn">
+          <input class="text-input" id="input-api-key" type="password" placeholder="貼上你的 Gemini API Key" autocomplete="off" spellcheck="false">
+          <button class="btn btn-sm" id="btn-toggle-key-vis" type="button">顯示</button>
+        </div>
+        <small>此頁面為純靜態網頁，Key 不會寫入程式碼、也不會上傳到 GitHub，只保存在你的手機／電腦瀏覽器 <code>localStorage</code>。</small>
+      </div>
+
+      <div class="field">
+        <label for="select-model">AI 模型</label>
+        <select class="text-input" id="select-model">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（預設・極速語音）</option>
+          <option value="gemini-flash-lite-latest">gemini-flash-lite-latest（備援高速）</option>
+          <option value="gemini-3-flash-preview">gemini-3-flash-preview（進階對話）</option>
+        </select>
+        <small>若預設模型暫時忙碌，系統會自動切換至備援模型重試一次。</small>
+      </div>
+
+      <div class="field">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="checkbox" id="check-auto-tts" checked style="width:18px; height:18px;">
+          自動朗讀教練的美式語音回覆
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="select-tts-rate">美式語音朗讀語速</label>
+        <select class="text-input" id="select-tts-rate">
+          <option value="0.82">0.82x（慢速・清晰練習）</option>
+          <option value="0.95" selected>0.95x（自然美式語速）</option>
+          <option value="1.05">1.05x（輕快實戰）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="select-tts-voice">美式發音人聲（en-US）</label>
+        <select class="text-input" id="select-tts-voice">
+          <option value="">自動選擇最佳美式人聲</option>
+        </select>
+      </div>
+
+      <div class="status-line" id="settings-status" style="text-align:left;"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-sm btn-yellow" id="btn-save-settings" type="button" style="flex:1;">儲存設定</button>
+        <button class="btn btn-sm btn-mint" id="btn-test-key" type="button">測試連線</button>
+        <button class="btn btn-sm btn-ghost" id="btn-clear-key" type="button">清除 Key</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ============ CONSTANTS & STORAGE KEYS ============ */
+      const LS_KEY = "kouyu_gemini_api_key";
+      const LS_MODEL = "kouyu_gemini_model";
+      const LS_AUTO_TTS = "kouyu_auto_tts";
+      const LS_TTS_RATE = "kouyu_tts_rate";
+      const LS_TTS_VOICE = "kouyu_tts_voice";
+      const LS_WORKBENCH = "kouyu_workbench_state";
+      const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+      const FALLBACK_MODEL = "gemini-flash-lite-latest";
+      const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
+
+      const TOPICS = [
+        { id: "cafe", emoji: "☕", label: "咖啡廳點餐", desc: "冰熱甜度・燕麥奶・內用外帶" },
+        { id: "grocery-store", emoji: "🥕", label: "超市買菜", desc: "找食材・問新鮮度・結帳" },
+        { id: "restaurant", emoji: "🍽️", label: "餐廳用餐", desc: "候位・點餐客製・要帳單" },
+        { id: "airport", emoji: "✈️", label: "機場與入境", desc: "報到託運・海關問答・登機門" },
+        { id: "hotel", emoji: "🏨", label: "飯店入住", desc: "Check-in・寄放行李・房務" },
+        { id: "gym", emoji: "🏋️", label: "健身房重訓", desc: "器材輪流・動作指導・體驗" },
+        { id: "clinic-pharmacy", emoji: "🩺", label: "診間與藥局", desc: "描述症狀・過敏史・領藥詢問" },
+        { id: "transport", emoji: "🚕", label: "叫車與問路", desc: "Uber 上下車・問路與轉乘" },
+        { id: "shopping", emoji: "🛍️", label: "逛街購物", desc: "試穿尺寸・折扣・退換貨" },
+        { id: "small-talk", emoji: "💬", label: "日常閒聊", desc: "週末計畫・旅遊・台灣美食" },
+        { id: "conference", emoji: "💼", label: "國際會議交流", desc: "發表觀點・提問・確認細節" },
+        { id: "customer-service", emoji: "📞", label: "預約與客服", desc: "改預約時間・反映訂單問題" }
+      ];
+
+      const MODE_INFO = {
+        guided: "引導式（預設）：以英文對話為主，關鍵處附上一條台灣繁中「表達方向提示」，避免直接給答案。",
+        learning: "學習式：更早提供中文意圖提示，並搭配英文關鍵字支架；適合剛接觸此情境時邊練邊學。",
+        immersion: "沉浸式：全美語實戰不主動提示，卡住時可點下方「給提示」逐級求助。"
+      };
+
+      const LEVEL_LABELS = {
+        beginner: "初級",
+        intermediate: "中級",
+        advanced: "進階"
+      };
+
+      const MODE_LABELS = {
+        guided: "引導式",
+        learning: "學習式",
+        immersion: "沉浸式"
+      };
+
+      const SYSTEM_PROFILE = [
+        "You are Kouyu, a warm, encouraging American English speaking coach for Taiwanese learners.",
+        "STRICT LANGUAGE RULES:",
+        "1. ALL Chinese text (hints, meanings, cultural tips, feedback, repair reasons, topic labels, focus_next) MUST be written in natural TAIWAN Traditional Chinese (台灣繁體中文).",
+        "2. Use Taiwanese everyday vocabulary (點餐、外帶、外送、結帳、叫車、飯店、捷運、重訓、酪梨、複習、存檔、示範句). NEVER use Simplified Chinese characters or Mainland China phrasing (复盘、归档、范句、点单、外卖、打车、买单、地铁、牛油果、酸奶、软件).",
+        "3. ALL English speech, vocabulary banks, collocations, example patterns, and natural repairs MUST use idiomatic Natural American English (e.g., 'for here / to go' instead of 'dine-in / takeaway', 'restroom', 'check', 'fries', 'elevator', 'Could I get...', 'Do you guys have...', 'I'm good, thanks', 'Sounds good').",
+        "4. Keep spoken replies concise (1-3 short, natural sentences) and end with ONE clear question when continuing the role-play so voice practice flows smoothly.",
+        "5. Respond strictly with valid JSON matching the requested schema."
+      ].join("\n");
+
+      /* ============ STATE ============ */
+      let selectedTopicId = "cafe";
+      let selectedDuration = 10;
+      let selectedLevel = "intermediate";
+      let selectedMode = "guided";
+
+      let currentTopic = { id: "cafe", emoji: "☕", label: "咖啡廳點餐" };
+      let currentPreview = null;
+      let conversation = []; // [{ role: 'coach'|'learner', text, intent_hint_zh, micro_repair_en, micro_repair_zh, pronunciation_note_zh, targets_used }]
+      let targetsUsedSet = new Set();
+      let timerInterval = null;
+      let sessionStartMs = 0;
+      let currentHintLevel = 0;
+      let currentHintCache = {}; // { turnIndex: { level1, level2, level3 } }
+      let lastCoachText = "";
+
+      let mediaRecorder = null;
+      let activeStream = null;
+      let recordChunks = [];
+      let isRecording = false;
+      let recordCancelled = false;
+      let recordTimer = null;
+      let recordStartMs = 0;
+      let busy = false;
+      let availableVoices = [];
+
+      const $ = (sel) => document.querySelector(sel);
+      const escapeHtml = (val) => String(val ?? "").replace(/[&<>'"]/g, (ch) => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[ch]
+      ));
+
+      /* ============ TOAST ============ */
+      let toastTimer = null;
+      function showToast(msg, duration = 2800) {
+        const el = $("#toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), duration);
+      }
+
+      /* ============ LOCALSTORAGE HELPERS ============ */
+      function getApiKey() { return (localStorage.getItem(LS_KEY) || "").trim(); }
+      function getModel() { return localStorage.getItem(LS_MODEL) || DEFAULT_MODEL; }
+      function getAutoTts() {
+        const v = localStorage.getItem(LS_AUTO_TTS);
+        return v === null ? true : v === "true";
+      }
+      function getTtsRate() { return parseFloat(localStorage.getItem(LS_TTS_RATE) || "0.95") || 0.95; }
+      function getTtsVoiceName() { return localStorage.getItem(LS_TTS_VOICE) || ""; }
+
+      function loadWorkbench() {
+        try {
+          const raw = localStorage.getItem(LS_WORKBENCH);
+          if (!raw) return { version: 1, preferences: { level: "intermediate", hint_mode: "guided" }, sessions: [] };
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.sessions)) throw new Error("bad state");
+          return parsed;
+        } catch {
+          return { version: 1, preferences: { level: "intermediate", hint_mode: "guided" }, sessions: [] };
+        }
+      }
+
+      function saveWorkbench(wb) {
+        wb.version = 1;
+        localStorage.setItem(LS_WORKBENCH, JSON.stringify(wb));
+        updateReviewBadge();
+      }
+
+      function updateReviewBadge() {
+        const wb = loadWorkbench();
+        $("#review-badge").textContent = wb.sessions.length;
+      }
+
+      function updateKeyIndicators() {
+        const hasKey = !!getApiKey();
+        $("#key-dot").classList.toggle("ready", hasKey);
+        $("#key-missing-banner").classList.toggle("hidden", hasKey);
+      }
+
+      /* ============ HASH #key= ONE-SCAN IMPORT ============ */
+      function importKeyFromHash() {
+        if (!window.location.hash || window.location.hash.length < 2) return;
+        try {
+          const params = new URLSearchParams(window.location.hash.slice(1));
+          const key = (params.get("key") || "").trim();
+          if (key) {
+            localStorage.setItem(LS_KEY, key);
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+            showToast("✅ 已將 Gemini API Key 安全存入此裝置本機！", 3600);
+          }
+        } catch {
+          // ignore malformed hash
+        }
+      }
+
+      /* ============ TEXT TO SPEECH (en-US) ============ */
+      function populateVoices() {
+        if (!("speechSynthesis" in window)) return;
+        const all = window.speechSynthesis.getVoices() || [];
+        availableVoices = all;
+        const enUs = all.filter((v) => /^en[-_]US$/i.test(v.lang));
+        const enOther = all.filter((v) => /^en[-_]/i.test(v.lang) && !/^en[-_]US$/i.test(v.lang));
+        const ordered = [...enUs, ...enOther];
+        const select = $("#select-tts-voice");
+        const saved = getTtsVoiceName();
+        select.innerHTML = `<option value="">自動選擇最佳美式人聲</option>` +
+          ordered.map((v) => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join("");
+        if (saved && ordered.some((v) => v.name === saved)) select.value = saved;
+      }
+
+      function pickVoice() {
+        if (!availableVoices.length && "speechSynthesis" in window) {
+          availableVoices = window.speechSynthesis.getVoices() || [];
+        }
+        const saved = getTtsVoiceName();
+        if (saved) {
+          const match = availableVoices.find((v) => v.name === saved);
+          if (match) return match;
+        }
+        const preferredNames = ["Samantha", "Ava", "Allison", "Google US English", "Aria", "Jenny", "Zira"];
+        for (const name of preferredNames) {
+          const hit = availableVoices.find((v) => v.name.includes(name) && /en/i.test(v.lang));
+          if (hit) return hit;
+        }
+        return availableVoices.find((v) => /^en[-_]US$/i.test(v.lang))
+          || availableVoices.find((v) => /^en/i.test(v.lang))
+          || null;
+      }
+
+      function stopSpeaking() {
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch {}
+        }
+      }
+
+      function speak(text, rateOverride = null) {
+        if (!text || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(String(text).trim());
+          utter.lang = "en-US";
+          utter.rate = rateOverride || getTtsRate();
+          const voice = pickVoice();
+          if (voice) utter.voice = voice;
+          window.speechSynthesis.speak(utter);
+        } catch {
+          // ignore TTS failure on locked browser
+        }
+      }
+
+      function unlockSpeechForMobile() {
+        if (!("speechSynthesis" in window)) return;
+        try {
+          const silent = new SpeechSynthesisUtterance("");
+          silent.volume = 0;
+          window.speechSynthesis.speak(silent);
+        } catch {}
+      }
+
+      /* ============ GEMINI API CLIENT ============ */
+      function parseJsonLoose(rawText) {
+        const text = String(rawText || "").trim();
+        try { return JSON.parse(text); } catch {}
+        const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        if (fenced) {
+          try { return JSON.parse(fenced[1].trim()); } catch {}
+        }
+        const first = text.indexOf("{");
+        const last = text.lastIndexOf("}");
+        if (first >= 0 && last > first) {
+          return JSON.parse(text.slice(first, last + 1));
+        }
+        throw new Error("AI 回傳格式無法解析，請再試一次。");
+      }
+
+      async function callGemini(contents, options = {}) {
+        const apiKey = getApiKey();
+        if (!apiKey) {
+          openSettingsModal("請先輸入 Gemini API Key 才能開始練習！");
+          throw new Error("MISSING_KEY");
+        }
+        const preferred = options.model || getModel() || DEFAULT_MODEL;
+        const candidates = preferred === FALLBACK_MODEL
+          ? [preferred]
+          : [preferred, FALLBACK_MODEL];
+
+        const payload = {
+          systemInstruction: { parts: [{ text: SYSTEM_PROFILE }] },
+          contents,
+          generationConfig: {
+            temperature: options.temperature ?? 0.65,
+            responseMimeType: "application/json"
+          }
+        };
+
+        let lastErr = null;
+        for (const model of candidates) {
+          const url = `${GEMINI_BASE}/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          try {
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+              const errText = await res.text();
+              let errMsg = `API 錯誤 (${res.status})`;
+              try {
+                const j = JSON.parse(errText);
+                if (j?.error?.message) errMsg = `${res.status}: ${j.error.message}`;
+              } catch {}
+              lastErr = new Error(errMsg);
+              if ((res.status === 404 || res.status === 503 || res.status === 429) && model !== candidates[candidates.length - 1]) {
+                continue;
+              }
+              throw lastErr;
+            }
+            const data = await res.json();
+            const textPart = (data?.candidates?.[0]?.content?.parts || [])
+              .map((p) => p.text || "")
+              .join("\n")
+              .trim();
+            if (!textPart) throw new Error("AI 沒有回傳內容，請再試一次。");
+            return options.raw ? textPart : parseJsonLoose(textPart);
+          } catch (err) {
+            lastErr = err;
+            if (model === candidates[candidates.length - 1]) throw err;
+          }
+        }
+        throw lastErr || new Error("連線失敗");
+      }
+
+      /* ============ STAGE & TAB NAVIGATION ============ */
+      function switchTab(tab) {
+        const isPractice = tab === "practice";
+        $("#tab-practice").classList.toggle("active", isPractice);
+        $("#tab-review").classList.toggle("active", !isPractice);
+        $("#view-practice").classList.toggle("hidden", !isPractice);
+        $("#view-review").classList.toggle("hidden", isPractice);
+        if (!isPractice) renderReviewTab();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showStage(stageId) {
+        ["stage-setup", "stage-loading", "stage-preview", "stage-chat", "stage-report"].forEach((id) => {
+          $("#" + id).classList.toggle("hidden", id !== stageId);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showLoading(title, sub) {
+        $("#loading-title").textContent = title;
+        $("#loading-sub").textContent = sub;
+        showStage("stage-loading");
+      }
+
+      /* ============ STAGE A: SETUP ============ */
+      function renderTopics() {
+        $("#topic-grid").innerHTML = TOPICS.map((t) => `
+          <button class="topic-card ${t.id === selectedTopicId ? "selected" : ""}" data-id="${t.id}" type="button">
+            <span class="emoji">${t.emoji}</span>
+            <b>${escapeHtml(t.label)}</b>
+            <small>${escapeHtml(t.desc)}</small>
+          </button>
+        `).join("");
+        $("#topic-grid").querySelectorAll(".topic-card").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedTopicId = btn.dataset.id;
+            $("#custom-topic").value = "";
+            renderTopics();
+          });
+        });
+      }
+
+      function bindPills(containerId, setter, afterChange = null) {
+        const container = $("#" + containerId);
+        container.querySelectorAll(".pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            container.querySelectorAll(".pill").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            setter(btn.dataset.val);
+            if (afterChange) afterChange();
+          });
+        });
+      }
+
+      function updateModeDesc() {
+        $("#mode-desc").textContent = MODE_INFO[selectedMode] || "";
+      }
+
+      function resolveSelectedTopic() {
+        const custom = $("#custom-topic").value.trim();
+        if (custom) {
+          const slug = custom.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 24) || "custom-scene";
+          return { id: slug, emoji: "🗣️", label: custom };
+        }
+        return TOPICS.find((t) => t.id === selectedTopicId) || TOPICS[0];
+      }
+
+      /* ============ STAGE B: PREVIEW CARD ============ */
+      async function generatePreview() {
+        if (!getApiKey()) {
+          openSettingsModal("請先輸入 Gemini API Key 才能產生預習卡！");
+          return;
+        }
+        currentTopic = resolveSelectedTopic();
+        const kwCount = selectedDuration >= 20 ? 18 : selectedDuration >= 10 ? 15 : 12;
+        const phraseCount = selectedDuration >= 20 ? 6 : selectedDuration >= 10 ? 5 : 4;
+        const patternCount = selectedDuration >= 20 ? 4 : 3;
+
+        showLoading("正在產生專屬預習卡…", `${currentTopic.emoji} ${currentTopic.label} · ${selectedDuration} 分鐘`);
+        try {
+          const prompt = `Create a practical American English speaking preparation card.
+Topic: ${currentTopic.label}
+Duration: ${selectedDuration} minutes
+Level: ${selectedLevel}
+Hint mode: ${selectedMode}
+
+Return ONLY valid JSON with this exact shape:
+{
+  "situation_zh": "1-2 sentences in Taiwan Traditional Chinese describing the real-life situation",
+  "learner_role": "role name in Taiwan Traditional Chinese (e.g., 顧客 / 旅客 / 醫師)",
+  "coach_role": "role name in Taiwan Traditional Chinese (e.g., 店員 / 海關 / 病患)",
+  "mission_zh": "clear concrete mission in Taiwan Traditional Chinese",
+  "challenge_zh": "one achievable challenge for this duration in Taiwan Traditional Chinese",
+  "cultural_tip_zh": "one short practical US cultural/register tip in Taiwan Traditional Chinese",
+  "keywords": [ { "word": "American English term", "meaning_zh": "簡短台灣繁中釋義" } ],
+  "phrases": [ { "phrase": "natural American collocation", "meaning_zh": "台灣繁中釋義" } ],
+  "patterns": [ { "sentence": "complete natural American example sentence", "meaning_zh": "台灣繁中釋義" } ],
+  "likely_questions": [ { "question": "natural American question coach might ask", "meaning_zh": "台灣繁中釋義" } ]
+}
+Counts: exactly ${kwCount} keywords, ${phraseCount} phrases, ${patternCount} patterns, and 3 likely_questions. Make all vocabulary specific and useful for ${currentTopic.label}. Do NOT include any Simplified Chinese.`;
+
+          const data = await callGemini([{ role: "user", parts: [{ text: prompt }] }], { temperature: 0.7 });
+          currentPreview = data;
+          renderPreview(data);
+          showStage("stage-preview");
+        } catch (err) {
+          if (err.message !== "MISSING_KEY") {
+            showToast(`產生失敗：${err.message}`, 4000);
+          }
+          showStage("stage-setup");
+        }
+      }
+
+      function renderSpeakRow(enText, zhText) {
+        return `
+          <div class="list-row">
+            <div>
+              <b>${escapeHtml(enText)}</b>
+              <small>${escapeHtml(zhText || "")}</small>
+            </div>
+            <button class="speak-btn" data-speak="${escapeHtml(enText)}" type="button" aria-label="朗讀">🔊</button>
+          </div>`;
+      }
+
+      function renderPreview(data) {
+        $("#preview-meta-tag").textContent = `${selectedDuration} 分鐘 · ${LEVEL_LABELS[selectedLevel]} · ${MODE_LABELS[selectedMode]}`;
+        $("#preview-title").textContent = `${currentTopic.emoji} ${currentTopic.label}`;
+        $("#preview-roles").innerHTML = `
+          <span class="chip">🙋 你：${escapeHtml(data.learner_role || "學習者")}</span>
+          <span class="chip">🤖 教練：${escapeHtml(data.coach_role || "對話夥伴")}</span>
+        `;
+        $("#preview-mission").textContent = `${data.situation_zh || ""} ${data.mission_zh ? "任務：" + data.mission_zh : ""}`;
+        $("#preview-challenge").textContent = data.challenge_zh ? `小挑戰：${data.challenge_zh}` : "";
+
+        $("#preview-keywords").innerHTML = (data.keywords || []).map((k) => `
+          <div class="vocab-item">
+            <div>
+              <b>${escapeHtml(k.word)}</b>
+              <small>${escapeHtml(k.meaning_zh || "")}</small>
+            </div>
+            <button class="speak-btn" data-speak="${escapeHtml(k.word)}" type="button" aria-label="朗讀">🔊</button>
+          </div>
+        `).join("");
+
+        $("#preview-phrases").innerHTML = (data.phrases || []).map((p) => renderSpeakRow(p.phrase, p.meaning_zh)).join("");
+        $("#preview-patterns").innerHTML = (data.patterns || []).map((p) => renderSpeakRow(p.sentence, p.meaning_zh)).join("");
+        $("#preview-questions").innerHTML = (data.likely_questions || []).map((q) => renderSpeakRow(q.question, q.meaning_zh)).join("");
+        $("#preview-tip").innerHTML = `<b>🇺🇸 美式文化小提醒：</b>${escapeHtml(data.cultural_tip_zh || "放輕鬆、句子簡短清楚就很自然。")}`;
+
+        // Bind cheat sheet for chat stage
+        const cheatItems = [
+          ...(data.phrases || []).slice(0, 5).map((p) => p.phrase),
+          ...(data.keywords || []).slice(0, 6).map((k) => k.word)
+        ];
+        $("#cheat-tags").innerHTML = cheatItems.map((txt) => `
+          <button class="cheat-tag" data-speak="${escapeHtml(txt)}" type="button">🔊 ${escapeHtml(txt)}</button>
+        `).join("");
+      }
+
+      /* ============ STAGE C: ROLE-PLAY CHAT ============ */
+      function getTargetList() {
+        if (!currentPreview) return [];
+        const phrases = (currentPreview.phrases || []).map((p) => p.phrase).filter(Boolean);
+        const patterns = (currentPreview.patterns || []).map((p) => p.sentence).filter(Boolean);
+        return [...phrases, ...patterns.slice(0, 2)].slice(0, 8);
+      }
+
+      function startTimer() {
+        stopTimer();
+        sessionStartMs = Date.now();
+        const totalStr = `${String(selectedDuration).padStart(2, "0")}:00`;
+        const update = () => {
+          const sec = Math.max(0, Math.floor((Date.now() - sessionStartMs) / 1000));
+          const m = String(Math.floor(sec / 60)).padStart(2, "0");
+          const s = String(sec % 60).padStart(2, "0");
+          $("#chat-timer").textContent = `${m}:${s} / ${totalStr}`;
+        };
+        update();
+        timerInterval = setInterval(update, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function buildRolePlayContextText() {
+        const targets = getTargetList();
+        const historyLines = conversation.slice(-14).map((m) =>
+          `${m.role === "coach" ? "COACH" : "LEARNER"}: ${m.text}`
+        ).join("\n");
+        const modeRule = selectedMode === "immersion"
+          ? "Hint mode is immersion: set intent_hint_zh to empty string unless the learner seems lost or asks for help."
+          : selectedMode === "learning"
+            ? "Hint mode is learning: always include a helpful intent_hint_zh in Taiwan Traditional Chinese describing what to express next (you may include 1-2 short English cue keywords if useful)."
+            : "Hint mode is guided: include a concise intent_hint_zh in Taiwan Traditional Chinese describing what meaning to express next without giving away the full English sentence.";
+        return `Scenario: ${currentTopic.label}
+Learner role: ${currentPreview?.learner_role || "customer"}
+Coach role: ${currentPreview?.coach_role || "staff"}
+Mission: ${currentPreview?.mission_zh || ""}
+Level: ${selectedLevel}
+Duration: ${selectedDuration} min
+Target expressions to naturally elicit: ${JSON.stringify(targets)}
+${modeRule}
+
+Conversation so far:
+${historyLines || "(not started yet)"}`;
+      }
+
+      async function startRolePlay() {
+        unlockSpeechForMobile();
+        conversation = [];
+        targetsUsedSet = new Set();
+        currentHintLevel = 0;
+        currentHintCache = {};
+        lastCoachText = "";
+
+        $("#chat-topic-title").textContent = `${currentTopic.emoji} ${currentTopic.label}`;
+        $("#chat-roles-sub").textContent = `你：${currentPreview?.learner_role || "學習者"} · 教練：${currentPreview?.coach_role || "夥伴"}`;
+        $("#cheat-drawer").classList.add("hidden");
+        $("#chat-messages").innerHTML = "";
+        showLoading("教練準備中…", "馬上開場，待會直接按麥克風就能說！");
+
+        try {
+          const prompt = `${buildRolePlayContextText()}
+
+Start the role-play in character as the coach! Keep your opening turn short, natural, warm, and American (1-2 sentences ending with 1 question).
+Return ONLY valid JSON:
+{
+  "coach_reply_en": "Opening in-character English line",
+  "intent_hint_zh": "Concise Taiwan Traditional Chinese hint describing how the learner can respond (empty string for immersion mode)"
+}`;
+          const data = await callGemini([{ role: "user", parts: [{ text: prompt }] }], { temperature: 0.7 });
+          const coachMsg = {
+            role: "coach",
+            text: data.coach_reply_en || "Hi there! How can I help you today?",
+            intent_hint_zh: data.intent_hint_zh || ""
+          };
+          conversation.push(coachMsg);
+          lastCoachText = coachMsg.text;
+          showStage("stage-chat");
+          renderMessages();
+          startTimer();
+          setChatStatus("按一下大按鈕講英文，講完再按一次送出！");
+          if (getAutoTts()) speak(coachMsg.text);
+        } catch (err) {
+          if (err.message !== "MISSING_KEY") showToast(`開場失敗：${err.message}`, 4000);
+          showStage("stage-preview");
+        }
+      }
+
+      function setChatStatus(text, isError = false) {
+        const el = $("#chat-status");
+        el.textContent = text;
+        el.classList.toggle("error", isError);
+      }
+
+      function renderMessages() {
+        const box = $("#chat-messages");
+        const coachLabel = currentPreview?.coach_role || "教練";
+        const learnerLabel = currentPreview?.learner_role || "你";
+
+        box.innerHTML = conversation.map((m, idx) => {
+          if (m.role === "coach") {
+            const ladder = currentHintCache[idx];
+            return `
+              <div class="msg coach">
+                <span class="msg-role">🤖 ${escapeHtml(coachLabel)}</span>
+                <div class="msg-bubble">
+                  <div>${escapeHtml(m.text)}</div>
+                  <div class="msg-controls">
+                    <button class="speak-btn" data-speak="${escapeHtml(m.text)}" type="button">🔊 朗讀</button>
+                    <button class="speak-btn slow" data-speak-slow="${escapeHtml(m.text)}" type="button">🐢 慢速</button>
+                  </div>
+                </div>
+                ${m.intent_hint_zh ? `<div class="intent-hint-box">💡 <b>中文提示：</b>${escapeHtml(m.intent_hint_zh)}</div>` : ""}
+                ${ladder ? renderLadderBox(ladder) : ""}
+              </div>`;
+          }
+          return `
+            <div class="msg learner">
+              <span class="msg-role">🙋 ${escapeHtml(learnerLabel)}</span>
+              <div class="msg-bubble">${escapeHtml(m.text)}</div>
+              ${m.pronunciation_note_zh ? `<div class="pron-note-box">🎙️ <b>語音小提醒：</b>${escapeHtml(m.pronunciation_note_zh)}</div>` : ""}
+              ${m.micro_repair_en ? `
+                <div class="micro-repair-box">
+                  <b>✏️ 更道地美語：</b>${escapeHtml(m.micro_repair_en)}
+                  <button class="speak-btn" data-speak="${escapeHtml(m.micro_repair_en)}" type="button" style="margin-left:4px;">🔊</button>
+                  ${m.micro_repair_zh ? `<div style="margin-top:3px; font-size:12px; color:#5e3c35;">${escapeHtml(m.micro_repair_zh)}</div>` : ""}
+                </div>` : ""}
+            </div>`;
+        }).join("");
+
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function renderLadderBox(ladder) {
+        const lines = [];
+        if (ladder.level >= 1 && ladder.intent_zh) {
+          lines.push(`<div><b>提示 1（表達方向）：</b>${escapeHtml(ladder.intent_zh)}</div>`);
+        }
+        if (ladder.level >= 2 && ladder.keywords) {
+          lines.push(`<div><b>提示 2（關鍵字支架）：</b>${escapeHtml(ladder.keywords)}</div>`);
+        }
+        if (ladder.level >= 3 && ladder.model_en) {
+          lines.push(`<div><b>提示 3（美式示範句）：</b>${escapeHtml(ladder.model_en)} <button class="speak-btn" data-speak="${escapeHtml(ladder.model_en)}" type="button">🔊</button></div>`);
+        }
+        return lines.length ? `<div class="ladder-box">${lines.join("")}</div>` : "";
+      }
+
+      async function sendTurn({ text = null, audioBase64 = null, audioMime = null }) {
+        if (busy) return;
+        busy = true;
+        setComposerEnabled(false);
+        setChatStatus(audioBase64 ? "🎧 AI 正在聽你的錄音並思考回覆…" : "💭 教練正在思考回覆…");
+
+        try {
+          const instruction = `${buildRolePlayContextText()}
+
+Task:
+1. ${audioBase64 ? "Transcribe the learner's attached audio accurately into English (or Chinese if they spoke Chinese) as heard_transcript. If silent/inaudible, set heard_transcript to empty string." : `The learner typed: "${text}". Use that verbatim as heard_transcript.`}
+2. Set end_session_detected to true ONLY if the learner clearly asks to END the practice session (e.g., "Let's wrap up", "I'm done practicing", "結束練習"). Do NOT set true if they say "done" or "finish" inside the role-play story (like finishing a meal).
+3. ${audioBase64 ? "Give ONE brief, encouraging pronunciation/intonation tip in Taiwan Traditional Chinese in pronunciation_note_zh ONLY if you genuinely hear something useful to improve; otherwise empty string." : "Set pronunciation_note_zh to empty string because this turn was typed."}
+4. Give a brief micro_repair_en (Natural American English) + micro_repair_zh (Taiwan Traditional Chinese) ONLY if the learner's sentence blocked meaning, had a clear recurring error, or missed a key phrasing; otherwise leave both empty.
+5. Stay in character as coach and reply naturally in American English (1-3 short sentences ending with ONE question) in coach_reply_en.
+6. Provide intent_hint_zh following the hint mode rule above.
+7. In targets_used, list any expressions from the target list that the learner actually produced.
+
+Return ONLY valid JSON:
+{
+  "heard_transcript": "",
+  "end_session_detected": false,
+  "pronunciation_note_zh": "",
+  "micro_repair_en": "",
+  "micro_repair_zh": "",
+  "coach_reply_en": "",
+  "intent_hint_zh": "",
+  "targets_used": []
+}`;
+
+          const parts = [];
+          if (audioBase64 && audioMime) {
+            parts.push({ inlineData: { mimeType: audioMime, data: audioBase64 } });
+          }
+          parts.push({ text: instruction });
+
+          const data = await callGemini([{ role: "user", parts }], { temperature: 0.6 });
+          const heard = (data.heard_transcript || "").trim();
+
+          if (!heard) {
+            setChatStatus("剛剛沒聽清楚，請靠近麥克風再說一次，或改用打字試試～", true);
+            showToast("沒聽清楚，再試一次！");
+            return;
+          }
+
+          (data.targets_used || []).forEach((t) => { if (t) targetsUsedSet.add(t); });
+
+          conversation.push({
+            role: "learner",
+            text: heard,
+            pronunciation_note_zh: (data.pronunciation_note_zh || "").trim(),
+            micro_repair_en: (data.micro_repair_en || "").trim(),
+            micro_repair_zh: (data.micro_repair_zh || "").trim()
+          });
+
+          if (data.end_session_detected) {
+            renderMessages();
+            showToast("收到！正在整理練習報告…");
+            await finishAndReport();
+            return;
+          }
+
+          const coachReply = {
+            role: "coach",
+            text: (data.coach_reply_en || "Got it! Tell me a bit more about that.").trim(),
+            intent_hint_zh: (data.intent_hint_zh || "").trim()
+          };
+          conversation.push(coachReply);
+          lastCoachText = coachReply.text;
+          currentHintLevel = 0;
+
+          renderMessages();
+          setChatStatus("換你囉！按一下麥克風繼續說英文。");
+          if (getAutoTts()) speak(coachReply.text);
+        } catch (err) {
+          if (err.message !== "MISSING_KEY") {
+            setChatStatus(`送出失敗：${err.message}`, true);
+            showToast(`錯誤：${err.message}`, 4000);
+          }
+        } finally {
+          busy = false;
+          setComposerEnabled(true);
+        }
+      }
+
+      function setComposerEnabled(enabled) {
+        $("#btn-mic").disabled = !enabled;
+        $("#btn-send-text").disabled = !enabled;
+        $("#btn-hint-ladder").disabled = !enabled;
+        $("#btn-wrap-up").disabled = !enabled;
+      }
+
+      /* ============ HINT LADDER ============ */
+      async function requestHint() {
+        const lastCoachIdx = [...conversation.keys()].reverse().find((i) => conversation[i].role === "coach");
+        if (lastCoachIdx === undefined) return;
+        const cached = currentHintCache[lastCoachIdx];
+
+        if (cached && cached.level < 3) {
+          cached.level += 1;
+          renderMessages();
+          return;
+        }
+        if (cached && cached.level >= 3) {
+          speak(cached.model_en || "");
+          showToast("已顯示完整示範句並朗讀！");
+          return;
+        }
+
+        busy = true;
+        setComposerEnabled(false);
+        setChatStatus("💡 正在產生漸進式提示…");
+        try {
+          const lastQ = conversation[lastCoachIdx].text;
+          const prompt = `The learner is replying to this coach turn in a "${currentTopic.label}" American English role-play (${selectedLevel} level):
+Coach said: "${lastQ}"
+Generate a 3-step hint ladder in JSON ONLY:
+{
+  "intent_zh": "Level 1: Describe what meaning to express in Taiwan Traditional Chinese without giving English words",
+  "keywords": "Level 2: 2-4 English keywords or a short sentence frame (e.g., Could I get ... with ...?)",
+  "model_en": "Level 3: One complete, natural American English response the learner can say right now"
+}`;
+          const data = await callGemini([{ role: "user", parts: [{ text: prompt }] }], { temperature: 0.4 });
+          currentHintCache[lastCoachIdx] = {
+            level: 1,
+            intent_zh: data.intent_zh || "說出你的需求並保持禮貌。",
+            keywords: data.keywords || "",
+            model_en: data.model_en || ""
+          };
+          renderMessages();
+          setChatStatus("已顯示提示 1；再按一次「給提示」可看關鍵字與示範句！");
+        } catch (err) {
+          if (err.message !== "MISSING_KEY") showToast(`取得提示失敗：${err.message}`);
+        } finally {
+          busy = false;
+          setComposerEnabled(true);
+        }
+      }
+
+      /* ============ CROSS-PLATFORM MOBILE MIC (MediaRecorder) ============ */
+      function detectMimeType() {
+        if (!window.MediaRecorder || typeof MediaRecorder.isTypeSupported !== "function") return "";
+        const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus", "audio/ogg"];
+        for (const t of types) {
+          if (MediaRecorder.isTypeSupported(t)) return t;
+        }
+        return "";
+      }
+
+      function releaseStream() {
+        if (activeStream) {
+          activeStream.getTracks().forEach((tr) => tr.stop());
+          activeStream = null;
+        }
+      }
+
+      function blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const result = String(reader.result || "");
+            const idx = result.indexOf(",");
+            resolve(idx >= 0 ? result.slice(idx + 1) : result);
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      async function startRecording() {
+        if (busy || isRecording) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+          setChatStatus("此瀏覽器不支援直接錄音，請改用下方打字輸入。", true);
+          return;
+        }
+        stopSpeaking();
+        try {
+          activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } catch {
+          setChatStatus("無法使用麥克風，請確認瀏覽器麥克風權限已開啟，或改用打字。", true);
+          showToast("請允許瀏覽器使用麥克風！");
+          return;
+        }
+
+        recordChunks = [];
+        recordCancelled = false;
+        const preferredMime = detectMimeType();
+        try {
+          mediaRecorder = preferredMime
+            ? new MediaRecorder(activeStream, { mimeType: preferredMime })
+            : new MediaRecorder(activeStream);
+        } catch {
+          mediaRecorder = new MediaRecorder(activeStream);
+        }
+
+        mediaRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) recordChunks.push(ev.data);
+        };
+
+        mediaRecorder.onstop = async () => {
+          clearInterval(recordTimer);
+          const rawMime = mediaRecorder?.mimeType || preferredMime || "audio/webm";
+          const cleanMime = rawMime.split(";")[0].trim() || "audio/webm";
+          releaseStream();
+          isRecording = false;
+          updateMicButtonUI();
+
+          if (recordCancelled) {
+            setChatStatus("已取消錄音，隨時可以重新說。");
+            return;
+          }
+          const blob = new Blob(recordChunks, { type: cleanMime });
+          if (blob.size < 400) {
+            setChatStatus("錄音太短，請再按一次麥克風講完整句子。", true);
+            return;
+          }
+          try {
+            const b64 = await blobToBase64(blob);
+            await sendTurn({ audioBase64: b64, audioMime: cleanMime });
+          } catch (err) {
+            setChatStatus(`音訊處理失敗：${err.message}`, true);
+          }
+        };
+
+        mediaRecorder.start();
+        isRecording = true;
+        recordStartMs = Date.now();
+        updateMicButtonUI();
+        recordTimer = setInterval(updateMicButtonUI, 250);
+        setChatStatus("正在錄音…講完請再按一次紅色按鈕送出！");
+      }
+
+      function stopRecording(cancel = false) {
+        if (!isRecording || !mediaRecorder) return;
+        recordCancelled = cancel;
+        if (mediaRecorder.state !== "inactive") {
+          mediaRecorder.stop();
+        }
+      }
+
+      function updateMicButtonUI() {
+        const micBtn = $("#btn-mic");
+        const cancelBtn = $("#btn-cancel-rec");
+        if (isRecording) {
+          const sec = Math.max(0, Math.floor((Date.now() - recordStartMs) / 1000));
+          const m = Math.floor(sec / 60);
+          const s = String(sec % 60).padStart(2, "0");
+          micBtn.classList.add("recording");
+          micBtn.textContent = `⏹️ 錄音中 ${m}:${s}（點擊送出）`;
+          cancelBtn.classList.remove("hidden");
+        } else {
+          micBtn.classList.remove("recording");
+          micBtn.textContent = "🎙️ 點擊開始說英文";
+          cancelBtn.classList.add("hidden");
+        }
+      }
+
+      /* ============ STAGE D: REPORT & ARCHIVE ============ */
+      function buildSessionId(topicId) {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        const stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+        const safe = String(topicId || "practice").replace(/[^A-Za-z0-9._-]/g, "-").slice(0, 28) || "practice";
+        return `${stamp}-${safe}`;
+      }
+
+      async function finishAndReport() {
+        stopTimer();
+        stopSpeaking();
+        if (isRecording) stopRecording(true);
+
+        const learnerTurns = conversation.filter((m) => m.role === "learner");
+        if (!learnerTurns.length) {
+          showToast("還沒有對話紀錄喔，返回選單。");
+          showStage("stage-setup");
+          return;
+        }
+
+        showLoading("正在產生練習報告…", "整理重點修正與複習任務，完成後自動存進複習台");
+        try {
+          const transcript = conversation.map((m) =>
+            `${m.role === "coach" ? "COACH" : "LEARNER"}: ${m.text}${m.pronunciation_note_zh ? ` [audio_note: ${m.pronunciation_note_zh}]` : ""}`
+          ).join("\n");
+          const targets = getTargetList();
+
+          const prompt = `Assess this completed American English speaking session strictly using evidence from the transcript.
+Topic: ${currentTopic.label}
+Level: ${selectedLevel}
+Hint mode: ${selectedMode}
+Mission: ${currentPreview?.mission_zh || ""}
+Target expressions: ${JSON.stringify(targets)}
+
+Transcript:
+${transcript}
+
+Rules:
+- Use ONLY actual learner utterances in "repairs" and "evidence". Never invent learner sentences.
+- Allowed target status: "mastered" | "developing" | "needs_review" | "not_observed".
+- Allowed target support: "independent" | "intent_hint" | "keyword_hint" | "model" | "none".
+- All Chinese explanations MUST be in natural Taiwan Traditional Chinese (台灣繁體中文).
+- All "natural" repairs MUST be idiomatic Natural American English.
+- Scores are integers 1-5.
+
+Return ONLY valid JSON:
+{
+  "mission_completed": true,
+  "wins_zh": ["1-3 specific encouraging wins in Taiwan Traditional Chinese"],
+  "targets": [
+    { "expression": "...", "meaning_zh": "簡短台灣繁中釋義", "status": "mastered|developing|needs_review|not_observed", "support": "independent|intent_hint|keyword_hint|model|none", "evidence": "actual learner quote or empty" }
+  ],
+  "repairs": [
+    { "learner": "actual learner wording", "natural": "more natural American English", "reason_zh": "台灣繁中簡短原因說明" }
+  ],
+  "scores": { "task_completion": 4, "clarity": 4, "range": 3, "interaction": 4 },
+  "pronunciation": { "status": "observed|not_observed", "notes": ["brief Taiwan zh-Hant notes based ONLY on audio_note above"] },
+  "focus_next": ["up to 3 short high-value items"],
+  "next_drill": "one short 2-5 min transfer drill in Taiwan Traditional Chinese"
+}`;
+
+          const report = await callGemini([{ role: "user", parts: [{ text: prompt }] }], { temperature: 0.4 });
+          const elapsedMin = Math.max(1, Math.round((Date.now() - sessionStartMs) / 60000)) || selectedDuration;
+
+          const sessionObj = {
+            id: buildSessionId(currentTopic.id),
+            created_at: new Date().toISOString(),
+            topic: { id: currentTopic.id, label: currentTopic.label, emoji: currentTopic.emoji },
+            duration_minutes: Math.min(240, elapsedMin),
+            level: selectedLevel,
+            hint_mode: selectedMode,
+            roles: {
+              learner: currentPreview?.learner_role || "learner",
+              coach: currentPreview?.coach_role || "coach"
+            },
+            mission: currentPreview?.mission_zh || "",
+            mission_completed: report.mission_completed !== false,
+            targets: Array.isArray(report.targets) ? report.targets : [],
+            repairs: Array.isArray(report.repairs) ? report.repairs : [],
+            scores: report.scores || { task_completion: 4, clarity: 4, range: 3, interaction: 4 },
+            focus_next: Array.isArray(report.focus_next) ? report.focus_next.filter(Boolean).slice(0, 3) : [],
+            next_drill: report.next_drill || "",
+            pronunciation: report.pronunciation || { status: "not_observed", notes: [] }
+          };
+
+          const wb = loadWorkbench();
+          wb.sessions.push(sessionObj);
+          saveWorkbench(wb);
+
+          renderReport(sessionObj, report.wins_zh || []);
+          showStage("stage-report");
+          showToast("✅ 已自動存進「我的複習台」！");
+        } catch (err) {
+          if (err.message !== "MISSING_KEY") showToast(`產生報告失敗：${err.message}`, 4500);
+          showStage("stage-chat");
+        }
+      }
+
+      const STATUS_LABELS = {
+        mastered: "已掌握",
+        developing: "練習中",
+        needs_review: "待複習",
+        not_observed: "未觀察"
+      };
+
+      function renderReport(session, wins) {
+        $("#report-title").textContent = `${session.topic.emoji} ${session.topic.label}`;
+        $("#report-meta").textContent = `${session.duration_minutes} 分鐘 · ${LEVEL_LABELS[session.level] || session.level} · ${MODE_LABELS[session.hint_mode] || session.hint_mode} · ${session.mission_completed ? "任務已完成" : "下次再挑戰"}`;
+
+        const sc = session.scores || {};
+        $("#report-scores").innerHTML = [
+          ["任務完成", sc.task_completion],
+          ["表達清晰", sc.clarity],
+          ["字彙彈性", sc.range],
+          ["互動流暢", sc.interaction]
+        ].map(([label, val]) => `<div class="score-box"><b>${val ? `${val}/5` : "-"}</b><span>${label}</span></div>`).join("");
+
+        $("#report-wins").innerHTML = (wins.length ? wins : ["勇敢完成這場美式情境對話，開口就是最大進步！"])
+          .map((w) => `<li>${escapeHtml(w)}</li>`).join("");
+
+        $("#report-targets").innerHTML = (session.targets || []).map((t) => `
+          <span class="target-tag ${escapeHtml(t.status || "developing")}">
+            <b>${escapeHtml(t.expression)}</b>
+            <button class="speak-btn" data-speak="${escapeHtml(t.expression)}" type="button">🔊</button>
+            <small>${escapeHtml(STATUS_LABELS[t.status] || t.status)}</small>
+          </span>`).join("") || `<span class="subtitle">本次沒有額外紀錄目標句型。</span>`;
+
+        const repairs = session.repairs || [];
+        $("#report-repairs-section").classList.toggle("hidden", !repairs.length);
+        $("#report-repairs").innerHTML = repairs.map((r) => `
+          <div class="repair-item">
+            <p><span class="repair-label">原本說法</span><span>${escapeHtml(r.learner)}</span></p>
+            <p><span class="repair-label">更道地美語</span><span class="repair-natural">${escapeHtml(r.natural)}</span> <button class="speak-btn" data-speak="${escapeHtml(r.natural)}" type="button">🔊</button></p>
+            ${r.reason_zh ? `<span class="repair-reason">${escapeHtml(r.reason_zh)}</span>` : ""}
+          </div>`).join("");
+
+        const pronNotes = session.pronunciation?.notes || [];
+        if (pronNotes.length) {
+          $("#report-pron-section").classList.remove("hidden");
+          $("#report-pron").textContent = pronNotes.join(" ");
+        } else {
+          $("#report-pron-section").classList.add("hidden");
+        }
+
+        $("#report-focus").innerHTML = (session.focus_next || []).map((f) => `<span class="focus-chip">${escapeHtml(f)}</span>`).join("") || `<span class="subtitle">維持節奏，繼續挑戰下個情境！</span>`;
+        $("#report-drill").textContent = session.next_drill || "下次試著不用提示，再走一次同樣的點餐／詢問流程。";
+      }
+
+      /* ============ TAB 2: REVIEW WORKBENCH ============ */
+      function latestTargets(items) {
+        const map = new Map();
+        for (const s of items) {
+          for (const t of (s.targets || [])) {
+            const k = (t.expression || "").trim();
+            if (k && !map.has(k)) map.set(k, t);
+          }
+        }
+        return [...map.values()];
+      }
+
+      function recentRepairs(items, limit = 4) {
+        const seen = new Set();
+        const out = [];
+        for (const s of items) {
+          for (const r of (s.repairs || [])) {
+            const k = `${r.learner || ""}\u0000${r.natural || ""}`;
+            if (!seen.has(k) && (r.learner || r.natural)) {
+              seen.add(k);
+              out.push(r);
+              if (out.length >= limit) return out;
+            }
+          }
+        }
+        return out;
+      }
+
+      function formatDateTw(value) {
+        const d = new Date(value);
+        if (Number.isNaN(d.getTime())) return String(value || "");
+        return new Intl.DateTimeFormat("zh-TW", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(d);
+      }
+
+      function renderReviewTab() {
+        const wb = loadWorkbench();
+        const sessions = [...wb.sessions].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+        const allTargets = latestTargets(sessions);
+        const mastered = allTargets.filter((t) => t.status === "mastered").length;
+        const due = allTargets.filter((t) => ["developing", "needs_review"].includes(t.status)).length;
+
+        $("#stat-sessions").textContent = sessions.length;
+        $("#stat-mastered").textContent = mastered;
+        $("#stat-review").textContent = due;
+        $("#review-badge").textContent = sessions.length;
+
+        $("#review-empty").classList.toggle("hidden", sessions.length > 0);
+        if (!sessions.length) {
+          $("#review-list").innerHTML = "";
+          return;
+        }
+
+        const grouped = {};
+        for (const s of sessions) {
+          const key = s.topic?.id || "other";
+          (grouped[key] ||= []).push(s);
+        }
+
+        $("#review-list").innerHTML = Object.values(grouped).map((items) => {
+          const latest = items[0];
+          const targets = latestTargets(items);
+          const done = targets.filter((t) => t.status === "mastered").length;
+          const pct = targets.length ? Math.round((done / targets.length) * 100) : 0;
+          const repairs = recentRepairs(items);
+          const focus = latest.focus_next || [];
+          const drill = latest.next_drill || "";
+          const topicId = latest.topic?.id || "other";
+          const topicLabel = latest.topic?.label || "口說練習";
+
+          return `
+            <article class="card">
+              <div class="topic-review-header">
+                <h2>${escapeHtml(latest.topic?.emoji || "💬")} ${escapeHtml(topicLabel)}</h2>
+                <div class="progress-bar" title="已掌握 ${pct}%"><i style="width:${pct}%"></i></div>
+              </div>
+              <p class="review-meta">練過 ${items.length} 次 · 已掌握 ${done}/${targets.length} · 最近 ${escapeHtml(formatDateTw(latest.created_at))}</p>
+
+              <div class="review-section">
+                <h3>表達狀態（點喇叭聽發音）</h3>
+                <div class="target-tags">
+                  ${targets.map((t) => `
+                    <span class="target-tag ${escapeHtml(t.status || "developing")}">
+                      <b>${escapeHtml(t.expression)}</b>
+                      <button class="speak-btn" data-speak="${escapeHtml(t.expression)}" type="button">🔊</button>
+                      <small>${escapeHtml(STATUS_LABELS[t.status] || t.status)}</small>
+                    </span>`).join("") || `<span class="subtitle">尚無目標紀錄</span>`}
+                </div>
+              </div>
+
+              ${repairs.length ? `
+                <div class="review-section">
+                  <h3>重點修正</h3>
+                  <div class="repair-list">
+                    ${repairs.map((r) => `
+                      <div class="repair-item">
+                        <p><span class="repair-label">原本說法</span><span>${escapeHtml(r.learner)}</span></p>
+                        <p><span class="repair-label">更道地美語</span><span class="repair-natural">${escapeHtml(r.natural)}</span> <button class="speak-btn" data-speak="${escapeHtml(r.natural)}" type="button">🔊</button></p>
+                        ${r.reason_zh ? `<span class="repair-reason">${escapeHtml(r.reason_zh)}</span>` : ""}
+                      </div>`).join("")}
+                  </div>
+                </div>` : ""}
+
+              ${focus.length ? `
+                <div class="review-section">
+                  <h3>下次重點</h3>
+                  <div class="focus-list">${focus.map((f) => `<span class="focus-chip">${escapeHtml(f)}</span>`).join("")}</div>
+                </div>` : ""}
+
+              ${drill ? `<div class="drill-box"><b>🚀 延伸練習</b>${escapeHtml(drill)}</div>` : ""}
+
+              <div style="margin-top:12px;">
+                <button class="btn btn-sm btn-yellow" data-retry-id="${escapeHtml(topicId)}" data-retry-label="${escapeHtml(topicLabel)}" type="button">🔄 再練一次此情境</button>
+              </div>
+            </article>`;
+        }).join("");
+      }
+
+      function exportJson() {
+        const wb = loadWorkbench();
+        const blob = new Blob([JSON.stringify(wb, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "workbench-data.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("已匯出 workbench-data.json！");
+      }
+
+      function importJsonFile(file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const incoming = JSON.parse(String(reader.result || ""));
+            const incomingSessions = Array.isArray(incoming?.sessions)
+              ? incoming.sessions
+              : Array.isArray(incoming)
+                ? incoming
+                : (incoming && incoming.id && incoming.topic) ? [incoming] : null;
+            if (!incomingSessions) throw new Error("JSON 格式不符 kouyu 複習檔規範");
+
+            const wb = loadWorkbench();
+            const existingIds = new Set(wb.sessions.map((s) => s.id));
+            let added = 0;
+            for (const s of incomingSessions) {
+              if (s && s.id && s.topic && Array.isArray(s.targets) && !existingIds.has(s.id)) {
+                wb.sessions.push(s);
+                existingIds.add(s.id);
+                added++;
+              }
+            }
+            saveWorkbench(wb);
+            renderReviewTab();
+            showToast(`✅ 成功匯入 ${added} 筆新練習紀錄！`);
+          } catch (err) {
+            showToast(`匯入失敗：${err.message}`, 4000);
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      }
+
+      /* ============ SETTINGS MODAL ============ */
+      function openSettingsModal(notice = "") {
+        $("#input-api-key").value = getApiKey();
+        $("#select-model").value = getModel();
+        $("#check-auto-tts").checked = getAutoTts();
+        $("#select-tts-rate").value = String(getTtsRate());
+        populateVoices();
+        $("#settings-status").textContent = notice;
+        $("#settings-status").classList.toggle("error", !!notice);
+        $("#settings-modal").classList.remove("hidden");
+      }
+
+      function closeSettingsModal() {
+        $("#settings-modal").classList.add("hidden");
+      }
+
+      function saveSettingsFromModal() {
+        const key = $("#input-api-key").value.trim();
+        if (key) localStorage.setItem(LS_KEY, key);
+        else localStorage.removeItem(LS_KEY);
+        localStorage.setItem(LS_MODEL, $("#select-model").value);
+        localStorage.setItem(LS_AUTO_TTS, String($("#check-auto-tts").checked));
+        localStorage.setItem(LS_TTS_RATE, $("#select-tts-rate").value);
+        localStorage.setItem(LS_TTS_VOICE, $("#select-tts-voice").value);
+        updateKeyIndicators();
+        closeSettingsModal();
+        showToast("✅ 設定已儲存到此裝置！");
+      }
+
+      async function testConnection() {
+        const tempKey = $("#input-api-key").value.trim();
+        if (!tempKey) {
+          $("#settings-status").textContent = "請先貼上 Gemini API Key";
+          $("#settings-status").classList.add("error");
+          return;
+        }
+        const prevKey = localStorage.getItem(LS_KEY);
+        const prevModel = localStorage.getItem(LS_MODEL);
+        localStorage.setItem(LS_KEY, tempKey);
+        localStorage.setItem(LS_MODEL, $("#select-model").value);
+        $("#settings-status").textContent = "測試連線中…";
+        $("#settings-status").classList.remove("error");
+        try {
+          await callGemini([{ role: "user", parts: [{ text: 'Reply JSON: {"ok":true}' }] }]);
+          $("#settings-status").textContent = "✅ 連線成功！可以開始練習口說了。";
+          updateKeyIndicators();
+        } catch (err) {
+          if (prevKey !== null) localStorage.setItem(LS_KEY, prevKey);
+          else localStorage.removeItem(LS_KEY);
+          if (prevModel !== null) localStorage.setItem(LS_MODEL, prevModel);
+          $("#settings-status").textContent = `❌ 連線失敗：${err.message}`;
+          $("#settings-status").classList.add("error");
+        }
+      }
+
+      /* ============ EVENT LISTENERS ============ */
+      function initEvents() {
+        // Delegated TTS & Retry buttons
+        document.addEventListener("click", (ev) => {
+          const speakBtn = ev.target.closest("[data-speak]");
+          if (speakBtn) {
+            speak(speakBtn.getAttribute("data-speak"));
+            return;
+          }
+          const slowBtn = ev.target.closest("[data-speak-slow]");
+          if (slowBtn) {
+            speak(slowBtn.getAttribute("data-speak-slow"), 0.72);
+            return;
+          }
+          const retryBtn = ev.target.closest("[data-retry-id]");
+          if (retryBtn) {
+            const id = retryBtn.getAttribute("data-retry-id");
+            const label = retryBtn.getAttribute("data-retry-label");
+            const known = TOPICS.find((t) => t.id === id);
+            if (known) {
+              selectedTopicId = known.id;
+              $("#custom-topic").value = "";
+            } else {
+              $("#custom-topic").value = label || "";
+            }
+            renderTopics();
+            switchTab("practice");
+            showStage("stage-setup");
+            showToast(`已帶入「${label}」，點產生預習卡就能再練！`);
+          }
+        });
+
+        $("#tab-practice").addEventListener("click", () => switchTab("practice"));
+        $("#tab-review").addEventListener("click", () => switchTab("review"));
+        $("#brand-home").addEventListener("click", (e) => { e.preventDefault(); switchTab("practice"); });
+
+        $("#open-settings").addEventListener("click", () => openSettingsModal());
+        $("#banner-open-settings").addEventListener("click", () => openSettingsModal());
+        $("#close-settings").addEventListener("click", closeSettingsModal);
+        $("#settings-modal").addEventListener("click", (e) => {
+          if (e.target === $("#settings-modal")) closeSettingsModal();
+        });
+        $("#btn-toggle-key-vis").addEventListener("click", () => {
+          const inp = $("#input-api-key");
+          const show = inp.type === "password";
+          inp.type = show ? "text" : "password";
+          $("#btn-toggle-key-vis").textContent = show ? "隱藏" : "顯示";
+        });
+        $("#btn-save-settings").addEventListener("click", saveSettingsFromModal);
+        $("#btn-test-key").addEventListener("click", testConnection);
+        $("#btn-clear-key").addEventListener("click", () => {
+          if (!confirm("確定要清除保存在此裝置的 Gemini API Key 嗎？")) return;
+          localStorage.removeItem(LS_KEY);
+          $("#input-api-key").value = "";
+          updateKeyIndicators();
+          $("#settings-status").textContent = "已清除本機 API Key。";
+        });
+
+        bindPills("duration-pills", (v) => { selectedDuration = Number(v) || 10; });
+        bindPills("level-pills", (v) => { selectedLevel = v; });
+        bindPills("mode-pills", (v) => { selectedMode = v; }, updateModeDesc);
+
+        $("#btn-generate-preview").addEventListener("click", generatePreview);
+        $("#btn-back-setup").addEventListener("click", () => showStage("stage-setup"));
+        $("#btn-start-chat").addEventListener("click", startRolePlay);
+
+        $("#btn-toggle-cheat").addEventListener("click", () => {
+          $("#cheat-drawer").classList.toggle("hidden");
+        });
+        $("#btn-wrap-up").addEventListener("click", finishAndReport);
+        $("#btn-replay-last").addEventListener("click", () => {
+          if (lastCoachText) speak(lastCoachText);
+        });
+        $("#btn-hint-ladder").addEventListener("click", requestHint);
+        $("#btn-toggle-typing").addEventListener("click", () => {
+          $("#type-row").classList.toggle("hidden");
+          if (!$("#type-row").classList.contains("hidden")) $("#chat-text-input").focus();
+        });
+
+        $("#btn-mic").addEventListener("click", () => {
+          if (isRecording) stopRecording(false);
+          else startRecording();
+        });
+        $("#btn-cancel-rec").addEventListener("click", () => stopRecording(true));
+
+        const submitTyped = () => {
+          const val = $("#chat-text-input").value.trim();
+          if (!val || busy) return;
+          $("#chat-text-input").value = "";
+          sendTurn({ text: val });
+        };
+        $("#btn-send-text").addEventListener("click", submitTyped);
+        $("#chat-text-input").addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.isComposing) {
+            e.preventDefault();
+            submitTyped();
+          }
+        });
+
+        $("#btn-report-to-review").addEventListener("click", () => switchTab("review"));
+        $("#btn-report-new").addEventListener("click", () => showStage("stage-setup"));
+
+        $("#btn-export-json").addEventListener("click", exportJson);
+        $("#btn-import-json").addEventListener("click", () => $("#import-file-input").click());
+        $("#import-file-input").addEventListener("change", (e) => {
+          const f = e.target.files?.[0];
+          if (f) importJsonFile(f);
+          e.target.value = "";
+        });
+        $("#btn-clear-history").addEventListener("click", () => {
+          if (!confirm("確定要清空此裝置上的所有口說複習紀錄嗎？建議先點「匯出 JSON」備份。")) return;
+          saveWorkbench({ version: 1, preferences: { level: selectedLevel, hint_mode: selectedMode }, sessions: [] });
+          renderReviewTab();
+          showToast("已清空本機紀錄。");
+        });
+
+        window.addEventListener("beforeunload", () => {
+          stopSpeaking();
+          releaseStream();
+        });
+
+        if ("speechSynthesis" in window) {
+          populateVoices();
+          window.speechSynthesis.onvoiceschanged = populateVoices;
+        }
+      }
+
+      /* ============ BOOT ============ */
+      importKeyFromHash();
+      renderTopics();
+      updateModeDesc();
+      updateKeyIndicators();
+      updateReviewBadge();
+      initEvents();
+    })();
+  </script>
+</body>
+</html>
