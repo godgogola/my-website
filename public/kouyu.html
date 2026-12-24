@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="googlebot" content="noindex, nofollow">
   <meta name="theme-color" content="#f8efda">
@@ -38,6 +38,12 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html {
+      font-size: 18px;
+      -webkit-text-size-adjust: 100%;
+      -moz-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
     html, body {
       margin: 0;
       padding: 0;
@@ -45,10 +51,11 @@
       color: var(--ink);
       font-family: var(--font);
       min-height: 100dvh;
-      line-height: 1.5;
     }
     body {
-      padding-bottom: calc(env(safe-area-inset-bottom) + 18px);
+      font-size: 1rem;
+      line-height: 1.65;
+      padding-bottom: calc(env(safe-area-inset-bottom) + 20px);
       overflow-x: hidden;
     }
     .paper-noise {
@@ -102,22 +109,22 @@
       background: var(--yellow);
       border: 2px solid var(--line);
       border-radius: 48% 52% 45% 55%;
-      padding: 6px 9px;
+      padding: 6px 10px;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 0.9rem;
       line-height: 1;
       box-shadow: 2px 2px 0 var(--line);
       transform: rotate(-3deg);
     }
     .brand-text b {
       display: block;
-      font-size: 15px;
+      font-size: 1rem;
       font-weight: 900;
-      line-height: 1.15;
+      line-height: 1.2;
     }
     .brand-text small {
       display: block;
-      font-size: 10px;
+      font-size: 0.75rem;
       color: var(--muted);
       font-weight: 600;
     }
@@ -129,9 +136,9 @@
     .tab-btn {
       border: 2px solid var(--line);
       background: var(--paper-light);
-      padding: 7px 11px;
+      padding: 8px 12px;
       border-radius: 12px;
-      font-size: 13px;
+      font-size: 0.92rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -147,22 +154,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
       border-radius: 999px;
       background: var(--coral);
       color: #fff;
-      font-size: 11px;
+      font-size: 0.75rem;
       font-weight: 800;
       border: 1.5px solid var(--line);
     }
     .settings-btn {
       border: 2px solid var(--line);
       background: var(--paper-light);
-      padding: 7px 10px;
+      padding: 8px 11px;
       border-radius: 12px;
-      font-size: 13px;
+      font-size: 0.92rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -200,8 +207,8 @@
       background: var(--pink);
       border: 1.6px solid var(--line);
       border-radius: 6px 10px;
-      padding: 3px 10px;
-      font-size: 11px;
+      padding: 4px 11px;
+      font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       transform: rotate(-1deg);
@@ -211,25 +218,28 @@
     .eyebrow-tag.yellow { background: var(--yellow-soft); }
 
     h1 {
-      font-size: clamp(24px, 5vw, 32px);
+      font-size: clamp(1.45rem, 5.8vw, 1.9rem);
       font-weight: 900;
-      margin: 10px 0 6px;
-      line-height: 1.22;
+      margin: 12px 0 8px;
+      line-height: 1.3;
       letter-spacing: -0.02em;
     }
     h2 {
-      font-size: 18px;
+      font-size: 1.22rem;
       font-weight: 900;
       margin: 0 0 10px;
+      line-height: 1.35;
     }
     h3 {
-      font-size: 14px;
+      font-size: 1.02rem;
       font-weight: 800;
-      margin: 0 0 8px;
+      margin: 0 0 10px;
+      line-height: 1.4;
     }
     .subtitle {
       margin: 0;
-      font-size: 13px;
+      font-size: 0.95rem;
+      line-height: 1.65;
       color: var(--muted);
     }
 
@@ -237,8 +247,8 @@
     .btn {
       border: 2px solid var(--line);
       border-radius: 14px;
-      padding: 11px 16px;
-      font-size: 14px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
       font-weight: 800;
       background: var(--paper-light);
       display: inline-flex;
@@ -253,16 +263,16 @@
       color: #fff;
       box-shadow: var(--shadow);
       width: 100%;
-      padding: 14px 18px;
-      font-size: 15px;
+      padding: 15px 18px;
+      font-size: 1.05rem;
     }
     .btn-dark {
       background: var(--ink);
       color: #fffaf0;
       box-shadow: 3px 4px 0 var(--yellow);
       width: 100%;
-      padding: 14px 18px;
-      font-size: 15px;
+      padding: 15px 18px;
+      font-size: 1.05rem;
     }
     .btn-mint {
       background: var(--mint-soft);
@@ -273,16 +283,16 @@
       box-shadow: var(--shadow-sm);
     }
     .btn-sm {
-      padding: 6px 10px;
-      font-size: 12px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
       border-radius: 10px;
       border-width: 1.6px;
     }
     .btn-ghost {
       background: transparent;
       border: 1.6px dashed rgba(37, 35, 31, 0.55);
-      padding: 6px 10px;
-      font-size: 12px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
       font-weight: 700;
       border-radius: 10px;
     }
@@ -290,12 +300,12 @@
       border: 1.5px solid var(--line);
       background: var(--yellow-soft);
       border-radius: 999px;
-      padding: 3px 8px;
-      font-size: 12px;
+      padding: 5px 11px;
+      font-size: 0.86rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       flex-shrink: 0;
       line-height: 1.3;
     }
@@ -313,28 +323,28 @@
       border: 2px solid var(--line);
       border-radius: 12px;
       background: var(--yellow-soft);
-      font-size: 13px;
+      font-size: 0.92rem;
     }
-    .key-banner b { display: block; font-size: 13px; }
-    .key-banner span { color: var(--muted); font-size: 12px; }
+    .key-banner b { display: block; font-size: 0.95rem; }
+    .key-banner span { color: var(--muted); font-size: 0.86rem; line-height: 1.5; display: block; margin-top: 2px; }
 
     .section-title {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin: 16px 0 10px;
-      font-size: 15px;
+      gap: 9px;
+      margin: 18px 0 11px;
+      font-size: 1.05rem;
       font-weight: 900;
     }
     .step-dot {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: 2px solid var(--line);
       background: var(--mint);
       display: inline-grid;
       place-items: center;
-      font-size: 12px;
+      font-size: 0.85rem;
       font-weight: 900;
       flex-shrink: 0;
     }
@@ -344,7 +354,10 @@
     .topic-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
+      gap: 10px;
+    }
+    @media (max-width: 359px) {
+      .topic-grid { grid-template-columns: 1fr; }
     }
     @media (min-width: 680px) {
       .topic-grid { grid-template-columns: repeat(4, 1fr); }
@@ -354,10 +367,10 @@
       border: 2px solid var(--line);
       background: var(--paper-light);
       border-radius: 12px;
-      padding: 10px 10px;
+      padding: 12px 11px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       transition: transform 0.12s ease, background 0.12s ease;
     }
     .topic-card.selected {
@@ -365,17 +378,17 @@
       box-shadow: var(--shadow-sm);
       transform: translateY(-2px);
     }
-    .topic-card .emoji { font-size: 22px; line-height: 1.2; }
-    .topic-card b { font-size: 13px; font-weight: 800; }
-    .topic-card small { font-size: 11px; color: var(--muted); line-height: 1.3; }
+    .topic-card .emoji { font-size: 1.45rem; line-height: 1.2; }
+    .topic-card b { font-size: 0.98rem; font-weight: 800; line-height: 1.3; }
+    .topic-card small { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
 
     .text-input {
       width: 100%;
       border: 2px solid var(--line);
       background: #fff;
       border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 14px;
+      padding: 12px 14px;
+      font-size: 1rem;
       outline: none;
     }
     .text-input:focus {
@@ -386,14 +399,14 @@
     .pill-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 9px;
     }
     .pill {
       border: 1.8px solid var(--line);
       background: var(--paper-light);
       border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 13px;
+      padding: 9px 16px;
+      font-size: 0.95rem;
       font-weight: 700;
       transition: background 0.12s ease;
     }
@@ -403,12 +416,13 @@
       font-weight: 900;
     }
     .hint-desc {
-      margin: 8px 0 0;
-      padding: 8px 11px;
+      margin: 10px 0 0;
+      padding: 10px 13px;
       background: var(--blue-soft);
       border-left: 4px solid var(--blue);
-      border-radius: 6px;
-      font-size: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.6;
       color: var(--ink);
     }
 
@@ -430,68 +444,73 @@
       margin-bottom: 12px;
     }
     .mission-box {
-      padding: 11px 13px;
+      padding: 13px 15px;
       border-left: 5px solid var(--yellow);
       background: var(--yellow-soft);
       border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 14px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 16px;
     }
-    .mission-box p { margin: 4px 0 0; }
+    .mission-box p { margin: 5px 0 0; }
     .role-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       margin-bottom: 12px;
     }
     .chip {
-      font-size: 12px;
+      font-size: 0.86rem;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1.5px solid var(--line);
       background: #fff;
     }
     .vocab-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 8px;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    @media (min-width: 520px) {
+      .vocab-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .vocab-item {
       border: 1.6px solid var(--line);
       background: #fff;
-      border-radius: 10px;
-      padding: 8px 9px;
+      border-radius: 11px;
+      padding: 10px 12px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
-    .vocab-item b { display: block; font-size: 13px; line-height: 1.25; }
-    .vocab-item small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .vocab-item b { display: block; font-size: 1.05rem; line-height: 1.35; }
+    .vocab-item small { display: block; font-size: 0.9rem; color: var(--muted); margin-top: 3px; line-height: 1.45; }
     .list-stack {
       display: grid;
-      gap: 8px;
+      gap: 9px;
     }
     .list-row {
       border: 1.5px dashed rgba(37, 35, 31, 0.35);
-      background: rgba(255, 255, 255, 0.72);
-      border-radius: 10px;
-      padding: 9px 10px;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 11px;
+      padding: 11px 12px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      gap: 9px;
     }
-    .list-row b { display: block; font-size: 13.5px; line-height: 1.35; }
-    .list-row small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .list-row b { display: block; font-size: 1.05rem; line-height: 1.5; }
+    .list-row small { display: block; font-size: 0.92rem; color: var(--muted); margin-top: 3px; line-height: 1.55; }
     .tip-box {
-      padding: 11px 13px;
+      padding: 13px 15px;
       background: var(--mint-soft);
       border: 1.6px solid var(--line);
-      border-radius: 10px;
-      font-size: 12.5px;
-      margin-top: 12px;
+      border-radius: 11px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-top: 14px;
     }
     .preview-actions {
       display: grid;
@@ -509,7 +528,7 @@
       background: var(--paper-light);
       border: 2px solid var(--line);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 11px 13px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
@@ -517,19 +536,19 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .chat-header-title b { font-size: 14px; display: block; }
-    .chat-header-title small { font-size: 11px; color: var(--muted); display: block; }
+    .chat-header-title b { font-size: 1rem; display: block; }
+    .chat-header-title small { font-size: 0.84rem; color: var(--muted); display: block; }
     .chat-header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .timer-pill {
       font-variant-numeric: tabular-nums;
-      font-size: 12px;
+      font-size: 0.85rem;
       font-weight: 800;
-      padding: 5px 9px;
+      padding: 6px 11px;
       border-radius: 999px;
       border: 1.5px solid var(--line);
       background: var(--yellow-soft);
@@ -539,46 +558,46 @@
       background: var(--yellow-soft);
       border: 2px solid var(--line);
       border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 12px;
+      padding: 12px 13px;
+      font-size: 0.92rem;
     }
     .cheat-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
+      gap: 7px;
+      margin-top: 8px;
     }
     .cheat-tag {
       background: #fff;
       border: 1.4px solid var(--line);
-      border-radius: 8px;
-      padding: 3px 7px;
-      font-size: 11.5px;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     .chat-messages {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       padding: 4px 0 8px;
       min-height: 220px;
-      max-height: 56dvh;
+      max-height: 58dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
     .msg {
       display: flex;
       flex-direction: column;
-      max-width: 90%;
-      gap: 5px;
+      max-width: 95%;
+      gap: 6px;
     }
     .msg.coach { align-self: flex-start; }
     .msg.learner { align-self: flex-end; align-items: flex-end; }
     .msg-role {
-      font-size: 11px;
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--muted);
       padding: 0 4px;
@@ -586,9 +605,9 @@
     .msg-bubble {
       border: 2px solid var(--line);
       border-radius: 16px;
-      padding: 11px 13px;
-      font-size: 15px;
-      line-height: 1.45;
+      padding: 13px 15px;
+      font-size: 1.1rem;
+      line-height: 1.62;
       box-shadow: 2px 3px 0 rgba(37, 35, 31, 0.2);
       word-break: break-word;
     }
@@ -603,45 +622,46 @@
     .msg-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-top: 7px;
+      gap: 8px;
+      margin-top: 9px;
       flex-wrap: wrap;
     }
     .intent-hint-box {
       background: var(--yellow-soft);
       border: 1.5px solid var(--line);
       border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 12.5px;
-      line-height: 1.45;
+      padding: 10px 13px;
+      font-size: 0.95rem;
+      line-height: 1.6;
     }
     .micro-repair-box {
       background: var(--coral-soft);
       border: 1.5px solid var(--line);
       border-left: 4px solid var(--coral-deep);
       border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 12.5px;
-      line-height: 1.45;
+      padding: 10px 13px;
+      font-size: 0.95rem;
+      line-height: 1.6;
     }
     .pron-note-box {
       background: var(--blue-soft);
       border: 1.5px solid var(--line);
       border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 12px;
-      line-height: 1.4;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      line-height: 1.55;
       max-width: 100%;
     }
     .ladder-box {
       background: #fff;
       border: 1.6px dashed var(--coral-deep);
       border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12.5px;
+      padding: 10px 13px;
+      font-size: 0.95rem;
+      line-height: 1.6;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
 
     /* Composer / Mic Control Dock */
@@ -666,9 +686,9 @@
       border-radius: 999px;
       background: var(--coral);
       color: #fff;
-      font-size: 15px;
+      font-size: 1.05rem;
       font-weight: 900;
-      padding: 14px 16px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
       display: inline-flex;
       align-items: center;
@@ -688,8 +708,8 @@
       border: 2px solid var(--line);
       background: #fff;
       border-radius: 999px;
-      padding: 13px 14px;
-      font-size: 13px;
+      padding: 14px 15px;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--coral-deep);
     }
@@ -702,27 +722,28 @@
     }
     .type-row {
       display: flex;
-      gap: 7px;
+      gap: 8px;
       align-items: center;
     }
     .type-row .text-input {
-      padding: 9px 11px;
-      font-size: 14px;
+      padding: 11px 12px;
+      font-size: 1rem;
     }
     .send-btn {
       border: 2px solid var(--line);
       background: var(--yellow);
       border-radius: 12px;
-      padding: 9px 14px;
+      padding: 11px 16px;
       font-weight: 900;
-      font-size: 13px;
+      font-size: 0.95rem;
       flex-shrink: 0;
     }
     .status-line {
-      font-size: 12px;
+      font-size: 0.86rem;
+      line-height: 1.5;
       color: var(--muted);
       text-align: center;
-      min-height: 18px;
+      min-height: 22px;
     }
     .status-line.error { color: #b92d21; font-weight: 700; }
 
@@ -730,8 +751,8 @@
     .score-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin: 12px 0;
+      gap: 9px;
+      margin: 14px 0;
     }
     @media (min-width: 560px) {
       .score-grid { grid-template-columns: repeat(4, 1fr); }
@@ -740,47 +761,48 @@
       border: 1.8px solid var(--line);
       background: #fff;
       border-radius: 12px;
-      padding: 10px 8px;
+      padding: 12px 8px;
       text-align: center;
     }
-    .score-box b { display: block; font-size: 20px; font-weight: 900; }
-    .score-box span { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .score-box b { display: block; font-size: 1.35rem; font-weight: 900; }
+    .score-box span { font-size: 0.84rem; color: var(--muted); font-weight: 700; }
 
-    .target-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .target-tags { display: flex; flex-wrap: wrap; gap: 8px; }
     .target-tag {
       border: 1.5px solid var(--line);
       border-radius: 10px;
-      padding: 5px 9px;
+      padding: 7px 11px;
       background: var(--mint-soft);
-      font-size: 12.5px;
+      font-size: 0.95rem;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .target-tag.developing { background: var(--yellow-soft); }
     .target-tag.needs_review { background: var(--coral-soft); }
     .target-tag.not_observed { background: #ece8df; }
     .target-tag small {
-      font-size: 10.5px;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--muted);
     }
 
-    .repair-list { display: grid; gap: 9px; }
+    .repair-list { display: grid; gap: 10px; }
     .repair-item {
       border: 1.6px solid var(--line);
       border-left: 5px solid var(--coral);
       background: #fff;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      line-height: 1.6;
     }
-    .repair-item p { margin: 0 0 4px; display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
+    .repair-item p { margin: 0 0 5px; display: flex; align-items: flex-start; gap: 7px; flex-wrap: wrap; }
     .repair-label {
       display: inline-block;
-      min-width: 64px;
-      font-size: 11px;
+      min-width: 78px;
+      font-size: 0.82rem;
       font-weight: 800;
       color: var(--muted);
       padding-top: 2px;
@@ -791,30 +813,31 @@
     }
     .repair-reason {
       display: block;
-      margin-top: 4px;
-      font-size: 12px;
+      margin-top: 5px;
+      font-size: 0.9rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.6;
     }
 
-    .focus-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .focus-list { display: flex; flex-wrap: wrap; gap: 8px; }
     .focus-chip {
       border: 1.5px solid var(--line);
       background: var(--yellow-soft);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 12.5px;
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 0.92rem;
       font-weight: 700;
     }
     .drill-box {
-      margin-top: 12px;
+      margin-top: 13px;
       background: var(--mint-soft);
       border: 1.8px solid var(--line);
       border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 13px;
+      padding: 13px 15px;
+      font-size: 0.98rem;
+      line-height: 1.65;
     }
-    .drill-box b { display: block; margin-bottom: 4px; font-size: 12.5px; }
+    .drill-box b { display: block; margin-bottom: 5px; font-size: 0.95rem; }
 
     /* Workbench Tab */
     .stats-row {
@@ -827,14 +850,14 @@
       border: 2px solid var(--line);
       background: var(--paper-light);
       border-radius: 12px;
-      padding: 12px 8px;
+      padding: 13px 8px;
       text-align: center;
       box-shadow: var(--shadow-sm);
     }
     .stat-card.mint { background: var(--mint-soft); }
     .stat-card.coral { background: var(--coral-soft); }
-    .stat-card b { display: block; font-size: 24px; font-weight: 900; line-height: 1.1; }
-    .stat-card span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .stat-card b { display: block; font-size: 1.55rem; font-weight: 900; line-height: 1.15; }
+    .stat-card span { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
 
     .toolbar-row {
       display: flex;
@@ -851,7 +874,7 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .topic-review-header h2 { margin: 0; font-size: 17px; }
+    .topic-review-header h2 { margin: 0; font-size: 1.18rem; }
     .progress-bar {
       width: 120px;
       height: 12px;
@@ -867,8 +890,9 @@
       border-right: 1.5px solid var(--line);
     }
     .review-meta {
-      margin: 6px 0 12px;
-      font-size: 12px;
+      margin: 7px 0 13px;
+      font-size: 0.86rem;
+      line-height: 1.55;
       color: var(--muted);
     }
     .review-section {
@@ -929,16 +953,16 @@
     .field { margin-bottom: 13px; }
     .field label {
       display: block;
-      font-size: 12.5px;
+      font-size: 0.95rem;
       font-weight: 800;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
     .field small {
       display: block;
-      font-size: 11.5px;
+      font-size: 0.84rem;
       color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.4;
+      margin-top: 5px;
+      line-height: 1.55;
     }
     .input-with-btn {
       display: flex;
@@ -963,8 +987,8 @@
       border: 2px solid #fff;
       box-shadow: 3px 4px 0 var(--coral);
       border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 13px;
+      padding: 11px 18px;
+      font-size: 0.92rem;
       font-weight: 700;
       opacity: 0;
       transition: transform 0.22s ease, opacity 0.22s ease;
@@ -1071,7 +1095,7 @@
           <div class="preview-header">
             <div>
               <span class="eyebrow-tag mint" id="preview-meta-tag">10 分鐘 · 中級 · 引導式</span>
-              <h1 id="preview-title" style="font-size:24px; margin-bottom:4px;">☕ 咖啡廳點餐</h1>
+              <h1 id="preview-title" style="font-size:1.45rem; margin-bottom:4px;">☕ 咖啡廳點餐</h1>
             </div>
             <button class="btn btn-sm" id="btn-back-setup" type="button">← 重選</button>
           </div>
@@ -1080,7 +1104,7 @@
           <div class="mission-box">
             <b>🎯 本次任務</b>
             <p id="preview-mission"></p>
-            <p style="margin-top:6px; font-size:12px; color:#574f43;" id="preview-challenge"></p>
+            <p style="margin-top:6px; font-size:0.9rem; color:#574f43;" id="preview-challenge"></p>
           </div>
 
           <h3>📚 關鍵單字（點喇叭聽美式發音）</h3>
@@ -1148,14 +1172,14 @@
       <div id="stage-report" class="hidden">
         <div class="card">
           <span class="eyebrow-tag mint">SESSION COMPLETE · 已自動存檔</span>
-          <h1 id="report-title" style="font-size:24px; margin-bottom:4px;">練習報告</h1>
+          <h1 id="report-title" style="font-size:1.45rem; margin-bottom:4px;">練習報告</h1>
           <p class="subtitle" id="report-meta"></p>
 
           <div class="score-grid" id="report-scores"></div>
 
           <div class="review-section">
             <h3>✨ 本次亮點表現</h3>
-            <ul id="report-wins" style="margin:6px 0 0; padding-left:20px; font-size:13.5px;"></ul>
+            <ul id="report-wins" style="margin:6px 0 0; padding-left:22px; font-size:1rem; line-height:1.7;"></ul>
           </div>
 
           <div class="review-section">
@@ -1170,7 +1194,7 @@
 
           <div class="review-section" id="report-pron-section">
             <h3>🎙️ 語音與發音觀察</h3>
-            <p id="report-pron" style="margin:4px 0 0; font-size:13px; color:var(--muted);"></p>
+            <p id="report-pron" style="margin:4px 0 0; font-size:0.95rem; line-height:1.65; color:var(--muted);"></p>
           </div>
 
           <div class="review-section">
@@ -1184,7 +1208,7 @@
 
           <div class="preview-actions" style="grid-template-columns:1fr 1fr;">
             <button class="btn btn-yellow" id="btn-report-to-review" type="button">📒 前往複習台</button>
-            <button class="btn btn-primary" id="btn-report-new" type="button" style="padding:11px 14px; font-size:14px;">🔄 開新練習</button>
+            <button class="btn btn-primary" id="btn-report-new" type="button" style="padding:13px 16px; font-size:0.98rem;">🔄 開新練習</button>
           </div>
         </div>
       </div>
@@ -1194,7 +1218,7 @@
     <section id="view-review" class="hidden">
       <div class="card" style="background:linear-gradient(120deg, rgba(255,242,190,0.92), rgba(220,240,229,0.92));">
         <span class="eyebrow-tag mint">REVIEW, REPAIR, RETRY</span>
-        <h1 style="font-size:26px; margin-bottom:4px;">我的複習台</h1>
+        <h1 style="font-size:1.5rem; margin-bottom:4px;">我的複習台</h1>
         <p class="subtitle">每次練完自動存在這支手機裡，也可以匯出 JSON 跟電腦版 kouyu 互通。</p>
       </div>
 
@@ -1267,6 +1291,17 @@
       </div>
 
       <div class="field">
+        <label for="select-font-size">畫面字體大小</label>
+        <select class="text-input" id="select-font-size">
+          <option value="16">適中 16px</option>
+          <option value="18" selected>大字 18px（預設・同個人網站）</option>
+          <option value="20">特大字 20px（更輕鬆閱讀）</option>
+          <option value="22">超大字 22px</option>
+        </select>
+        <small>調整後會立即套用到整個網頁，並保存在此裝置。</small>
+      </div>
+
+      <div class="field">
         <label for="select-tts-voice">美式發音人聲（en-US）</label>
         <select class="text-input" id="select-tts-voice">
           <option value="">自動選擇最佳美式人聲</option>
@@ -1295,6 +1330,7 @@
       const LS_AUTO_TTS = "kouyu_auto_tts";
       const LS_TTS_RATE = "kouyu_tts_rate";
       const LS_TTS_VOICE = "kouyu_tts_voice";
+      const LS_FONT_SIZE = "kouyu_font_size";
       const LS_WORKBENCH = "kouyu_workbench_state";
       const DEFAULT_MODEL = "gemini-3.5-flash-lite";
       const FALLBACK_MODEL = "gemini-flash-lite-latest";
@@ -1393,6 +1429,13 @@
       }
       function getTtsRate() { return parseFloat(localStorage.getItem(LS_TTS_RATE) || "0.95") || 0.95; }
       function getTtsVoiceName() { return localStorage.getItem(LS_TTS_VOICE) || ""; }
+      function getFontSize() {
+        const v = Number(localStorage.getItem(LS_FONT_SIZE) || "18");
+        return [16, 18, 20, 22].includes(v) ? v : 18;
+      }
+      function applyFontSize(px = getFontSize()) {
+        document.documentElement.style.fontSize = `${px}px`;
+      }
 
       function loadWorkbench() {
         try {
@@ -1866,7 +1909,7 @@ Return ONLY valid JSON:
                 <div class="micro-repair-box">
                   <b>✏️ 更道地美語：</b>${escapeHtml(m.micro_repair_en)}
                   <button class="speak-btn" data-speak="${escapeHtml(m.micro_repair_en)}" type="button" style="margin-left:4px;">🔊</button>
-                  ${m.micro_repair_zh ? `<div style="margin-top:3px; font-size:12px; color:#5e3c35;">${escapeHtml(m.micro_repair_zh)}</div>` : ""}
+                  ${m.micro_repair_zh ? `<div style="margin-top:4px; font-size:0.9rem; line-height:1.55; color:#5e3c35;">${escapeHtml(m.micro_repair_zh)}</div>` : ""}
                 </div>` : ""}
             </div>`;
         }).join("");
@@ -2463,6 +2506,7 @@ Return ONLY valid JSON:
         $("#select-model").value = getModel();
         $("#check-auto-tts").checked = getAutoTts();
         $("#select-tts-rate").value = String(getTtsRate());
+        $("#select-font-size").value = String(getFontSize());
         populateVoices();
         $("#settings-status").textContent = notice;
         $("#settings-status").classList.toggle("error", !!notice);
@@ -2481,6 +2525,8 @@ Return ONLY valid JSON:
         localStorage.setItem(LS_AUTO_TTS, String($("#check-auto-tts").checked));
         localStorage.setItem(LS_TTS_RATE, $("#select-tts-rate").value);
         localStorage.setItem(LS_TTS_VOICE, $("#select-tts-voice").value);
+        localStorage.setItem(LS_FONT_SIZE, $("#select-font-size").value);
+        applyFontSize(Number($("#select-font-size").value));
         updateKeyIndicators();
         closeSettingsModal();
         showToast("✅ 設定已儲存到此裝置！");
@@ -2561,6 +2607,11 @@ Return ONLY valid JSON:
           $("#btn-toggle-key-vis").textContent = show ? "隱藏" : "顯示";
         });
         $("#btn-save-settings").addEventListener("click", saveSettingsFromModal);
+        $("#select-font-size").addEventListener("change", (e) => {
+          const px = Number(e.target.value) || 18;
+          applyFontSize(px);
+          localStorage.setItem(LS_FONT_SIZE, String(px));
+        });
         $("#btn-test-key").addEventListener("click", testConnection);
         $("#btn-clear-key").addEventListener("click", () => {
           if (!confirm("確定要清除保存在此裝置的 Gemini API Key 嗎？")) return;
@@ -2640,6 +2691,7 @@ Return ONLY valid JSON:
       }
 
       /* ============ BOOT ============ */
+      applyFontSize();
       importKeyFromHash();
       renderTopics();
       updateModeDesc();
