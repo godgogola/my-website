@@ -1029,12 +1029,15 @@
     <section id="view-practice">
       <!-- Stage A: Setup -->
       <div id="stage-setup">
-        <div class="key-banner hidden" id="key-missing-banner">
-          <div>
-            <b>尚未設定 Gemini API Key</b>
-            <span>請先點右側設定貼上 Key，或用電腦版 QR Code 掃碼匯入（只存在此手機本機）。</span>
+        <div class="card hidden" id="passcode-banner" style="background:var(--yellow-soft); margin-bottom:14px;">
+          <h2 style="margin-bottom:6px;">🔐 輸入家庭通關密碼即可開始</h2>
+          <p class="subtitle" style="margin-bottom:12px;">輸入一次就會記在這支手機裡，以後打開就能直接用麥克風練英文。</p>
+          <div class="input-with-btn" style="margin-bottom:10px;">
+            <input class="text-input" id="quick-passcode-input" type="password" placeholder="請輸入家庭通關密碼" autocomplete="current-password" spellcheck="false">
+            <button class="btn btn-sm" id="btn-toggle-quick-pass-vis" type="button">顯示</button>
           </div>
-          <button class="btn btn-sm btn-yellow" id="banner-open-settings" type="button">設定 Key</button>
+          <button class="btn btn-yellow" id="btn-quick-unlock" type="button" style="width:100%;">🔓 驗證並記住密碼</button>
+          <div class="status-line" id="quick-unlock-status" style="text-align:left; margin-top:8px;"></div>
         </div>
 
         <div class="card">
@@ -1256,12 +1259,12 @@
       </div>
 
       <div class="field">
-        <label for="input-api-key">Gemini API Key（只存在此裝置瀏覽器）</label>
+        <label for="input-passcode">🔐 家庭通關密碼（雲端安全連線）</label>
         <div class="input-with-btn">
-          <input class="text-input" id="input-api-key" type="password" placeholder="貼上你的 Gemini API Key" autocomplete="off" spellcheck="false">
-          <button class="btn btn-sm" id="btn-toggle-key-vis" type="button">顯示</button>
+          <input class="text-input" id="input-passcode" type="password" placeholder="輸入家庭通關密碼" autocomplete="current-password" spellcheck="false">
+          <button class="btn btn-sm" id="btn-toggle-pass-vis" type="button">顯示</button>
         </div>
-        <small>此頁面為純靜態網頁，Key 不會寫入程式碼、也不會上傳到 GitHub，只保存在你的手機／電腦瀏覽器 <code>localStorage</code>。</small>
+        <small>API Key 安全保存在 Vercel 雲端，手機只需輸入家庭通關密碼一次即可使用。</small>
       </div>
 
       <div class="field">
@@ -1311,10 +1314,31 @@
       <div class="status-line" id="settings-status" style="text-align:left;"></div>
 
       <div class="modal-actions">
-        <button class="btn btn-sm btn-yellow" id="btn-save-settings" type="button" style="flex:1;">儲存設定</button>
+        <button class="btn btn-sm btn-yellow" id="btn-save-settings" type="button" style="flex:1;">驗證並儲存</button>
         <button class="btn btn-sm btn-mint" id="btn-test-key" type="button">測試連線</button>
-        <button class="btn btn-sm btn-ghost" id="btn-clear-key" type="button">清除 Key</button>
+        <button class="btn btn-sm btn-ghost" id="btn-clear-passcode" type="button">清除密碼</button>
       </div>
+
+      <details id="advanced-key-box" style="margin-top:16px; border-top:1.5px dashed rgba(37,35,31,0.3); padding-top:12px;">
+        <summary style="cursor:pointer; font-size:0.88rem; font-weight:800; color:var(--muted);">🔧 進階：改用本機自訂 Gemini API Key（一般不需設定）</summary>
+        <div style="margin-top:10px;">
+          <div class="field">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="check-use-custom-key" style="width:18px; height:18px;">
+              優先使用本機自訂 API Key（略過雲端密碼）
+            </label>
+          </div>
+          <div class="field">
+            <label for="input-api-key">自訂 Gemini API Key（只存在此裝置瀏覽器）</label>
+            <div class="input-with-btn">
+              <input class="text-input" id="input-api-key" type="password" placeholder="貼上你的 Gemini API Key" autocomplete="off" spellcheck="false">
+              <button class="btn btn-sm" id="btn-toggle-key-vis" type="button">顯示</button>
+            </div>
+            <small>只保存在你的瀏覽器 <code>localStorage</code>，不會上傳到 GitHub。</small>
+          </div>
+          <button class="btn btn-sm btn-ghost" id="btn-clear-key" type="button">清除本機 Key</button>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -1326,7 +1350,10 @@
 
       /* ============ CONSTANTS & STORAGE KEYS ============ */
       const LS_KEY = "kouyu_gemini_api_key";
+      const LS_PASSCODE = "kouyu_passcode";
+      const LS_USE_CUSTOM_KEY = "kouyu_use_custom_key";
       const LS_MODEL = "kouyu_gemini_model";
+      const PROXY_ENDPOINT = "/api/kouyu-gemini";
       const LS_AUTO_TTS = "kouyu_auto_tts";
       const LS_TTS_RATE = "kouyu_tts_rate";
       const LS_TTS_VOICE = "kouyu_tts_voice";
@@ -1422,6 +1449,13 @@
 
       /* ============ LOCALSTORAGE HELPERS ============ */
       function getApiKey() { return (localStorage.getItem(LS_KEY) || "").trim(); }
+      function getPasscode() { return (localStorage.getItem(LS_PASSCODE) || "").trim(); }
+      function isUsingCustomKey() {
+        return localStorage.getItem(LS_USE_CUSTOM_KEY) === "true" && !!getApiKey();
+      }
+      function isUnlocked() {
+        return isUsingCustomKey() || !!getPasscode();
+      }
       function getModel() { return localStorage.getItem(LS_MODEL) || DEFAULT_MODEL; }
       function getAutoTts() {
         const v = localStorage.getItem(LS_AUTO_TTS);
@@ -1461,9 +1495,9 @@
       }
 
       function updateKeyIndicators() {
-        const hasKey = !!getApiKey();
-        $("#key-dot").classList.toggle("ready", hasKey);
-        $("#key-missing-banner").classList.toggle("hidden", hasKey);
+        const unlocked = isUnlocked();
+        $("#key-dot").classList.toggle("ready", unlocked);
+        $("#passcode-banner").classList.toggle("hidden", unlocked);
       }
 
       /* ============ HASH #key= ONE-SCAN IMPORT ============ */
@@ -1474,8 +1508,9 @@
           const key = (params.get("key") || "").trim();
           if (key) {
             localStorage.setItem(LS_KEY, key);
+            localStorage.setItem(LS_USE_CUSTOM_KEY, "true");
             history.replaceState(null, "", window.location.pathname + window.location.search);
-            showToast("✅ 已將 Gemini API Key 安全存入此裝置本機！", 3600);
+            showToast("✅ 已將自訂 Gemini API Key 存入此裝置本機！", 3600);
           }
         } catch {
           // ignore malformed hash
@@ -1562,17 +1597,30 @@
         throw new Error("AI 回傳格式無法解析，請再試一次。");
       }
 
-      async function callGemini(contents, options = {}) {
-        const apiKey = getApiKey();
-        if (!apiKey) {
-          openSettingsModal("請先輸入 Gemini API Key 才能開始練習！");
-          throw new Error("MISSING_KEY");
+      async function verifyPasscode(passcode) {
+        const trimmed = String(passcode || "").trim();
+        if (!trimmed) return { ok: false, error: "請先輸入家庭通關密碼！", code: "EMPTY" };
+        try {
+          const res = await fetch(PROXY_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Kouyu-Passcode": trimmed
+            },
+            body: JSON.stringify({ action: "verify" })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            return { ok: false, error: data.error || `驗證失敗 (${res.status})`, code: data.code || "ERR" };
+          }
+          return { ok: true, mode: data.mode || "cloud" };
+        } catch {
+          return { ok: false, error: "無法連線至伺服器，請確認網路後再試一次。", code: "NETWORK" };
         }
-        const preferred = options.model || getModel() || DEFAULT_MODEL;
-        const candidates = preferred === FALLBACK_MODEL
-          ? [preferred]
-          : [preferred, FALLBACK_MODEL];
+      }
 
+      async function callGemini(contents, options = {}) {
+        const preferred = options.model || getModel() || DEFAULT_MODEL;
         const payload = {
           systemInstruction: { parts: [{ text: SYSTEM_PROFILE }] },
           contents,
@@ -1581,6 +1629,67 @@
             responseMimeType: "application/json"
           }
         };
+
+        // 方式 2（預設）：透過 Vercel Serverless 代理呼叫，保護 API Key
+        if (!isUsingCustomKey()) {
+          const passcode = options.passcodeOverride ?? getPasscode();
+          if (!passcode) {
+            updateKeyIndicators();
+            const qInput = $("#quick-passcode-input");
+            if (!$("#stage-setup").classList.contains("hidden") && qInput) {
+              qInput.focus();
+              showToast("請先在上方輸入家庭通關密碼！");
+            } else {
+              openSettingsModal("請先輸入家庭通關密碼才能繼續！");
+            }
+            throw new Error("MISSING_AUTH");
+          }
+
+          const res = await fetch(PROXY_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Kouyu-Passcode": passcode
+            },
+            body: JSON.stringify({ ...payload, model: preferred })
+          });
+
+          const text = await res.text();
+          if (!res.ok) {
+            let errMsg = `伺服器錯誤 (${res.status})`;
+            let errCode = "";
+            try {
+              const j = JSON.parse(text);
+              if (j?.error) errMsg = j.error;
+              if (j?.code) errCode = j.code;
+            } catch {}
+            if (res.status === 401 && errCode === "INVALID_PASSCODE" && !options.passcodeOverride) {
+              localStorage.removeItem(LS_PASSCODE);
+              updateKeyIndicators();
+              openSettingsModal("通關密碼不正確或已變更，請重新輸入！");
+              throw new Error("MISSING_AUTH");
+            }
+            throw new Error(errMsg);
+          }
+
+          const data = JSON.parse(text);
+          const textPart = (data?.candidates?.[0]?.content?.parts || [])
+            .map((p) => p.text || "")
+            .join("\n")
+            .trim();
+          if (!textPart) throw new Error("AI 沒有回傳內容，請再試一次。");
+          return options.raw ? textPart : parseJsonLoose(textPart);
+        }
+
+        // 進階備援：使用本機自訂 Gemini API Key 直連
+        const apiKey = options.apiKeyOverride ?? getApiKey();
+        if (!apiKey) {
+          openSettingsModal("請先輸入 Gemini API Key 或切回家庭通關密碼！");
+          throw new Error("MISSING_KEY");
+        }
+        const candidates = preferred === FALLBACK_MODEL
+          ? [preferred]
+          : [preferred, FALLBACK_MODEL];
 
         let lastErr = null;
         for (const model of candidates) {
@@ -1688,8 +1797,14 @@
 
       /* ============ STAGE B: PREVIEW CARD ============ */
       async function generatePreview() {
-        if (!getApiKey()) {
-          openSettingsModal("請先輸入 Gemini API Key 才能產生預習卡！");
+        if (!isUnlocked()) {
+          updateKeyIndicators();
+          const qInput = $("#quick-passcode-input");
+          if (qInput) {
+            qInput.scrollIntoView({ behavior: "smooth", block: "center" });
+            qInput.focus();
+          }
+          showToast("請先輸入家庭通關密碼！");
           return;
         }
         currentTopic = resolveSelectedTopic();
@@ -1725,7 +1840,7 @@ Counts: exactly ${kwCount} keywords, ${phraseCount} phrases, ${patternCount} pat
           renderPreview(data);
           showStage("stage-preview");
         } catch (err) {
-          if (err.message !== "MISSING_KEY") {
+          if (err.message !== "MISSING_KEY" && err.message !== "MISSING_AUTH") {
             showToast(`產生失敗：${err.message}`, 4000);
           }
           showStage("stage-setup");
@@ -1867,7 +1982,7 @@ Return ONLY valid JSON:
           setChatStatus("按一下大按鈕講英文，講完再按一次送出！");
           if (getAutoTts()) speak(coachMsg.text);
         } catch (err) {
-          if (err.message !== "MISSING_KEY") showToast(`開場失敗：${err.message}`, 4000);
+          if (err.message !== "MISSING_KEY" && err.message !== "MISSING_AUTH") showToast(`開場失敗：${err.message}`, 4000);
           showStage("stage-preview");
         }
       }
@@ -2006,7 +2121,7 @@ Return ONLY valid JSON:
           setChatStatus("換你囉！按一下麥克風繼續說英文。");
           if (getAutoTts()) speak(coachReply.text);
         } catch (err) {
-          if (err.message !== "MISSING_KEY") {
+          if (err.message !== "MISSING_KEY" && err.message !== "MISSING_AUTH") {
             setChatStatus(`送出失敗：${err.message}`, true);
             showToast(`錯誤：${err.message}`, 4000);
           }
@@ -2063,7 +2178,7 @@ Generate a 3-step hint ladder in JSON ONLY:
           renderMessages();
           setChatStatus("已顯示提示 1；再按一次「給提示」可看關鍵字與示範句！");
         } catch (err) {
-          if (err.message !== "MISSING_KEY") showToast(`取得提示失敗：${err.message}`);
+          if (err.message !== "MISSING_KEY" && err.message !== "MISSING_AUTH") showToast(`取得提示失敗：${err.message}`);
         } finally {
           busy = false;
           setComposerEnabled(true);
@@ -2282,7 +2397,7 @@ Return ONLY valid JSON:
           showStage("stage-report");
           showToast("✅ 已自動存進「我的複習台」！");
         } catch (err) {
-          if (err.message !== "MISSING_KEY") showToast(`產生報告失敗：${err.message}`, 4500);
+          if (err.message !== "MISSING_KEY" && err.message !== "MISSING_AUTH") showToast(`產生報告失敗：${err.message}`, 4500);
           showStage("stage-chat");
         }
       }
@@ -2502,7 +2617,9 @@ Return ONLY valid JSON:
 
       /* ============ SETTINGS MODAL ============ */
       function openSettingsModal(notice = "") {
+        $("#input-passcode").value = getPasscode();
         $("#input-api-key").value = getApiKey();
+        $("#check-use-custom-key").checked = localStorage.getItem(LS_USE_CUSTOM_KEY) === "true";
         $("#select-model").value = getModel();
         $("#check-auto-tts").checked = getAutoTts();
         $("#select-tts-rate").value = String(getTtsRate());
@@ -2517,44 +2634,127 @@ Return ONLY valid JSON:
         $("#settings-modal").classList.add("hidden");
       }
 
-      function saveSettingsFromModal() {
-        const key = $("#input-api-key").value.trim();
-        if (key) localStorage.setItem(LS_KEY, key);
-        else localStorage.removeItem(LS_KEY);
+      async function saveSettingsFromModal() {
+        const useCustom = $("#check-use-custom-key").checked;
+        const customKey = $("#input-api-key").value.trim();
+        const passcode = $("#input-passcode").value.trim();
+
         localStorage.setItem(LS_MODEL, $("#select-model").value);
         localStorage.setItem(LS_AUTO_TTS, String($("#check-auto-tts").checked));
         localStorage.setItem(LS_TTS_RATE, $("#select-tts-rate").value);
         localStorage.setItem(LS_TTS_VOICE, $("#select-tts-voice").value);
         localStorage.setItem(LS_FONT_SIZE, $("#select-font-size").value);
         applyFontSize(Number($("#select-font-size").value));
+
+        if (customKey) localStorage.setItem(LS_KEY, customKey);
+        else localStorage.removeItem(LS_KEY);
+        localStorage.setItem(LS_USE_CUSTOM_KEY, String(useCustom && !!customKey));
+
+        if (!(useCustom && customKey) && passcode) {
+          $("#settings-status").textContent = "驗證家庭通關密碼中…";
+          $("#settings-status").classList.remove("error");
+          const check = await verifyPasscode(passcode);
+          if (!check.ok) {
+            $("#settings-status").textContent = `❌ ${check.error}`;
+            $("#settings-status").classList.add("error");
+            return;
+          }
+          localStorage.setItem(LS_PASSCODE, passcode);
+        } else if (!passcode) {
+          localStorage.removeItem(LS_PASSCODE);
+        }
+
         updateKeyIndicators();
         closeSettingsModal();
         showToast("✅ 設定已儲存到此裝置！");
       }
 
-      async function testConnection() {
-        const tempKey = $("#input-api-key").value.trim();
-        if (!tempKey) {
-          $("#settings-status").textContent = "請先貼上 Gemini API Key";
-          $("#settings-status").classList.add("error");
+      async function quickUnlockWithPasscode() {
+        const inp = $("#quick-passcode-input");
+        const status = $("#quick-unlock-status");
+        const btn = $("#btn-quick-unlock");
+        const passcode = inp.value.trim();
+        if (!passcode) {
+          status.textContent = "請先輸入家庭通關密碼！";
+          status.classList.add("error");
+          inp.focus();
           return;
         }
-        const prevKey = localStorage.getItem(LS_KEY);
-        const prevModel = localStorage.getItem(LS_MODEL);
-        localStorage.setItem(LS_KEY, tempKey);
-        localStorage.setItem(LS_MODEL, $("#select-model").value);
-        $("#settings-status").textContent = "測試連線中…";
-        $("#settings-status").classList.remove("error");
+        btn.disabled = true;
+        status.textContent = "驗證中…";
+        status.classList.remove("error");
         try {
-          await callGemini([{ role: "user", parts: [{ text: 'Reply JSON: {"ok":true}' }] }]);
-          $("#settings-status").textContent = "✅ 連線成功！可以開始練習口說了。";
+          const check = await verifyPasscode(passcode);
+          if (!check.ok) {
+            status.textContent = `❌ ${check.error}`;
+            status.classList.add("error");
+            return;
+          }
+          localStorage.setItem(LS_PASSCODE, passcode);
+          localStorage.setItem(LS_USE_CUSTOM_KEY, "false");
+          inp.value = "";
+          status.textContent = "";
+          updateKeyIndicators();
+          showToast("✅ 驗證成功！已記在這支手機裡，可以開始練英文囉！");
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function testConnection() {
+        const useCustom = $("#check-use-custom-key").checked && !!$("#input-api-key").value.trim();
+        const status = $("#settings-status");
+        status.textContent = "測試連線中…";
+        status.classList.remove("error");
+
+        if (useCustom) {
+          const tempKey = $("#input-api-key").value.trim();
+          const prevUse = localStorage.getItem(LS_USE_CUSTOM_KEY);
+          const prevKey = localStorage.getItem(LS_KEY);
+          const prevModel = localStorage.getItem(LS_MODEL);
+          localStorage.setItem(LS_USE_CUSTOM_KEY, "true");
+          localStorage.setItem(LS_KEY, tempKey);
+          localStorage.setItem(LS_MODEL, $("#select-model").value);
+          try {
+            await callGemini([{ role: "user", parts: [{ text: 'Reply JSON: {"ok":true}' }] }], { apiKeyOverride: tempKey });
+            status.textContent = "✅ 自訂 API Key 連線成功！";
+            updateKeyIndicators();
+          } catch (err) {
+            if (prevUse !== null) localStorage.setItem(LS_USE_CUSTOM_KEY, prevUse);
+            else localStorage.removeItem(LS_USE_CUSTOM_KEY);
+            if (prevKey !== null) localStorage.setItem(LS_KEY, prevKey);
+            else localStorage.removeItem(LS_KEY);
+            if (prevModel !== null) localStorage.setItem(LS_MODEL, prevModel);
+            status.textContent = `❌ 連線失敗：${err.message}`;
+            status.classList.add("error");
+          }
+          return;
+        }
+
+        const tempPass = $("#input-passcode").value.trim();
+        if (!tempPass) {
+          status.textContent = "請先輸入家庭通關密碼";
+          status.classList.add("error");
+          return;
+        }
+        const prevUse = localStorage.getItem(LS_USE_CUSTOM_KEY);
+        const prevModel = localStorage.getItem(LS_MODEL);
+        localStorage.setItem(LS_USE_CUSTOM_KEY, "false");
+        localStorage.setItem(LS_MODEL, $("#select-model").value);
+        try {
+          await callGemini(
+            [{ role: "user", parts: [{ text: 'Reply JSON: {"ok":true}' }] }],
+            { passcodeOverride: tempPass }
+          );
+          localStorage.setItem(LS_PASSCODE, tempPass);
+          status.textContent = "✅ 雲端連線成功！密碼正確，Gemini 服務正常。";
           updateKeyIndicators();
         } catch (err) {
-          if (prevKey !== null) localStorage.setItem(LS_KEY, prevKey);
-          else localStorage.removeItem(LS_KEY);
+          if (prevUse !== null) localStorage.setItem(LS_USE_CUSTOM_KEY, prevUse);
+          else localStorage.removeItem(LS_USE_CUSTOM_KEY);
           if (prevModel !== null) localStorage.setItem(LS_MODEL, prevModel);
-          $("#settings-status").textContent = `❌ 連線失敗：${err.message}`;
-          $("#settings-status").classList.add("error");
+          status.textContent = `❌ 連線失敗：${err.message}`;
+          status.classList.add("error");
         }
       }
 
@@ -2595,10 +2795,28 @@ Return ONLY valid JSON:
         $("#brand-home").addEventListener("click", (e) => { e.preventDefault(); switchTab("practice"); });
 
         $("#open-settings").addEventListener("click", () => openSettingsModal());
-        $("#banner-open-settings").addEventListener("click", () => openSettingsModal());
         $("#close-settings").addEventListener("click", closeSettingsModal);
         $("#settings-modal").addEventListener("click", (e) => {
           if (e.target === $("#settings-modal")) closeSettingsModal();
+        });
+        $("#btn-quick-unlock").addEventListener("click", quickUnlockWithPasscode);
+        $("#quick-passcode-input").addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.isComposing) {
+            e.preventDefault();
+            quickUnlockWithPasscode();
+          }
+        });
+        $("#btn-toggle-quick-pass-vis").addEventListener("click", () => {
+          const inp = $("#quick-passcode-input");
+          const show = inp.type === "password";
+          inp.type = show ? "text" : "password";
+          $("#btn-toggle-quick-pass-vis").textContent = show ? "隱藏" : "顯示";
+        });
+        $("#btn-toggle-pass-vis").addEventListener("click", () => {
+          const inp = $("#input-passcode");
+          const show = inp.type === "password";
+          inp.type = show ? "text" : "password";
+          $("#btn-toggle-pass-vis").textContent = show ? "隱藏" : "顯示";
         });
         $("#btn-toggle-key-vis").addEventListener("click", () => {
           const inp = $("#input-api-key");
@@ -2613,12 +2831,21 @@ Return ONLY valid JSON:
           localStorage.setItem(LS_FONT_SIZE, String(px));
         });
         $("#btn-test-key").addEventListener("click", testConnection);
+        $("#btn-clear-passcode").addEventListener("click", () => {
+          if (!confirm("確定要清除保存在此裝置的家庭通關密碼嗎？")) return;
+          localStorage.removeItem(LS_PASSCODE);
+          $("#input-passcode").value = "";
+          updateKeyIndicators();
+          $("#settings-status").textContent = "已清除此裝置的通關密碼。";
+        });
         $("#btn-clear-key").addEventListener("click", () => {
-          if (!confirm("確定要清除保存在此裝置的 Gemini API Key 嗎？")) return;
+          if (!confirm("確定要清除保存在此裝置的自訂 Gemini API Key 嗎？")) return;
           localStorage.removeItem(LS_KEY);
+          localStorage.setItem(LS_USE_CUSTOM_KEY, "false");
+          $("#check-use-custom-key").checked = false;
           $("#input-api-key").value = "";
           updateKeyIndicators();
-          $("#settings-status").textContent = "已清除本機 API Key。";
+          $("#settings-status").textContent = "已清除本機自訂 API Key。";
         });
 
         bindPills("duration-pills", (v) => { selectedDuration = Number(v) || 10; });
