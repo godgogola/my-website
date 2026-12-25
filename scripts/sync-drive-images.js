@@ -162,6 +162,7 @@ for (const filePath of allMdFiles) {
     '12、個人理財的 10 項練習':   '12、個人理財十練習',
     '10、新宗教：科技人本主義':   '10、新宗教科技人本主義',
     '11、信數據得永生？':         '11、信數據得永生',
+    '13、戴摩克利斯之劍_欲戴皇冠必重其承未命名': '13、戴摩克利斯之劍_欲戴皇冠必重其承',
   };
   if (!matchedImage && SPECIAL_MAP[title] && realImagesMap.has(SPECIAL_MAP[title].toLowerCase())) {
     matchedImage = realImagesMap.get(SPECIAL_MAP[title].toLowerCase());
