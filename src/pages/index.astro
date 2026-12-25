@@ -1,9 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PostCard from '../components/PostCard.astro';
 import VideoCard from '../components/VideoCard.astro';
 import VideoModal from '../components/VideoModal.astro';
-import DoctorProfileObsidian from '../components/DoctorProfileObsidian.astro';
 import { getCollection } from 'astro:content';
 import { videos } from '../data/videos';
 
@@ -13,6 +11,7 @@ const featuredVideos = videos.filter(v => v.featured).slice(0, 4);
 // 取得所有未草稿的衛教文章，並依日期排序（首頁最新醫學筆記專區排除個人投資理財）
 const NON_MEDICAL_CATEGORIES = ['指數投資', '投資理財'];
 const allPosts = await getCollection('posts');
+const publishedPostCount = allPosts.filter(p => !p.data.draft).length;
 const latestPosts = allPosts
   .filter(post => !post.data.draft && !NON_MEDICAL_CATEGORIES.includes(post.data.category || ''))
   .sort((a, b) => {
@@ -20,16 +19,47 @@ const latestPosts = allPosts
     if (dateDiff !== 0) return dateDiff;
     return a.data.title.localeCompare(b.data.title, 'zh-Hant');
   })
-  .slice(0, 3); // 取最新 3 篇精選文章
+  .slice(0, 4); // 取最新 4 篇精選文章，與短影音 2×2 對齊
+
+// 正規化封面圖路徑
+const getCoverImageUrl = (img?: string) => {
+  if (!img) return '/images/og-default.jpg';
+  const trimmed = img.trim();
+  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
+  if (trimmed.startsWith('/')) return trimmed;
+  return `/images/${trimmed}`;
+};
 
 // 格式化日期
-const formatDate = (date: Date) => {
+const formatDate = (date: Date | string) => {
   return new Date(date).toLocaleDateString('zh-TW', {
     year: 'numeric',
     month: 'long',
     day: 'numeric'
   });
 };
+
+const specialties = [
+  { label: '消化道內視鏡', detail: '無痛胃鏡與大腸鏡檢查', href: '/health-column?filter=內視鏡檢查' },
+  { label: '腹部超音波', detail: '肝膽胰脾腎影像評估', href: '/health-column?filter=超音波檢查' },
+  { label: '胃食道逆流', detail: '火燒心與胃部整合治療', href: '/health-column?filter=胃部疾病' },
+  { label: '肝病慢性追蹤', detail: '脂肪肝與 B/C 肝管理', href: '/health-column?filter=肝病特區' },
+  { label: '減重代謝門診', detail: '體重管理與健康享瘦', href: '/health-column?filter=減重' },
+  { label: '三高慢性病照護', detail: '血壓血脂血糖長期控制', href: '/health-column?filter=慢性病' },
+  { label: '內痔微創結紮', detail: '門診溫和評估與處置', href: '/health-column?filter=腸道疾病' },
+  { label: '勞工健康檢查', detail: '一般與特殊體檢報告解讀', href: '/health-column?filter=健檢項目介紹' },
+];
+
+const islandPortals = [
+  { name: '內視鏡檢查島', meta: '無痛胃腸鏡與息肉切除', href: '/island?focus=endoscopy' },
+  { name: '胃部疾病島', meta: '胃食道逆流與幽門桿菌', href: '/island?focus=stomach' },
+  { name: '腸道疾病島', meta: '腸躁症、便秘與益生菌', href: '/island?focus=intestine' },
+  { name: '肝膽胰與超音波島', meta: '脂肪肝、膽結石與 B/C 肝', href: '/island?focus=liver-biliary' },
+  { name: '科學減重與控糖島', meta: '猛健樂、週纖達與肌少症', href: '/island?focus=weight-loss' },
+  { name: '三高與慢病管理島', meta: '高血壓、高血脂與糖尿病', href: '/island?focus=hypertension' },
+  { name: '健檢紅字判讀島', meta: '肝腎指數與腫瘤標記解讀', href: '/island?focus=health-red' },
+  { name: '讀書筆記與財富群島', meta: '人類大歷史與指數投資名著', href: '/island?focus=golden-rules' },
+];
 ---
 
 <Layout
@@ -93,30 +123,184 @@ const formatDate = (date: Date) => {
     ]
   })} />
 
-  <!-- 頁首海龜視覺橫幅 Banner -->
-  <section class="turtle-hero-banner">
-    <img src="/images/turtle-banner.jpg" alt="海龜悠遊海洋" class="banner-bg-img" />
-  </section>
-
-  <!-- 旗艦黑曜岩與液態鍍鉻 院長專業介紹 (Precision Obsidian & Liquid Chrome) -->
-  <DoctorProfileObsidian />
-
-  <!-- Doctor Story Section (建站初心 · 診間隨筆) -->
-  <section class="doctor-story-section" aria-labelledby="story-card-title">
-    <div class="doctor-story-card">
-      <div class="story-card-header">
-        <div class="story-badge">
-          <span class="story-badge-icon">✍️</span>
-          <span>診間手帳 · 建站初心</span>
+  <div class="editorial-home">
+    <!-- 1. Full-Bleed Ocean Turtle Hero -->
+    <section class="hero-stage" aria-label="首頁主視覺">
+      <img
+        src="/images/turtle-banner.jpg"
+        alt="海龜悠遊於深海之中"
+        class="hero-media"
+        loading="eager"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-title">黃冠智 醫師</h1>
+          <p class="hero-lead">
+            專注消化道內視鏡、肝膽健康、代謝減重與慢性病整合管理，細膩傾聽每位就診病患的需求。
+          </p>
+          <a href="#schedule-table-wrap" class="cta-primary hero-cta">
+            查看本週門診時間
+          </a>
         </div>
       </div>
+    </section>
 
-      <div class="story-card-body">
-        <span class="story-quote-symbol" aria-hidden="true">“</span>
-        <h2 id="story-card-title" class="story-title">
-          「看診，是用我們重複的日常，去排除病人的焦慮」—— 從一本私房筆記到線上衛教小站
-        </h2>
-        <div class="story-text">
+    <!-- 2. 認識黃冠智院長 (Asymmetric Editorial Profile) -->
+    <section class="home-section profile-section" id="about-doctor-section" aria-labelledby="profile-heading">
+      <div class="section-inner">
+        <h2 id="profile-heading" class="section-heading">認識黃冠智院長</h2>
+
+        <div class="profile-grid">
+          <figure class="profile-figure">
+            <img
+              src="https://static.wixstatic.com/media/f229cb_5dcb4100d96e46e1bab7ea4cb7062215~mv2.jpg"
+              alt="黃冠智 醫師"
+              class="profile-portrait"
+              loading="eager"
+            />
+            <figcaption class="profile-caption">
+              黃冠智 醫師 · 豐田診所院長
+            </figcaption>
+          </figure>
+
+          <div class="profile-content">
+            <p class="body-prose">
+              前大里仁愛與長庚醫院消化內科內視鏡室主任、肝癌多專科診療團隊召集人，以及中山醫學大學附設醫院胃腸肝膽科主治醫師。專注於高解析消化道內視鏡、肝膽疾病防治、代謝減重與慢性病整合管理，期望以清楚易懂的圖解與衛教，細膩傾聽每位就診病患的需求。
+            </p>
+
+            <details class="credentials-drawer">
+              <summary class="credentials-summary">
+                <span>查看完整學歷、專科證照與經歷</span>
+                <svg class="credentials-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="credentials-body">
+                <div class="credentials-col">
+                  <h3 class="sub-heading">專業學歷與證照</h3>
+                  <ul class="clean-list">
+                    <li>中山醫學大學醫學系學士</li>
+                    <li>中華民國內科專科醫師</li>
+                    <li>中華民國消化內科專科醫師</li>
+                    <li>中華民國消化內視鏡專科醫師</li>
+                    <li>中華民國糖尿病共同照護網合格醫師</li>
+                    <li>中華民國勞工健檢專責醫師</li>
+                  </ul>
+                </div>
+                <div class="credentials-col">
+                  <h3 class="sub-heading">臨床醫療經歷</h3>
+                  <ul class="clean-list">
+                    <li>中山醫學大學附設醫院胃腸肝膽科主治醫師</li>
+                    <li>大里仁愛醫院 / 長庚醫院 消化內科內視鏡室主任</li>
+                    <li>大里仁愛醫院 / 長庚醫院 肝癌多專科診療團隊召集人</li>
+                    <li>現任 豐田診所 院長</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <div class="specialty-directory">
+              <h3 class="sub-heading specialty-dir-heading">專長領域與衛教指南</h3>
+              <ul class="hairline-link-grid">
+                {specialties.map((item) => (
+                  <li class="hairline-link-item">
+                    <a href={item.href} class="hairline-link">
+                      <span class="hairline-link-text">
+                        <span class="hairline-link-title">{item.label}</span>
+                        <span class="hairline-link-meta">{item.detail}</span>
+                      </span>
+                      <span class="hairline-arrow" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 個人門診時間表 -->
+    <section class="home-section schedule-section" id="schedule-table-wrap" aria-labelledby="schedule-heading">
+      <div class="section-inner">
+        <div class="section-head-row">
+          <h2 id="schedule-heading" class="section-heading">個人門診時間表</h2>
+          <p class="schedule-today-indicator" id="schedule-today-badge" aria-live="polite" hidden>
+            <span id="schedule-today-text">今日門診</span>
+          </p>
+        </div>
+
+        <div class="table-container">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>時段</th>
+                <th>星期一</th>
+                <th>星期二</th>
+                <th>星期三</th>
+                <th>星期四</th>
+                <th>星期五</th>
+                <th>星期六</th>
+                <th>星期日</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="time-header">
+                  <strong>早上</strong>
+                  <span class="tabular-nums">08:30 - 11:45</span>
+                </td>
+                <td class="exam">檢查診</td>
+                <td class="on-duty">豐田診所</td>
+                <td class="exam">檢查診</td>
+                <td class="on-duty">豐田診所</td>
+                <td class="exam">檢查診</td>
+                <td class="on-duty">豐田診所</td>
+                <td class="closed">休診</td>
+              </tr>
+              <tr>
+                <td class="time-header">
+                  <strong>下午</strong>
+                  <span class="tabular-nums">14:00 - 17:15</span>
+                </td>
+                <td class="on-duty">豐田診所</td>
+                <td class="closed">休診</td>
+                <td class="on-duty">豐田診所</td>
+                <td class="closed">休診</td>
+                <td class="on-duty">豐田診所</td>
+                <td class="closed">休診</td>
+                <td class="closed">休診</td>
+              </tr>
+              <tr>
+                <td class="time-header">
+                  <strong>晚上</strong>
+                  <span class="tabular-nums">18:00 - 20:15</span>
+                </td>
+                <td class="closed">休診</td>
+                <td class="closed">休診</td>
+                <td class="on-duty">豐田診所</td>
+                <td class="closed">休診</td>
+                <td class="closed">休診</td>
+                <td class="closed">休診</td>
+                <td class="closed">休診</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="schedule-note">
+          「檢查診」為胃鏡與大腸鏡內視鏡預約檢查時段。
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. Quiet Tinted Editorial Reading Section (建站初心) -->
+    <section class="story-band" aria-labelledby="story-card-title">
+      <div class="section-inner story-inner">
+        <h2 id="story-card-title" class="section-heading">從一本私房筆記到線上衛教小站</h2>
+
+        <div class="story-prose">
           <p>
             「看診就是利用我們幾千幾遍重複的日常，去排除病人的焦慮。」現在網路和 AI 充斥許多雜訊與極端案例，短暫幾分鐘的門診時間往往稍縱即逝，病患走出診間，心中常常依然迷惘。
           </p>
@@ -128,361 +312,182 @@ const formatDate = (date: Date) => {
           </p>
         </div>
 
-        <div class="story-card-footer">
-          <div class="story-footer-actions">
-            <a
-              href="/posts/為什麼想建這個網站從一本臨床筆記到線上衛教小站"
-              class="btn-story-readmore"
-            >
-              <span>閱讀完整建站手記</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a
-              href="/island"
-              class="btn-story-island"
-            >
-              <span>🗺️ 進入 3D 衛教群島地圖</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-          <span class="story-sign">—— 黃冠智 醫師 / 筆</span>
+        <div class="story-footer">
+          <a
+            href="/posts/為什麼想建這個網站從一本臨床筆記到線上衛教小站"
+            class="cta-primary"
+          >
+            閱讀完整建站手記
+          </a>
+          <span class="story-signature">黃冠智 醫師</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Schedule Section (門診時間表) -->
-  <section class="schedule-section" id="schedule-table-wrap">
-    <div class="section-header">
-      <h2>個人門診時間表</h2>
-      <div class="schedule-today-indicator" id="schedule-today-badge" aria-live="polite" hidden>
-        <span class="today-pulse-dot"></span>
-        <span id="schedule-today-text">今日門診</span>
-      </div>
-    </div>
-
-    <div class="table-container">
-      <table class="schedule-table">
-        <thead>
-          <tr>
-            <th>時段</th>
-            <th>星期一</th>
-            <th>星期二</th>
-            <th>星期三</th>
-            <th>星期四</th>
-            <th>星期五</th>
-            <th>星期六</th>
-            <th>星期日</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="time-header">
-              <strong>早上</strong>
-              <span>08:30 - 11:45</span>
-            </td>
-            <td class="exam">檢查診</td>
-            <td class="on-duty">豐田診所</td>
-            <td class="exam">檢查診</td>
-            <td class="on-duty">豐田診所</td>
-            <td class="exam">檢查診</td>
-            <td class="on-duty">豐田診所</td>
-            <td class="closed">休診</td>
-          </tr>
-          <tr>
-            <td class="time-header">
-              <strong>下午</strong>
-              <span>14:00 - 17:15</span>
-            </td>
-            <td class="on-duty">豐田診所</td>
-            <td class="closed">休診</td>
-            <td class="on-duty">豐田診所</td>
-            <td class="external">豐田仁愛</td>
-            <td class="on-duty">豐田診所</td>
-            <td class="closed">休診</td>
-            <td class="closed">休診</td>
-          </tr>
-          <tr>
-            <td class="time-header">
-              <strong>晚上</strong>
-              <span>18:00 - 20:15</span>
-            </td>
-            <td class="closed">休診</td>
-            <td class="closed">休診</td>
-            <td class="on-duty">豐田診所</td>
-            <td class="closed">休診</td>
-            <td class="closed">休診</td>
-            <td class="closed">休診</td>
-            <td class="closed">休診</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    
-    <div class="schedule-tips">
-      <p>💡 星期四下午於豐田仁愛診所看診，其餘時段均在豐田診所。「檢查診」為胃鏡與大腸鏡內視鏡預約檢查時段。</p>
-    </div>
-  </section>
-
-  <!-- 3D 奇幻知識群島 · 沉浸式任意門橫幅卡片 (方案一) -->
-  <section class="island-promo-section" aria-labelledby="island-promo-title">
-    <div class="island-promo-card">
-      <div class="island-promo-glow glow-1" aria-hidden="true"></div>
-      <div class="island-promo-glow glow-2" aria-hidden="true"></div>
-
-      <div class="island-promo-grid">
-        <!-- 左欄：主視覺文案與雙行動按鈕 -->
-        <div class="island-promo-content">
-          <div class="island-promo-badges">
-            <span class="island-badge-new">✨ 3D 互動世界</span>
-          </div>
-
-          <h2 id="island-promo-title" class="island-promo-title">
-            3D 醫學與智慧群島
-          </h2>
-
-          <p class="island-promo-desc">
-            全站 <strong>{allPosts.filter(p => !p.data.draft).length}+ 篇實證醫學與經典讀書筆記</strong>，化為 24 座立體微縮島嶼。自由探索主題專欄、聆聽衛教叮嚀，或乘巨龍俯瞰知識海洋。
-          </p>
-
-          <div class="island-promo-actions">
-            <a href="/island" class="btn-island-primary">
-              <span class="btn-dragon-icon">🏝️</span>
-              <span>立即登島探索 3D 世界</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="/island?dragon=1" class="btn-island-dragon">
-              <span>🐉 騎飛龍俯瞰</span>
-            </a>
-            <a href="/island?turtle=1" class="btn-island-turtle">
-              <span>🐢 乘海龜巡航</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- 右欄：熱門島嶼任意門 (點擊直飛指定島嶼) -->
-        <div class="island-portal-panel">
-          <div class="portal-panel-header">
-            <span class="portal-dot"></span>
-            <span class="portal-header-title">熱門島嶼推薦</span>
-          </div>
-
-          <div class="portal-pills-grid">
-            <a href="/island?focus=endoscopy" class="portal-island-pill health">
-              <span class="pill-emoji">🔬</span>
-              <div class="pill-info">
-                <span class="pill-name">內視鏡檢查島</span>
-                <span class="pill-meta">無痛胃腸鏡 · 息肉切除</span>
-              </div>
-              <span class="pill-go">→</span>
-            </a>
-
-            <a href="/island?focus=stomach" class="portal-island-pill health">
-              <span class="pill-emoji">🫄</span>
-              <div class="pill-info">
-                <span class="pill-name">胃部疾病島</span>
-                <span class="pill-meta">胃食道逆流 · 幽門桿菌</span>
-              </div>
-              <span class="pill-go">→</span>
-            </a>
-
-            <a href="/island?focus=intestine" class="portal-island-pill health">
-              <span class="pill-emoji">🧬</span>
-              <div class="pill-info">
-                <span class="pill-name">腸道疾病島</span>
-                <span class="pill-meta">腸躁症 · 便秘 · 益生菌</span>
-              </div>
-              <span class="pill-go">→</span>
-            </a>
-
-            <a href="/island?focus=liver-biliary" class="portal-island-pill health">
-              <span class="pill-emoji">🧪</span>
-              <div class="pill-info">
-                <span class="pill-name">肝膽胰與超音波島</span>
-                <span class="pill-meta">脂肪肝 · 膽結石 · B/C肝</span>
-              </div>
-              <span class="pill-go">→</span>
-            </a>
-
-            <a href="/island?focus=weight-loss" class="portal-island-pill health">
-              <span class="pill-emoji">⚖️</span>
-              <div class="pill-info">
-                <span class="pill-name">科學減重與控糖島</span>
-                <span class="pill-meta">猛健樂 · 週纖達 · 肌少症</span>
-              </div>
-              <span class="pill-go">→</span>
-            </a>
-
-            <a href="/island?focus=hypertension" class="portal-island-pill health">
-              <span class="pill-emoji">💓</span>
-              <div class="pill-info">
-                <span class="pill-name">三高與慢病管理島</span>
-                <span class="pill-meta">高血壓 · 高血脂 · 糖尿病</span>
-              </div>
-              <span class="pill-go">→</span>
-            </a>
-
-            <a href="/island?focus=health-red" class="portal-island-pill health">
-              <span class="pill-emoji">⚠️</span>
-              <div class="pill-info">
-                <span class="pill-name">健檢紅字判讀島</span>
-                <span class="pill-meta">肝腎指數 · 腫瘤標記解讀</span>
-              </div>
-              <span class="pill-go">→</span>
-            </a>
-
-            <a href="/island?focus=golden-rules" class="portal-island-pill wisdom">
-              <span class="pill-emoji">📚</span>
-              <div class="pill-info">
-                <span class="pill-name">讀書筆記與財富群島</span>
-                <span class="pill-meta">人類大歷史 · 指數投資名著</span>
-              </div>
-              <span class="pill-go">→</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Latest Articles Section (最新醫學筆記) -->
-  <section class="latest-articles">
-    <div class="section-header">
-      <h2>最新醫學筆記</h2>
-      <a href="/health-column" class="view-all-link">全部文章 ({allPosts.filter(p => !p.data.draft).length} 篇) →</a>
-    </div>
-
-    <div class="articles-grid">
-      {latestPosts.length > 0 ? (
-        latestPosts.map((post) => (
-          <PostCard
-            title={post.data.title}
-            href={`/posts/${post.data.slug || post.id}`}
-            category={post.data.category || '衛教文章'}
-            publishDate={post.data.publishDate}
-            coverImage={post.data.coverImage}
-          />
-        ))
-      ) : (
-        <div class="empty-articles">
-          <p>目前尚無文章，請設定並同步您的 Obsidian 筆記！</p>
-        </div>
-      )}
-    </div>
-  </section>
-
-  <!-- Featured Videos Section (精選衛教短影音) -->
-  <section class="featured-videos-section">
-    <div class="section-header">
-      <h2>精選衛教短影音</h2>
-      <a href="/videos" class="view-all-link">全部影音 ({videos.length} 部) →</a>
-    </div>
-
-    <div class="videos-grid-home">
-      {featuredVideos.map((video) => (
-        <VideoCard video={video} />
-      ))}
-    </div>
-  </section>
-
-  <!-- 豐田診所 · 門診資訊與就醫指引專區 -->
-  <section class="clinic-info-section" aria-labelledby="clinic-section-title">
-    <div class="clinic-section-header">
-      <h2 id="clinic-section-title" class="clinic-section-title">豐田診所 · 門診與交通</h2>
-    </div>
-
-    <div class="clinic-cards-row">
-      <!-- 左欄：診所基本資訊 (照片內嵌文字 + 質感操作區) -->
-      <div class="clinic-info-card">
-        <div class="clinic-card-image-wrap">
-          <img
-            src="/images/toyota-clinic-counter.jpg"
-            alt="豐田診所溫馨針織櫃台實景"
-            class="clinic-card-img"
-            loading="lazy"
-          />
-          <div class="clinic-card-image-overlay">
-            <h3 class="clinic-img-title">豐田診所</h3>
-            <div class="clinic-img-meta-list">
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=豐田診所+台中市南區建成路1848號"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="clinic-img-meta-item"
-              >
-                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M10 2a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z"/>
-                  <circle cx="10" cy="8" r="2"/>
-                </svg>
-                <span>台中市南區建成路1848號</span>
+    <!-- 5. 3D 醫學與智慧群島 (Full-Bleed Deep Marine Feature Band) -->
+    <section class="island-band" aria-labelledby="island-promo-title">
+      <div class="section-inner">
+        <div class="island-grid">
+          <div class="island-intro">
+            <h2 id="island-promo-title" class="section-heading section-heading-light">3D 醫學與智慧群島</h2>
+            <p class="island-desc">
+              全站 <strong class="tabular-nums">{publishedPostCount}+ 篇</strong>實證醫學與經典讀書筆記，化為 24 座立體微縮島嶼。自由探索主題專欄、聆聽衛教叮嚀，或乘巨龍俯瞰知識海洋。
+            </p>
+            <div class="island-actions">
+              <a href="/island" class="cta-island-primary">
+                立即登島探索 3D 世界
               </a>
-              <a href="tel:+886422850066" class="clinic-img-meta-item">
-                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M3.5 2h2.8a1 1 0 0 1 1 .7l.8 2.2a1 1 0 0 1-.3 1.1L6.2 7.2a11 11 0 0 0 6.6 6.6l1.2-1.6a1 1 0 0 1 1.1-.3l2.2.8a1 1 0 0 1 .7 1V16.5a1.5 1.5 0 0 1-1.5 1.5C8.5 18 2 11.5 2 3.5A1.5 1.5 0 0 1 3.5 2z"/>
-                </svg>
-                <span>(04) 2285-0066</span>
-              </a>
+              <div class="island-secondary-links">
+                <a href="/island?dragon=1" class="island-text-link">騎飛龍俯瞰 →</a>
+                <a href="/island?turtle=1" class="island-text-link">乘海龜巡航 →</a>
+              </div>
             </div>
           </div>
+
+          <ul class="island-portal-list" aria-label="熱門島嶼傳送門">
+            {islandPortals.map((island) => (
+              <li class="island-portal-item">
+                <a href={island.href} class="island-portal-link">
+                  <span class="island-portal-copy">
+                    <span class="island-portal-name">{island.name}</span>
+                    <span class="island-portal-meta">{island.meta}</span>
+                  </span>
+                  <span class="island-portal-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        
-        <div class="clinic-card-body">
-          <div class="clinic-schedule-box">
-            <p class="schedule-time-text">週一至週六常態看診 · 胃腸鏡預約檢查</p>
+      </div>
+    </section>
+
+    <!-- 6. 最新醫學筆記 (Unobstructed 16:9 Editorial Cards) -->
+    <section class="home-section articles-section" aria-labelledby="articles-heading">
+      <div class="section-inner">
+        <div class="section-head-row">
+          <h2 id="articles-heading" class="section-heading">最新醫學筆記</h2>
+          <a href="/health-column" class="section-text-link tabular-nums">
+            全部文章 ({publishedPostCount} 篇) →
+          </a>
+        </div>
+
+        <div class="articles-grid">
+          {latestPosts.length > 0 ? (
+            latestPosts.map((post) => (
+              <article class="editorial-article-card">
+                <a href={`/posts/${post.data.slug || post.id}`} class="editorial-article-link">
+                  <div class="editorial-article-media">
+                    <img
+                      src={getCoverImageUrl(post.data.coverImage)}
+                      alt={post.data.title}
+                      class="editorial-article-img"
+                      loading="lazy"
+                      onerror="this.onerror=null; this.src='/images/og-default.jpg';"
+                    />
+                    <span class="article-category-pill">{post.data.category || '衛教文章'}</span>
+                  </div>
+                  <div class="editorial-article-body">
+                    <div class="editorial-article-meta-row">
+                      <span class="editorial-article-author">黃冠智 醫師</span>
+                      <span class="editorial-article-date tabular-nums">{formatDate(post.data.publishDate)}</span>
+                    </div>
+                    <h3 class="editorial-article-title">{post.data.title}</h3>
+                  </div>
+                </a>
+              </article>
+            ))
+          ) : (
+            <p class="body-prose">目前尚無文章，請設定並同步您的 Obsidian 筆記。</p>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 精選衛教短影音 -->
+    <section class="home-section videos-section" aria-labelledby="videos-heading">
+      <div class="section-inner">
+        <div class="section-head-row">
+          <h2 id="videos-heading" class="section-heading">精選衛教短影音</h2>
+          <a href="/videos" class="section-text-link tabular-nums">
+            全部影音 ({videos.length} 部) →
+          </a>
+        </div>
+
+        <div class="videos-grid-home">
+          {featuredVideos.map((video) => (
+            <VideoCard video={video} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 豐田診所與掛號預約 -->
+    <section class="home-section clinic-section" aria-labelledby="clinic-section-title">
+      <div class="section-inner">
+        <h2 id="clinic-section-title" class="section-heading">豐田診所與掛號預約</h2>
+
+        <div class="clinic-grid">
+          <div class="clinic-location">
+            <div class="clinic-media">
+              <img
+                src="/images/toyota-clinic-counter.jpg"
+                alt="豐田診所溫馨針織櫃台實景"
+                class="clinic-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="clinic-details">
+              <h3 class="sub-heading">豐田診所</h3>
+              <dl class="clinic-dl">
+                <div class="clinic-dl-row">
+                  <dt>地址</dt>
+                  <dd>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=豐田診所+台中市南區建成路1848號"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-link"
+                    >
+                      台中市南區建成路1848號
+                    </a>
+                  </dd>
+                </div>
+                <div class="clinic-dl-row">
+                  <dt>電話</dt>
+                  <dd>
+                    <a href="tel:+886422850066" class="inline-link tabular-nums">
+                      (04) 2285-0066
+                    </a>
+                  </dd>
+                </div>
+                <div class="clinic-dl-row">
+                  <dt>看診</dt>
+                  <dd>週一至週六常態看診，提供胃鏡與大腸鏡預約檢查。</dd>
+                </div>
+              </dl>
+            </div>
           </div>
 
-          <div class="clinic-action-group">
+          <div class="clinic-booking">
+            <h3 class="sub-heading">LINE 預約掛號</h3>
+            <p class="body-prose">
+              加入豐田診所官方 LINE 好友，即可輕鬆安排就診時段、查詢門診資訊，減少現場久候。
+            </p>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=豐田診所+台中市南區建成路1848號"
+              href="https://lin.ee/1Yx9bWq"
               target="_blank"
               rel="noopener noreferrer"
-              class="clinic-action-btn btn-map"
+              class="cta-line"
             >
-              <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M10 2a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6z"/>
-                <circle cx="10" cy="8" r="2"/>
-              </svg>
-              <span>Google 導航</span>
+              透過 LINE 預約掛號
             </a>
-            <a href="tel:+886422850066" class="clinic-action-btn btn-call">
-              <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3.5 2h2.8a1 1 0 0 1 1 .7l.8 2.2a1 1 0 0 1-.3 1.1L6.2 7.2a11 11 0 0 0 6.6 6.6l1.2-1.6a1 1 0 0 1 1.1-.3l2.2.8a1 1 0 0 1 .7 1V16.5a1.5 1.5 0 0 1-1.5 1.5C8.5 18 2 11.5 2 3.5A1.5 1.5 0 0 1 3.5 2z"/>
-              </svg>
-              <span>撥打電話</span>
-            </a>
+            <p class="booking-caption">點擊開啟官方 LINE 帳號即可開始預約</p>
           </div>
         </div>
       </div>
+    </section>
+  </div>
 
-      <!-- 右欄：LINE 掛號預約 -->
-      <div class="clinic-line-card">
-        <div class="line-card-inner">
-          <div class="line-icon-ring">
-            <svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true">
-              <circle cx="20" cy="20" r="20" fill="#06C755"/>
-              <path d="M30 18.5c0-4.7-4.5-8.5-10-8.5S10 13.8 10 18.5c0 4.2 3.7 7.7 8.7 8.3.3.1.8.2.9.6.1.3.1.8 0 1.1l-.3 1.8c-.1.5-.4 1.8 1.6 1 2-.8 5.4-3.2 7.4-5.5 1.1-1.3 1.7-2.6 1.7-4.3z" fill="white"/>
-            </svg>
-          </div>
-          <h3 class="line-card-title">LINE 預約掛號</h3>
-          <p class="line-card-desc">
-            輕鬆安排就診時段，減少現場久候。
-          </p>
-          <a
-            href="https://lin.ee/1Yx9bWq"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="line-booking-btn"
-          >
-            <span>透過 LINE 預約掛號</span>
-            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
-              <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <p class="line-notice">點擊加入官方好友即可開始預約</p>
-        </div>
-      </div>
-    </div>
-  </section>
   <!-- 沉浸式燈箱彈窗播放器 -->
   <VideoModal />
 </Layout>
@@ -504,7 +509,7 @@ const formatDate = (date: Date) => {
     if (headerCells[colIndex]) {
       headerCells[colIndex].classList.add('is-today-col');
       const thText = headerCells[colIndex].textContent?.trim() || dayNames[day];
-      headerCells[colIndex].innerHTML = `${thText}<span class="today-col-pill">今日</span>`;
+      headerCells[colIndex].textContent = `${thText}（今日）`;
     }
 
     const bodyRows = table.querySelectorAll('tbody tr');
@@ -545,1175 +550,1015 @@ const formatDate = (date: Date) => {
 </script>
 
 <style>
-  /* ═══════════════════════════════════════
-     頁首海龜視覺橫幅 Banner (滿版置頂 + 底部柔光過渡)
-  ═══════════════════════════════════════ */
-  .turtle-hero-banner {
-    position: relative;
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
-    margin-top: -28px;
-    margin-bottom: 24px;
-    height: 380px;
-    overflow: hidden;
+  /* ═══════════════════════════════════════════════════════
+     Coastal Editorial Medical Homepage
+     Strict 3-size body scale below hero:
+       --type-heading: clamp(1.5rem, 2.3vw, 1.95rem)
+       --type-body:    1rem (18px)
+       --type-sm:      0.875rem (15.75px)
+  ═══════════════════════════════════════════════════════ */
+  .editorial-home {
+    --surface-ground: #f7fafb;
+    --surface-elevated: #ffffff;
+    --surface-tint: #edf4f6;
+    --surface-marine: #0f2d38;
+    --surface-marine-line: rgba(237, 244, 246, 0.18);
+
+    --ink-strong: #0f2d38;
+    --ink-body: #1e3a4c;
+    --ink-muted: #4b6875;
+    --ink-on-dark: #f4f8fa;
+    --ink-on-dark-muted: #c2d4db;
+
+    --accent-teal: #16697a;
+    --accent-teal-hover: #105260;
+    --accent-line-green: #06c755;
+    --accent-line-green-hover: #05a847;
+    --line-hairline: #d4e2e7;
+
+    --type-heading: clamp(1.5rem, 2.3vw, 1.95rem);
+    --type-body: 1rem;
+    --type-sm: 0.875rem;
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    color: var(--ink-body);
+    font-size: var(--type-body);
+    line-height: 1.7;
   }
 
-  .turtle-hero-banner::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 72px;
-    background: linear-gradient(to bottom, rgba(248, 251, 252, 0) 0%, rgba(248, 251, 252, 0.65) 65%, var(--color-bg-page, #f8fbfc) 100%);
-    pointer-events: none;
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 
-  @media (max-width: 1024px) {
-    .turtle-hero-banner {
-      height: 300px;
-      margin-top: -20px;
-      margin-bottom: 20px;
-    }
+  .section-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
   }
 
-  @media (max-width: 768px) {
-    .turtle-hero-banner {
-      height: 220px;
-      margin-top: -16px;
-      margin-bottom: 16px;
-    }
-    .turtle-hero-banner::after {
-      height: 44px;
-    }
+  .home-section {
+    padding: 80px 0;
   }
 
-  @media (max-width: 480px) {
-    .turtle-hero-banner {
-      height: 170px;
-      margin-top: -12px;
-      margin-bottom: 12px;
-    }
+  .home-section + .home-section {
+    border-top: 1px solid var(--line-hairline);
   }
 
-  .banner-bg-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 38%;
-    display: block;
-  }
-
-  /* ═══════════════════════════════════════
-     Doctor Story Card (建站初心 · 診間隨筆)
-  ═══════════════════════════════════════ */
-  .doctor-story-section {
-    margin-bottom: 48px;
-  }
-
-  .doctor-story-card {
-    position: relative;
-    background: linear-gradient(145deg, #ffffff 0%, #f7fafc 55%, #eef6f8 100%);
-    border-radius: 24px;
-    padding: 36px 42px;
-    border: 1.5px solid rgba(74, 144, 164, 0.2);
-    border-left: 6px solid var(--color-primary, #4a90a4);
-    box-shadow: 0 10px 28px rgba(74, 144, 164, 0.08), 0 2px 6px rgba(0, 0, 0, 0.02);
-    overflow: hidden;
-    transition: all 0.3s ease;
-  }
-
-  .doctor-story-card:hover {
-    box-shadow: 0 14px 36px rgba(74, 144, 164, 0.12), 0 4px 10px rgba(0, 0, 0, 0.03);
-    border-color: rgba(74, 144, 164, 0.32);
-  }
-
-  .story-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
-  }
-
-  .story-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(74, 144, 164, 0.12);
-    color: var(--color-primary, #4a90a4);
-    font-size: 0.88rem;
+  .section-heading {
+    font-size: var(--type-heading);
     font-weight: 800;
-    padding: 6px 14px;
-    border-radius: 9999px;
-    border: 1px solid rgba(74, 144, 164, 0.18);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--ink-strong);
+    margin: 0 0 28px;
   }
 
-  .story-badge-icon {
-    font-size: 1rem;
-    line-height: 1;
+  .section-heading-light {
+    color: var(--ink-on-dark);
   }
 
-  .story-journal-tag {
-    font-size: 0.8rem;
+  .sub-heading {
+    font-size: var(--type-body);
     font-weight: 700;
-    color: #8da4ad;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--ink-strong);
+    margin: 0 0 12px;
   }
 
-  .story-card-body {
-    position: relative;
-    z-index: 2;
-  }
-
-  .story-quote-symbol {
-    position: absolute;
-    top: -24px;
-    right: 0;
-    font-family: Georgia, serif;
-    font-size: 5.5rem;
-    line-height: 1;
-    color: rgba(74, 144, 164, 0.1);
-    user-select: none;
-    pointer-events: none;
-  }
-
-  .story-title {
-    font-size: 1.38rem;
-    font-weight: 800;
-    color: var(--color-text-title, #1c3643);
-    margin-bottom: 18px;
-    line-height: 1.5;
-    letter-spacing: -0.2px;
-  }
-
-  .story-text {
-    font-size: 1.02rem;
-    line-height: 1.85;
-    color: var(--color-text-body, #335366);
-  }
-
-  .story-text p {
-    margin-bottom: 12px;
-  }
-
-  .story-text p:last-child {
-    margin-bottom: 0;
-  }
-
-  .story-card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 24px;
-    padding-top: 20px;
-    border-top: 1px dashed rgba(74, 144, 164, 0.22);
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  .story-footer-actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .btn-story-readmore {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: linear-gradient(135deg, var(--color-primary, #4a90a4), #3b7688);
-    color: #ffffff;
-    padding: 10px 22px;
-    border-radius: 9999px;
-    font-size: 0.95rem;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 4px 14px rgba(74, 144, 164, 0.25);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .btn-story-readmore:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(74, 144, 164, 0.38);
-    background: linear-gradient(135deg, #3d8093, #2d5f6e);
-    color: #ffffff;
-  }
-
-  .btn-story-island {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: linear-gradient(135deg, #d97706, #ea580c);
-    color: #ffffff;
-    padding: 10px 22px;
-    border-radius: 9999px;
-    font-size: 0.95rem;
-    font-weight: 800;
-    text-decoration: none;
-    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.28);
-    border: 1px solid rgba(254, 240, 138, 0.45);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .btn-story-island:hover {
-    transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 8px 22px rgba(234, 88, 12, 0.42);
-    background: linear-gradient(135deg, #b45309, #c2410c);
-    color: #ffffff;
-  }
-
-  /* ═══════════════════════════════════════
-     3D 奇幻知識群島 · 沉浸式任意門橫幅卡片 (方案一)
-  ═══════════════════════════════════════ */
-  .island-promo-section {
-    margin-bottom: 48px;
-  }
-
-  .island-promo-card {
-    position: relative;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 48%, #134e4a 100%);
-    border-radius: 26px;
-    padding: 36px 38px;
-    color: #f8fafc;
-    border: 1.5px solid rgba(56, 189, 248, 0.28);
-    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    overflow: hidden;
-  }
-
-  .island-promo-glow {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(55px);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .island-promo-glow.glow-1 {
-    width: 320px;
-    height: 320px;
-    top: -110px;
-    left: -80px;
-    background: radial-gradient(circle, rgba(249, 115, 22, 0.28) 0%, transparent 70%);
-  }
-
-  .island-promo-glow.glow-2 {
-    width: 360px;
-    height: 360px;
-    bottom: -140px;
-    right: -60px;
-    background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, transparent 70%);
-  }
-
-  .island-promo-grid {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 1.05fr 1.15fr;
-    gap: 32px;
-    align-items: center;
-  }
-
-  .island-promo-badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
-  .island-badge-new {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 13px;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 800;
-    background: linear-gradient(135deg, #f59e0b, #ea580c);
-    color: #ffffff;
-    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
-  }
-
-  .island-badge-sub {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    background: rgba(255, 255, 255, 0.1);
-    color: #bae6fd;
-    border: 1px solid rgba(186, 230, 253, 0.25);
-  }
-
-  .island-promo-title {
-    font-size: 1.65rem;
-    font-weight: 900;
-    line-height: 1.38;
-    color: #ffffff;
-    margin: 0 0 14px;
-    letter-spacing: -0.3px;
-  }
-
-  .island-promo-title span {
-    background: linear-gradient(90deg, #fde047, #5eead4, #38bdf8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .island-promo-desc {
-    font-size: 0.96rem;
+  .body-prose {
+    font-size: var(--type-body);
     line-height: 1.75;
-    color: #cbd5e1;
-    margin: 0 0 24px;
-  }
-
-  .island-promo-desc strong {
-    color: #fef08a;
-    font-weight: 800;
-  }
-
-  .island-promo-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-  }
-
-  .btn-island-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 13px 24px;
-    border-radius: 9999px;
-    font-size: 0.98rem;
-    font-weight: 800;
-    color: #0f172a;
-    background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
-    text-decoration: none;
-    box-shadow: 0 8px 22px rgba(245, 158, 11, 0.38);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .btn-island-primary:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 12px 28px rgba(245, 158, 11, 0.52);
-    background: linear-gradient(135deg, #fef08a 0%, #fbbf24 100%);
-    color: #0f172a;
-  }
-
-  .btn-island-dragon {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 12px 20px;
-    border-radius: 9999px;
-    font-size: 0.92rem;
-    font-weight: 800;
-    color: #fecaca;
-    background: rgba(185, 28, 28, 0.38);
-    border: 1.5px solid rgba(248, 113, 113, 0.65);
-    text-decoration: none;
-    transition: all 0.22s ease;
-  }
-
-  .btn-island-dragon:hover {
-    transform: translateY(-2px);
-    background: rgba(220, 38, 38, 0.65);
-    border-color: #fde047;
-    color: #ffffff;
-    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);
-  }
-
-  .btn-island-turtle {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 12px 20px;
-    border-radius: 9999px;
-    font-size: 0.92rem;
-    font-weight: 800;
-    color: #a7f3d0;
-    background: rgba(5, 150, 105, 0.38);
-    border: 1.5px solid rgba(52, 211, 153, 0.68);
-    text-decoration: none;
-    transition: all 0.22s ease;
-  }
-
-  .btn-island-turtle:hover {
-    transform: translateY(-2px);
-    background: rgba(5, 150, 105, 0.68);
-    border-color: #fef08a;
-    color: #ffffff;
-    box-shadow: 0 6px 18px rgba(5, 150, 105, 0.38);
-  }
-
-  /* 右側：熱門島嶼任意門面板 */
-  .island-portal-panel {
-    background: rgba(15, 23, 42, 0.58);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(148, 163, 184, 0.24);
-    border-radius: 20px;
-    padding: 18px 20px;
-  }
-
-  .portal-panel-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
-  }
-
-  .portal-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: #34d399;
-    box-shadow: 0 0 8px #34d399;
-  }
-
-  .portal-header-title {
-    font-size: 0.85rem;
-    font-weight: 800;
-    color: #e2e8f0;
-    letter-spacing: 0.3px;
-  }
-
-  .portal-pills-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .portal-island-pill {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 12px;
-    border-radius: 14px;
-    background: rgba(30, 41, 59, 0.78);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    text-decoration: none;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .portal-island-pill:hover {
-    transform: translateY(-2px);
-    background: rgba(51, 65, 85, 0.92);
-    border-color: #38bdf8;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-  }
-
-  .portal-island-pill.wisdom:hover {
-    border-color: #c084fc;
-  }
-
-  .pill-emoji {
-    font-size: 1.35rem;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-
-  .pill-info {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    flex: 1;
-  }
-
-  .pill-name {
-    font-size: 0.84rem;
-    font-weight: 800;
-    color: #f8fafc;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .pill-meta {
-    font-size: 0.7rem;
-    color: #94a3b8;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .pill-go {
-    font-size: 0.72rem;
-    font-weight: 800;
-    color: #38bdf8;
-    flex-shrink: 0;
-    opacity: 0.85;
-    transition: transform 0.18s ease, opacity 0.18s ease;
-  }
-
-  .portal-island-pill.wisdom .pill-go {
-    color: #c084fc;
-  }
-
-  .portal-island-pill:hover .pill-go {
-    transform: translateX(3px);
-    opacity: 1;
-  }
-
-  @media (max-width: 960px) {
-    .island-promo-grid {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
-    .island-portal-panel {
-      display: none; /* 手機版隱藏冗長的 8 顆熱門島嶼任意門清單，保持畫面俐落精簡 */
-    }
-    .island-promo-card {
-      padding: 24px 20px;
-    }
-    .island-promo-title {
-      font-size: 1.35rem;
-    }
-    .island-promo-desc {
-      font-size: 0.9rem;
-      margin-bottom: 18px;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .portal-pills-grid {
-      grid-template-columns: 1fr;
-    }
-    .btn-island-primary,
-    .btn-island-dragon {
-      width: 100%;
-      justify-content: center;
-    }
-  }
-
-  .story-sign {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--color-primary, #4a90a4);
-    letter-spacing: 0.5px;
-  }
-
-  /* ═══════════════════════════════════════
-     Schedule Section (門診時間表)
-  ═══════════════════════════════════════ */
-  .schedule-section {
-    background-color: var(--color-bg-card);
-    border-radius: 24px;
-    padding: 34px;
-    margin-bottom: 48px;
-    border: 1.5px solid var(--color-border);
-    box-shadow: 6px 6px 20px rgba(74, 144, 164, 0.06), -6px -6px 20px #ffffff;
-    scroll-margin-top: 92px;
-  }
-
-  .schedule-today-indicator {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 15px;
-    border-radius: 9999px;
-    background: linear-gradient(135deg, #eef7f9 0%, #e0f2fe 100%);
-    border: 1px solid rgba(74, 144, 164, 0.28);
-    color: var(--color-text-title);
-    font-size: 0.85rem;
-    font-weight: 800;
-    box-shadow: 0 2px 10px rgba(74, 144, 164, 0.08);
-    white-space: nowrap;
-  }
-
-  .today-pulse-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #10b981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
-  }
-
-  :global(.schedule-table thead th.is-today-col) {
-    background: linear-gradient(180deg, #e0f2f7 0%, #d2ebf3 100%);
-    color: var(--color-primary-dark);
-    position: relative;
-  }
-
-  :global(.today-col-pill) {
-    display: inline-block;
-    margin-left: 5px;
-    padding: 1px 6px;
-    font-size: 0.68rem;
-    font-weight: 800;
-    color: #ffffff;
-    background: var(--color-primary);
-    border-radius: 999px;
-    vertical-align: middle;
-  }
-
-  :global(.schedule-table td.is-today-cell) {
-    box-shadow: inset 2px 0 0 rgba(74, 144, 164, 0.28), inset -2px 0 0 rgba(74, 144, 164, 0.28);
-  }
-
-  :global(.schedule-table tbody tr:last-child td.is-today-cell) {
-    box-shadow: inset 2px 0 0 rgba(74, 144, 164, 0.28), inset -2px 0 0 rgba(74, 144, 164, 0.28), inset 0 -2px 0 rgba(74, 144, 164, 0.28);
-  }
-
-  .section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
-    gap: 16px;
-  }
-
-  .section-header h2 {
-    font-size: 1.6rem;
-    font-weight: 900;
-    color: var(--color-text-title);
+    color: var(--ink-body);
+    max-width: 65ch;
     margin: 0;
   }
 
-  .section-desc {
-    font-size: 0.94rem;
-    color: var(--color-text-muted);
+  .section-head-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-bottom: 28px;
   }
 
-  .view-all-link {
-    font-size: 0.92rem;
+  .section-head-row .section-heading {
+    margin-bottom: 0;
+  }
+
+  .section-text-link {
+    font-size: var(--type-sm);
     font-weight: 700;
-    color: var(--color-primary);
+    color: var(--accent-teal);
     text-decoration: none;
-    transition: color 0.2s ease, transform 0.2s ease;
-    display: inline-block;
+    white-space: nowrap;
+    transition: color 180ms var(--ease-out);
   }
 
-  .view-all-link:hover {
-    color: var(--color-primary-dark);
-    transform: translateX(3px);
+  .section-text-link:hover {
+    color: var(--accent-teal-hover);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    background-color: var(--accent-teal);
+    color: #ffffff;
+    font-size: var(--type-body);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+  }
+
+  .cta-primary:hover {
+    background-color: var(--accent-teal-hover);
+    transform: translateY(-1px);
+  }
+
+  .cta-primary:focus-visible,
+  .cta-island-primary:focus-visible,
+  .cta-line:focus-visible,
+  .hairline-link:focus-visible,
+  .island-portal-link:focus-visible,
+  .editorial-article-link:focus-visible,
+  .credentials-summary:focus-visible {
+    outline: 2px solid var(--accent-teal);
+    outline-offset: 3px;
+  }
+
+  /* ── 1. Full-Bleed Ocean Turtle Hero ── */
+  .hero-stage {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: -28px;
+    min-height: 400px;
+    display: flex;
+    align-items: flex-end;
+    background-color: var(--surface-marine);
+    overflow: hidden;
+  }
+
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    display: block;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        to right,
+        rgba(15, 45, 56, 0.74) 0%,
+        rgba(15, 45, 56, 0.36) 58%,
+        rgba(15, 45, 56, 0.14) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(15, 45, 56, 0.12) 0%,
+        rgba(15, 45, 56, 0.48) 50%,
+        rgba(15, 45, 56, 0.92) 100%
+      );
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 64px 24px 48px;
+  }
+
+  .hero-copy {
+    max-width: 780px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin: 0 0 12px;
+    text-shadow: 0 2px 16px rgba(10, 30, 38, 0.45);
+  }
+
+  .hero-lead {
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    font-weight: 600;
+    line-height: 1.65;
+    color: rgba(244, 248, 250, 0.96);
+    max-width: 56ch;
+    margin: 0 0 28px;
+    text-shadow: 0 1px 10px rgba(10, 30, 38, 0.45);
+  }
+
+  .hero-cta {
+    background-color: #ffffff;
+    color: var(--surface-marine);
+  }
+
+  .hero-cta:hover {
+    background-color: #edf4f6;
+  }
+
+  /* ── 2. Asymmetric Editorial Profile ── */
+  .profile-section {
+    padding-top: 84px;
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .profile-figure {
+    margin: 0;
+  }
+
+  .profile-portrait {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 16px;
+    display: block;
+    background-color: var(--surface-tint);
+  }
+
+  .profile-caption {
+    margin-top: 12px;
+    font-size: var(--type-sm);
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .profile-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Native Expandable Credentials Drawer */
+  .credentials-drawer {
+    border-top: 1px solid var(--line-hairline);
+    border-bottom: 1px solid var(--line-hairline);
+  }
+
+  .credentials-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    font-size: var(--type-body);
+    font-weight: 700;
+    color: var(--accent-teal);
+    cursor: pointer;
+    list-style: none;
+    transition: color 180ms var(--ease-out);
+  }
+
+  .credentials-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .credentials-summary:hover {
+    color: var(--accent-teal-hover);
+  }
+
+  .credentials-chevron {
+    flex-shrink: 0;
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .credentials-drawer[open] .credentials-chevron {
+    transform: rotate(180deg);
+  }
+
+  .credentials-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 36px;
+    padding: 8px 0 24px;
+  }
+
+  .clean-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .clean-list li {
+    font-size: var(--type-body);
+    line-height: 1.6;
+    color: var(--ink-body);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .clean-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 6px;
+    height: 1px;
+    background-color: var(--accent-teal);
+  }
+
+  /* 8 Specialty Hairline Directory */
+  .specialty-dir-heading {
+    margin-bottom: 12px;
+  }
+
+  .hairline-link-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 36px;
+    border-top: 1px solid var(--line-hairline);
+  }
+
+  .hairline-link-item {
+    border-bottom: 1px solid var(--line-hairline);
+  }
+
+  .hairline-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 4px;
+    text-decoration: none;
+    color: var(--ink-strong);
+    transition: color 180ms var(--ease-out);
+  }
+
+  .hairline-link-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hairline-link-title {
+    font-size: var(--type-body);
+    font-weight: 700;
+    color: var(--ink-strong);
+    transition: color 180ms var(--ease-out);
+  }
+
+  .hairline-link-meta {
+    font-size: var(--type-sm);
+    color: var(--ink-muted);
+  }
+
+  .hairline-arrow {
+    font-size: var(--type-body);
+    color: var(--accent-teal);
+    flex-shrink: 0;
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .hairline-link:hover .hairline-link-title {
+    color: var(--accent-teal);
+  }
+
+  .hairline-link:hover .hairline-arrow {
+    transform: translateX(4px);
+  }
+
+  /* ── 3. Schedule Table Section ── */
+  .schedule-today-indicator {
+    margin: 0;
+    font-size: var(--type-sm);
+    font-weight: 700;
+    color: var(--accent-teal);
   }
 
   .table-container {
+    width: 100%;
     overflow-x: auto;
-    border-radius: 16px;
-    border: 1px solid var(--color-border);
-    margin-bottom: 16px;
+    -webkit-overflow-scrolling: touch;
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--line-hairline);
+    border-radius: 12px;
   }
 
   .schedule-table {
     width: 100%;
+    min-width: 720px;
     border-collapse: collapse;
     text-align: center;
-    font-size: 0.92rem;
-    min-width: 600px;
-  }
-
-  .schedule-table th, 
-  .schedule-table td {
-    padding: 14px 10px;
-    border-bottom: 1px solid var(--color-border);
-    border-right: 1px solid var(--color-border);
-  }
-
-  .schedule-table th:last-child,
-  .schedule-table td:last-child {
-    border-right: none;
   }
 
   .schedule-table thead th {
-    background-color: var(--color-bg-alt);
-    color: var(--color-text-title);
-    font-weight: 800;
+    font-size: var(--type-sm);
+    font-weight: 700;
+    color: var(--ink-strong);
+    background-color: var(--surface-tint);
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--line-hairline);
+    white-space: nowrap;
   }
 
-  .time-header {
-    background-color: var(--color-bg-alt);
-    width: 110px;
+  .schedule-table tbody td {
+    font-size: var(--type-body);
+    font-weight: 600;
+    padding: 18px 10px;
+    border-bottom: 1px solid var(--line-hairline);
+    color: var(--ink-body);
+    vertical-align: middle;
+    white-space: nowrap;
   }
 
-  .time-header strong {
+  .schedule-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .schedule-table .time-header {
+    text-align: left;
+    padding-left: 20px;
+    background-color: var(--surface-elevated);
+    border-right: 1px solid var(--line-hairline);
+  }
+
+  .schedule-table .time-header strong {
     display: block;
-    color: var(--color-text-title);
-    font-size: 0.95rem;
+    font-size: var(--type-body);
+    font-weight: 700;
+    color: var(--ink-strong);
   }
 
-  .time-header span {
-    font-size: 0.75rem;
-    color: var(--color-text-muted);
+  .schedule-table .time-header span {
+    display: block;
+    font-size: var(--type-sm);
+    font-weight: 500;
+    color: var(--ink-muted);
+    margin-top: 2px;
   }
 
-  .on-duty {
-    background-color: var(--color-primary-light);
-    color: var(--color-primary);
+  .schedule-table td.on-duty {
+    background-color: #ebf6f4;
+    color: #0f4c45;
+  }
+
+  .schedule-table td.exam {
+    background-color: #eaf3f7;
+    color: #10495a;
+  }
+
+  .schedule-table td.external {
+    background-color: #fdf3e7;
+    color: #7c4712;
+  }
+
+  .schedule-table td.closed {
+    color: #6b7d85;
+    font-weight: 500;
+  }
+
+  .schedule-table th.is-today-col {
+    background-color: var(--surface-marine);
+    color: #ffffff;
+  }
+
+  .schedule-table td.is-today-cell {
+    box-shadow: inset 2px 0 0 var(--accent-teal), inset -2px 0 0 var(--accent-teal);
     font-weight: 800;
   }
 
-  .exam {
-    background-color: #fef7ee;
-    color: #c07028;
-    font-weight: 800;
+  .schedule-note {
+    margin: 16px 0 0;
+    font-size: var(--type-sm);
+    color: var(--ink-muted);
+    max-width: 65ch;
   }
 
-  .external {
-    background-color: #edf4fb;
-    color: #2b6cb0;
-    font-weight: 800;
+  /* ── 4. Quiet Tinted Reading Band (建站初心) ── */
+  .story-band {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    background-color: var(--surface-tint);
+    border-top: 1px solid var(--line-hairline);
+    border-bottom: 1px solid var(--line-hairline);
+    padding: 88px 0;
   }
 
-  .closed {
-    color: #94a3b8;
-    font-size: 0.85rem;
+  .story-inner {
+    max-width: 820px;
   }
 
-  .schedule-tips {
-    font-size: 0.86rem;
-    color: var(--color-text-muted);
-    background-color: var(--color-bg-alt);
-    padding: 12px 18px;
-    border-radius: 12px;
-    border-left: 3px solid var(--color-primary);
+  .story-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 65ch;
   }
 
-  .schedule-tips p {
+  .story-prose p {
     margin: 0;
+    font-size: var(--type-body);
+    line-height: 1.85;
+    color: var(--ink-body);
   }
 
-  /* ═══════════════════════════════════════
-     Latest Articles Section
-  ═══════════════════════════════════════ */
-  .latest-articles {
-    margin-bottom: 56px;
+  .story-footer {
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
   }
 
-  .articles-grid {
+  .story-signature {
+    font-size: var(--type-body);
+    font-weight: 700;
+    color: var(--ink-strong);
+  }
+
+  /* ── 5. Full-Bleed Deep Marine Feature Band (3D 醫學與智慧群島) ── */
+  .island-band {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    background-color: var(--surface-marine);
+    color: var(--ink-on-dark);
+    padding: 88px 0;
+  }
+
+  .island-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .island-desc {
+    font-size: var(--type-body);
+    line-height: 1.75;
+    color: var(--ink-on-dark-muted);
+    max-width: 44ch;
+    margin: 0 0 32px;
+  }
+
+  .island-desc strong {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .island-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .cta-island-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    background-color: #ffffff;
+    color: var(--surface-marine);
+    font-size: var(--type-body);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+  }
+
+  .cta-island-primary:hover {
+    background-color: #e4f0f4;
+    transform: translateY(-1px);
+  }
+
+  .island-secondary-links {
+    display: flex;
+    flex-wrap: wrap;
     gap: 24px;
   }
 
-  .empty-articles {
-    grid-column: 1 / -1;
-    background-color: var(--color-bg-card);
-    border-radius: 20px;
-    padding: 40px 20px;
-    text-align: center;
-    color: var(--color-text-muted);
-    border: 1px solid var(--color-border);
+  .island-text-link {
+    font-size: var(--type-sm);
+    font-weight: 600;
+    color: #d9edf2;
+    text-decoration: none;
+    transition: color 180ms var(--ease-out);
   }
 
-  /* ═══════════════════════════════════════
-     響應式設計 (RWD Breakpoints)
-  ═══════════════════════════════════════ */
-  @media (max-width: 768px) {
-    .articles-grid {
-      grid-template-columns: 1fr;
-    }
-    .section-header {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
+  .island-text-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  /* ═══════════════════════════════════════
-     豐田診所 · 門診資訊與就醫指引專區
-  ═══════════════════════════════════════ */
-  .clinic-info-section {
-    margin-bottom: 56px;
-  }
-
-  .clinic-section-header {
-    text-align: center;
-    margin-bottom: 28px;
-  }
-
-  .clinic-section-badge {
-    margin-bottom: 10px;
-  }
-
-  .clinic-section-title {
-    font-size: 1.85rem;
-    font-weight: 900;
-    color: var(--color-text-title);
+  .island-portal-list {
+    list-style: none;
     margin: 0;
-  }
-
-  .clinic-section-desc {
-    font-size: 1rem;
-    color: var(--color-text-muted);
-  }
-
-  /* 雙欄佈局 */
-  .clinic-cards-row {
+    padding: 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
-    align-items: stretch;
+    column-gap: 32px;
+    border-top: 1px solid var(--surface-marine-line);
   }
 
-  /* ── 左欄：診所資訊卡 (質感照片覆蓋文字 + 下方快速操作) ── */
-  .clinic-info-card {
-    background-color: var(--color-bg-card);
-    border-radius: 24px;
-    border: 1.5px solid var(--color-border);
-    box-shadow: 6px 6px 20px rgba(74, 144, 164, 0.08), -6px -6px 20px #ffffff;
-    overflow: hidden;
+  .island-portal-item {
+    border-bottom: 1px solid var(--surface-marine-line);
+  }
+
+  .island-portal-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 2px;
+    text-decoration: none;
+    color: var(--ink-on-dark);
+    transition: opacity 180ms var(--ease-out);
+  }
+
+  .island-portal-copy {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    gap: 3px;
   }
 
-  .clinic-info-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 36px rgba(74, 144, 164, 0.14);
+  .island-portal-name {
+    font-size: var(--type-body);
+    font-weight: 700;
+    color: #ffffff;
   }
 
-  .clinic-card-image-wrap {
+  .island-portal-meta {
+    font-size: var(--type-sm);
+    color: var(--ink-on-dark-muted);
+  }
+
+  .island-portal-arrow {
+    font-size: var(--type-body);
+    color: #8fd3dc;
+    flex-shrink: 0;
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .island-portal-link:hover .island-portal-arrow {
+    transform: translateX(4px);
+  }
+
+  /* ── 6. 最新醫學筆記 (Dark VideoCard-Matched 2×2 Grid) ── */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .editorial-article-card {
+    margin: 0;
+    background-color: #141c24;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15, 45, 56, 0.12);
+    transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+  }
+
+  .editorial-article-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(15, 45, 56, 0.22);
+  }
+
+  .editorial-article-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: #ffffff;
+  }
+
+  .editorial-article-media {
     position: relative;
     width: 100%;
-    height: 250px;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
-    background: #1e3a4c;
+    background-color: #0f172a;
   }
 
-  .clinic-card-img {
+  .editorial-article-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 30%;
-    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: block;
+    transition: transform 240ms var(--ease-out);
   }
 
-  .clinic-info-card:hover .clinic-card-img {
+  .editorial-article-card:hover .editorial-article-img {
     transform: scale(1.03);
   }
 
-  .clinic-card-image-overlay {
+  .article-category-pill {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(14, 28, 36, 0.9) 0%, rgba(14, 28, 36, 0.5) 45%, rgba(14, 28, 36, 0.05) 100%);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 20px 22px;
-    color: #ffffff;
-    z-index: 2;
-  }
-
-  .clinic-img-title {
-    font-size: 1.7rem;
-    font-weight: 900;
-    color: #ffffff;
+    top: 12px;
+    left: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #f8fafc;
+    font-size: var(--type-sm);
+    font-weight: 700;
     line-height: 1.2;
-    margin-bottom: 8px;
-    letter-spacing: -0.3px;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
   }
 
-  .clinic-img-meta-list {
+  .editorial-article-body {
+    padding: 18px 20px 22px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 10px;
+    flex: 1;
   }
 
-  .clinic-img-meta-item {
-    display: inline-flex;
+  .editorial-article-meta-row {
+    display: flex;
     align-items: center;
-    gap: 8px;
-    color: rgba(255, 255, 255, 0.95);
-    font-size: 0.92rem;
-    font-weight: 600;
-    text-decoration: none;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-    transition: all 0.2s ease;
-  }
-
-  .clinic-img-meta-item:hover {
-    color: #a7f3d0;
-    transform: translateX(2px);
-  }
-
-  .clinic-img-meta-item svg {
-    flex-shrink: 0;
-    color: rgba(255, 255, 255, 0.85);
-  }
-
-  .clinic-card-body {
-    padding: 20px 24px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    flex-grow: 1;
     justify-content: space-between;
-    background: #ffffff;
+    gap: 12px;
+    font-size: var(--type-sm);
   }
 
-  .clinic-schedule-box {
-    background: var(--color-primary-light);
-    border: 1px solid rgba(74, 144, 164, 0.2);
-    border-radius: 14px;
-    padding: 12px 16px;
+  .editorial-article-author {
+    font-weight: 700;
+    color: #34d399;
+  }
+
+  .editorial-article-date {
+    color: #cbd5e1;
+    font-weight: 500;
+  }
+
+  .editorial-article-title {
+    margin: 0;
+    font-size: var(--type-body);
+    font-weight: 700;
+    line-height: 1.45;
+    color: #ffffff;
+    transition: color 180ms var(--ease-out);
+  }
+
+  .editorial-article-card:hover .editorial-article-title {
+    color: #8fd3dc;
+  }
+
+  /* ── 7. 精選衛教短影音 ── */
+  .videos-grid-home {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  /* ── 8. 豐田診所與掛號預約 ── */
+  .clinic-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .clinic-location {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 20px;
   }
 
-  .schedule-icon-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.76rem;
-    font-weight: 800;
-    color: var(--color-primary-dark);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  .schedule-time-text {
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--color-text-body);
-    margin: 0;
-  }
-
-  .clinic-action-group {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .clinic-action-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 10px 16px;
+  .clinic-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
     border-radius: 12px;
-    font-size: 0.88rem;
+    overflow: hidden;
+    background-color: var(--surface-tint);
+  }
+
+  .clinic-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .clinic-dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line-hairline);
+  }
+
+  .clinic-dl-row {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-hairline);
+    font-size: var(--type-body);
+  }
+
+  .clinic-dl-row dt {
+    font-weight: 700;
+    color: var(--ink-muted);
+    font-size: var(--type-sm);
+    padding-top: 2px;
+  }
+
+  .clinic-dl-row dd {
+    margin: 0;
+    color: var(--ink-body);
+  }
+
+  .inline-link {
+    color: var(--accent-teal);
     font-weight: 700;
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: color 180ms var(--ease-out);
   }
 
-  .clinic-action-btn.btn-map {
-    background: #ffffff;
-    color: var(--color-primary);
-    border: 1.5px solid var(--color-border);
+  .inline-link:hover {
+    color: var(--accent-teal-hover);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
-  .clinic-action-btn.btn-map:hover {
-    background: var(--color-primary-light);
-    border-color: var(--color-primary);
-    transform: translateY(-1px);
-  }
-
-  .clinic-action-btn.btn-call {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-    color: #ffffff;
-    border: 1.5px solid transparent;
-    box-shadow: 0 4px 12px rgba(74, 144, 164, 0.25);
-  }
-
-  .clinic-action-btn.btn-call:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(74, 144, 164, 0.35);
-  }
-
-  /* ── 右欄：LINE 預約卡 ── */
-  .clinic-line-card {
-    border-radius: 20px;
-    background: linear-gradient(145deg, #f0faf8 0%, #e6f6f2 40%, #ffffff 100%);
-    border: 1.5px solid #c2e5dc;
-    box-shadow: 6px 6px 18px rgba(74, 144, 164, 0.06), -6px -6px 18px #ffffff;
-    display: flex;
-    align-items: stretch;
-  }
-
-  .line-card-inner {
+  .clinic-booking {
+    padding: 36px;
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--line-hairline);
+    border-radius: 16px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 40px 32px;
-    gap: 16px;
-    width: 100%;
+    align-items: flex-start;
+    gap: 18px;
   }
 
-  .line-icon-ring {
-    width: 72px;
-    height: 72px;
-    background: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 16px rgba(6, 199, 85, 0.25);
+  .clinic-booking .sub-heading {
+    margin-bottom: 0;
   }
 
-  .line-card-title {
-    font-size: 1.5rem;
-    font-weight: 900;
-    color: var(--color-text-title);
-  }
-
-  .line-card-desc {
-    font-size: 0.97rem;
-    color: var(--color-text-muted);
-    line-height: 1.65;
-    max-width: 300px;
-  }
-
-  .line-booking-btn {
+  .cta-line {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    background: linear-gradient(135deg, #06C755 0%, #04a847 100%);
-    color: #ffffff;
-    font-size: 1.08rem;
-    font-weight: 800;
-    padding: 15px 32px;
-    border-radius: 50px;
-    text-decoration: none;
-    letter-spacing: 0.3px;
-    box-shadow: 0 6px 24px rgba(6, 199, 85, 0.35);
-    transition:
-      transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
-      box-shadow 0.25s ease;
-    width: 100%;
     justify-content: center;
-    max-width: 320px;
+    padding: 14px 28px;
+    background-color: var(--accent-line-green);
+    color: #ffffff;
+    font-size: var(--type-body);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
   }
 
-  .line-booking-btn:hover {
-    transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 12px 36px rgba(6, 199, 85, 0.45);
+  .cta-line:hover {
+    background-color: var(--accent-line-green-hover);
+    transform: translateY(-1px);
   }
 
-  .line-notice {
-    font-size: 0.78rem;
-    color: var(--color-text-muted);
-    line-height: 1.5;
-    max-width: 280px;
+  .booking-caption {
+    margin: 0;
+    font-size: var(--type-sm);
+    color: var(--ink-muted);
+  }
+
+  /* ── Responsive Breakpoints ── */
+  @media (max-width: 1024px) {
+    .profile-grid {
+      grid-template-columns: 280px 1fr;
+      gap: 36px;
+    }
+
+    .island-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .articles-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .clinic-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
   }
 
   @media (max-width: 768px) {
-    .schedule-section {
-      padding: 18px 12px;
-      border-radius: 18px;
-      margin-bottom: 28px;
+    .section-inner {
+      padding: 0 20px;
     }
-    .section-header h2 {
-      font-size: 1.55rem;
+
+    .home-section {
+      padding: 56px 0;
     }
-    .section-desc {
-      font-size: 1.02rem;
+
+    .story-band,
+    .island-band {
+      padding: 60px 0;
     }
-    .doctor-story-card {
-      padding: 22px 16px;
-      border-radius: 18px;
-      border-left-width: 4px;
-      margin-bottom: 28px;
+
+    .hero-stage {
+      min-height: 360px;
+      margin-top: -12px;
     }
-    .story-title {
-      font-size: 1.32rem;
-      line-height: 1.4;
-      margin-bottom: 14px;
+
+    .hero-scrim {
+      background: linear-gradient(
+        to bottom,
+        rgba(15, 45, 56, 0.14) 0%,
+        rgba(15, 45, 56, 0.72) 40%,
+        rgba(15, 45, 56, 0.94) 100%
+      );
     }
-    .story-text {
-      font-size: 1.08rem;
-      line-height: 1.72;
+
+    .hero-inner {
+      padding: 88px 20px 36px;
     }
-    .story-quote-symbol {
-      display: none;
-    }
-    .story-card-footer {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 12px;
-      margin-top: 18px;
-      padding-top: 14px;
-    }
-    .btn-story-readmore,
-    .btn-story-island {
-      width: 100%;
-      justify-content: center;
-      padding: 11px 18px;
-      font-size: 0.98rem;
-    }
-    .story-sign {
-      text-align: right;
-      font-size: 0.95rem;
-    }
-    .clinic-cards-row {
+
+    .profile-grid {
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 28px;
     }
-    .clinic-section-title {
-      font-size: 1.55rem;
-    }
-    .clinic-info-card {
-      padding: 0;
-      border-radius: 18px;
-    }
-    .clinic-card-body {
-      padding: 18px 16px 20px;
-    }
-    .line-card-inner {
-      padding: 24px 16px;
-      border-radius: 18px;
-    }
-    .clinic-desc,
-    .line-card-desc {
-      font-size: 1.02rem;
-      line-height: 1.65;
-    }
-  }
 
-  @media (max-width: 420px) {
-    .schedule-section {
-      padding: 16px 8px;
+    .profile-figure {
+      max-width: 300px;
     }
-    .doctor-story-card {
-      padding: 18px 12px;
+
+    .credentials-body {
+      grid-template-columns: 1fr;
+      gap: 24px;
     }
-    .clinic-card-body {
-      padding: 16px 12px 18px;
+
+    .hairline-link-grid,
+    .island-portal-list {
+      grid-template-columns: 1fr;
     }
-    .line-card-inner {
-      padding: 20px 12px;
-    }
-  }
 
-  /* ═══════════════════════════════════════
-     首頁精選短影音專區樣式
-  ═══════════════════════════════════════ */
-  .featured-videos-section {
-    margin-bottom: 5rem;
-  }
-
-  .badge-coral {
-    background: #fdeee9;
-    color: #e76f51;
-    border: 1px solid rgba(231, 111, 81, 0.25);
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    border-radius: var(--radius-full, 9999px);
-    font-size: 0.85rem;
-    font-weight: 700;
-  }
-
-  .videos-grid-home {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 1.5rem;
-  }
-
-  @media (max-width: 640px) {
+    .articles-grid,
     .videos-grid-home {
       grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .clinic-booking {
+      padding: 28px 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-primary,
+    .cta-island-primary,
+    .cta-line,
+    .credentials-chevron,
+    .hairline-arrow,
+    .island-portal-arrow,
+    .editorial-article-card,
+    .editorial-article-img,
+    .editorial-article-title,
+    .section-text-link,
+    .island-text-link,
+    .inline-link {
+      transition: none;
+    }
+
+    .cta-primary:hover,
+    .cta-island-primary:hover,
+    .cta-line:hover,
+    .hairline-link:hover .hairline-arrow,
+    .island-portal-link:hover .island-portal-arrow,
+    .editorial-article-card:hover,
+    .editorial-article-card:hover .editorial-article-img {
+      transform: none;
     }
   }
 </style>
