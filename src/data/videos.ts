@@ -78,6 +78,19 @@ export function getVideoSectionType(category: string): 'medical' | 'book' {
 
 export const videos: VideoItem[] = [
   {
+    id: 'gqtlnD-2mio',
+    title: '2027 糖尿病指引大洗牌！Metformin 退出第一線，最新護心護腎用藥一次看｜黃冠智醫師',
+    description: '過去幾十年來，二甲雙胍（Metformin）一直是第 2 型糖尿病的第一線預設用藥。但美國糖尿病學會（ADA）最新發布的《2027 年糖尿病照護標準》迎來重大調整：二甲雙胍原則上改列第三線，第一線優先建議 SGLT2 抑制劑或 GLP-1 受體促效劑，提早保護心臟與腎臟健康！',
+    category: '糖尿病',
+    duration: '0:33',
+    url: 'https://www.youtube.com/watch?v=gqtlnD-2mio',
+    featured: true,
+    order: 1,
+    thumbnail: '/images/【2027 ADA】 Metformin已退出第一線.webp',
+    articleSlug: '2027-ada-metformin已退出第一線',
+    articleTitle: '【2027 ADA】 Metformin已退出第一線',
+  },
+  {
     id: 'EW7Cow5kqmo',
     title: '一次看懂《別把你的錢留到死》四大核心思維模型！別帶著遺憾與存款離開！｜Ep 10',
     description: '如何把《別把你的錢留到死》的九大法則真正落地到自己的人生規劃中？比爾·柏金斯（Bill Perkins）將微觀經濟學與心理學結合，提煉出這套會徹底顛覆你的「四大核心思維模型」，幫你算清楚人生體驗的真實報酬率，不再帶著遺憾與過多存款離開！',
