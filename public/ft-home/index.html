@@ -777,11 +777,6 @@
       font-weight: 700;
     }
 
-    .schedule-table-container .holiday-sub {
-      display: block;
-      font-weight: 500;
-    }
-
     .schedule-table-container .footer-row td {
       border-bottom: 0;
       background-color: var(--bg-subtle);
@@ -2779,10 +2774,16 @@
         html += '<tr><td class="room-col">' + ['一診','二診','三診'][r] + '</td>';
         for (var c = 1; c <= 6; c++) {
           var isHolidayM = colHolidayInfo[c] && colHolidayInfo[c].morning;
-          var val = isHolidayM ? '休診' : (data[r] ? (data[r][c] || '') : '');
+          if (isHolidayM) {
+            if (r === 0) {
+              html += '<td rowspan="3" class="closed holiday-closed' + (c === todayCol ? ' today-cell' : '') + '">連假休診</td>';
+            }
+            continue;
+          }
+          var val = data[r] ? (data[r][c] || '') : '';
           var isClosed = (val === '休診');
-          var cls = (isHolidayM ? 'closed holiday-closed' : (isClosed ? 'closed' : 'doctor-cell')) + (c === todayCol ? ' today-cell' : '');
-          html += '<td class="' + cls + '">' + (isHolidayM ? '特別休診<span class="holiday-sub">連假</span>' : escapeHtml(val)) + '</td>';
+          var cls = (isClosed ? 'closed' : 'doctor-cell') + (c === todayCol ? ' today-cell' : '');
+          html += '<td class="' + cls + '">' + escapeHtml(val) + '</td>';
         }
         if (r === 0) {
           html += '<td rowspan="3" class="closed' + (todayCol === 7 ? ' today-cell' : '') + '">休診</td>';
@@ -2796,10 +2797,16 @@
         html += '<tr><td class="room-col">' + ['一診','二診','三診'][r2 - 3] + '</td>';
         for (var c2 = 1; c2 <= 5; c2++) {
           var isHolidayA = colHolidayInfo[c2] && colHolidayInfo[c2].afternoon;
-          var val2 = isHolidayA ? '休診' : (data[r2] ? (data[r2][c2] || '') : '');
+          if (isHolidayA) {
+            if (r2 === 3) {
+              html += '<td rowspan="3" class="closed holiday-closed' + (c2 === todayCol ? ' today-cell' : '') + '">連假休診</td>';
+            }
+            continue;
+          }
+          var val2 = data[r2] ? (data[r2][c2] || '') : '';
           var isClosed2 = (val2 === '休診');
-          var cls2 = (isHolidayA ? 'closed holiday-closed' : (isClosed2 ? 'closed' : 'doctor-cell')) + (c2 === todayCol ? ' today-cell' : '');
-          html += '<td class="' + cls2 + '">' + (isHolidayA ? '特別休診<span class="holiday-sub">連假</span>' : escapeHtml(val2)) + '</td>';
+          var cls2 = (isClosed2 ? 'closed' : 'doctor-cell') + (c2 === todayCol ? ' today-cell' : '');
+          html += '<td class="' + cls2 + '">' + escapeHtml(val2) + '</td>';
         }
         if (r2 === 3) {
           html += '<td rowspan="3" class="closed' + (todayCol === 6 ? ' today-cell' : '') + '">休診</td>';
@@ -2814,10 +2821,16 @@
         html += '<tr><td class="room-col">' + ['一診','二診','三診'][r3 - 6] + '</td>';
         for (var c3 = 1; c3 <= 5; c3++) {
           var isHolidayE = colHolidayInfo[c3] && colHolidayInfo[c3].evening;
-          var val3 = isHolidayE ? '休診' : (data[r3] ? (data[r3][c3] || '') : '');
+          if (isHolidayE) {
+            if (r3 === 6) {
+              html += '<td rowspan="3" class="closed holiday-closed' + (c3 === todayCol ? ' today-cell' : '') + '">連假休診</td>';
+            }
+            continue;
+          }
+          var val3 = data[r3] ? (data[r3][c3] || '') : '';
           var isClosed3 = (val3 === '休診');
-          var cls3 = (isHolidayE ? 'closed holiday-closed' : (isClosed3 ? 'closed' : 'doctor-cell')) + (c3 === todayCol ? ' today-cell' : '');
-          html += '<td class="' + cls3 + '">' + (isHolidayE ? '特別休診<span class="holiday-sub">連假</span>' : escapeHtml(val3)) + '</td>';
+          var cls3 = (isClosed3 ? 'closed' : 'doctor-cell') + (c3 === todayCol ? ' today-cell' : '');
+          html += '<td class="' + cls3 + '">' + escapeHtml(val3) + '</td>';
         }
         if (r3 === 6) {
           html += '<td rowspan="3" class="closed' + (todayCol === 6 ? ' today-cell' : '') + '">休診</td>';
