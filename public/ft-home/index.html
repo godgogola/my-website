@@ -1,0 +1,3263 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <meta name="robots" content="noindex, nofollow">
+  <title>豐田診所 | 豐田仁愛診所 - 官方網站</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================================================
+       Design Tokens: Calm Architectural Healthcare System
+       ================================================================ */
+    :root {
+      --bg-page: #FAFBF9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFF4F1;
+      --bg-deep: #183D34;
+
+      --primary: #1F4E42;
+      --primary-hover: #163A31;
+
+      --text-primary: #182420;
+      --text-secondary: #4B5D56;
+      --text-on-deep: #FAFBF9;
+      --text-on-deep-muted: rgba(250, 251, 249, 0.78);
+
+      --border-subtle: rgba(24, 36, 32, 0.10);
+      --border-strong: rgba(31, 78, 66, 0.24);
+
+      /* Semantic status colors only */
+      --semantic-open: #067647;
+      --semantic-open-bg: #ECFDF3;
+      --semantic-warn: #B54708;
+      --semantic-warn-bg: #FFFAEB;
+      --semantic-alert: #B42318;
+      --semantic-alert-bg: #FEF3F2;
+      --semantic-closed: #4B5D56;
+      --semantic-closed-bg: #F2F4F3;
+
+      /* Official LINE brand action */
+      --line-green: #06C755;
+      --line-green-hover: #05B34B;
+
+      /* Typography: Strict 3-size body discipline + dense table compact step */
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --text-heading: clamp(1.375rem, 2.2vw, 1.875rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --text-table: 0.875rem;
+
+      /* Spacing & layout */
+      --container-max: 1200px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ================================================================
+       Layout Container & Alternating Full-Width Bands
+       ================================================================ */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 32px;
+      }
+    }
+
+    .band {
+      width: 100%;
+      padding: 48px 0;
+    }
+
+    @media (min-width: 768px) {
+      .band {
+        padding: 72px 0;
+      }
+    }
+
+    .band-page {
+      background-color: var(--bg-page);
+    }
+
+    .band-subtle {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .band-masthead {
+      padding: 36px 0 56px;
+    }
+
+    @media (min-width: 768px) {
+      .band-masthead {
+        padding: 48px 0 72px;
+      }
+    }
+
+    h2.section-heading {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-header-standalone {
+      margin-bottom: 28px;
+    }
+
+    /* ================================================================
+       Section 1: Masthead & Live Clinic Schedule Workspace
+       ================================================================ */
+    .masthead-intro {
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .masthead-title {
+      font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+
+    .masthead-title span {
+      display: inline-block;
+    }
+
+    .masthead-desc {
+      font-size: var(--text-body);
+      color: var(--text-secondary);
+      max-width: 65ch;
+      margin-bottom: 16px;
+    }
+
+    .checkin-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 20px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    .checkin-strip-label {
+      font-weight: 700;
+      color: var(--semantic-alert);
+    }
+
+    .checkin-strip-times {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Connected Segmented Tablist */
+    .clinic-tabs-wrap {
+      margin-bottom: 28px;
+    }
+
+    .clinic-tablist {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .clinic-tablist {
+        flex-direction: row;
+      }
+    }
+
+    .clinic-tab {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 14px 18px;
+      border: 0;
+      background-color: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .clinic-tab + .clinic-tab {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 640px) {
+      .clinic-tab + .clinic-tab {
+        border-top: 0;
+        border-left: 1px solid var(--border-subtle);
+      }
+      .clinic-tab-more {
+        flex: 0.72;
+      }
+    }
+
+    .clinic-tab:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .clinic-tab.active {
+      background-color: var(--primary);
+      color: var(--text-on-deep);
+    }
+
+    .clinic-tab-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .clinic-tab-name {
+      font-size: var(--text-body);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .clinic-tab-sub {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .clinic-tab.active .clinic-tab-sub {
+      color: var(--text-on-deep-muted);
+    }
+
+    .tab-status-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-color: currentColor;
+    }
+
+    .status-open { color: var(--semantic-open); }
+    .status-break { color: var(--semantic-warn); }
+    .status-holiday { color: var(--semantic-alert); }
+    .status-closed { color: var(--semantic-closed); }
+
+    .clinic-tab.active .tab-status-text.status-open { color: #A6F4C5; }
+    .clinic-tab.active .tab-status-text.status-break { color: #FEDF89; }
+    .clinic-tab.active .tab-status-text.status-holiday { color: #FECDCA; }
+    .clinic-tab.active .tab-status-text.status-closed { color: rgba(250, 251, 249, 0.8); }
+
+    /* Active Schedule Alert Banner */
+    .schedule-alert-banner {
+      background-color: var(--semantic-warn-bg);
+      border-left: 3px solid var(--semantic-warn);
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .alert-banner-item + .alert-banner-item {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(181, 71, 8, 0.18);
+    }
+
+    .alert-banner-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+      margin-bottom: 4px;
+    }
+
+    .alert-banner-label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--semantic-warn);
+    }
+
+    .alert-banner-title {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .alert-banner-date {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      margin-left: auto;
+    }
+
+    .alert-banner-body {
+      font-size: var(--text-body);
+      color: var(--text-primary);
+      max-width: 65ch;
+    }
+
+    /* Tab Panels */
+    .clinic-panel {
+      display: none;
+    }
+
+    .clinic-panel.active {
+      display: block;
+    }
+
+    /* Selected Clinic Overview Split */
+    .clinic-overview {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .clinic-overview {
+        grid-template-columns: 380px 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .clinic-overview {
+        grid-template-columns: 440px 1fr;
+        gap: 48px;
+      }
+    }
+
+    /* 3-Layer 2.5D Depth Parallax Stage */
+    .parallax-stage {
+      --px: 0;
+      --py: 0;
+      --rx: 0deg;
+      --ry: 0deg;
+      position: relative;
+      aspect-ratio: 3 / 2;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-subtle);
+      transform-style: preserve-3d;
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: box-shadow 220ms var(--ease-out);
+      box-shadow: 0 12px 28px rgba(24, 36, 32, 0.10);
+      will-change: transform;
+      cursor: default;
+    }
+
+    .parallax-stage:hover {
+      box-shadow: 0 18px 36px rgba(24, 36, 32, 0.16);
+    }
+
+    .parallax-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .parallax-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .parallax-layer-bg {
+      z-index: 1;
+      transform: scale(1.07) translate3d(calc(var(--px) * -7px), calc(var(--py) * -5px), 0);
+    }
+
+    .parallax-layer-mid {
+      z-index: 2;
+      background:
+        radial-gradient(ellipse 68% 54% at calc(52% + var(--px) * 14%) calc(22% + var(--py) * 8%), rgba(255, 248, 224, 0.24) 0%, rgba(255, 248, 224, 0) 68%),
+        linear-gradient(180deg, rgba(255, 252, 240, 0.05) 0%, rgba(24, 61, 52, 0.08) 100%);
+      mix-blend-mode: soft-light;
+      transform: scale(1.08) translate3d(calc(var(--px) * 4px), calc(var(--py) * 3px), 0);
+    }
+
+    .parallax-layer-fg {
+      z-index: 3;
+      transform: scale(1.06) translate3d(calc(var(--px) * 10px), calc(var(--py) * 6px), 0);
+      filter: drop-shadow(0 -6px 14px rgba(18, 36, 30, 0.24));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .parallax-stage,
+      .parallax-layer-bg,
+      .parallax-layer-mid,
+      .parallax-layer-fg {
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    .clinic-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .clinic-info-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .clinic-info-title {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .live-status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    .clinic-contact-list {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .clinic-contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: var(--text-body);
+      transition: color 180ms var(--ease-out);
+    }
+
+    .clinic-contact-row:hover {
+      color: var(--primary);
+    }
+
+    .clinic-contact-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .clinic-contact-left svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--primary);
+      fill: none;
+      stroke-width: 1.9;
+      flex-shrink: 0;
+    }
+
+    .clinic-contact-action {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .clinic-cta-row {
+      padding-top: 4px;
+    }
+
+    .btn-line-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--line-green);
+      color: #FFFFFF;
+      font-size: var(--text-body);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: var(--radius-sm);
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .btn-line-primary {
+        width: auto;
+      }
+    }
+
+    .btn-line-primary:hover {
+      background-color: var(--line-green-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-line-primary svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Full-Width Live Schedule Table */
+    .schedule-block {
+      padding-top: 28px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .schedule-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 14px;
+    }
+
+    .schedule-heading {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .schedule-caption {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    .schedule-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+    }
+
+    .schedule-table-container {
+      width: 100%;
+      min-width: 720px;
+    }
+
+    @media (min-width: 900px) {
+      .schedule-table-container {
+        min-width: 0;
+      }
+    }
+
+    .schedule-table-container .clinic-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .schedule-table-container .clinic-table th,
+    .schedule-table-container .clinic-table td {
+      border-bottom: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      text-align: center;
+      vertical-align: middle;
+      padding: 8px 4px;
+      font-size: 0.8125rem;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 768px) {
+      .schedule-table-container .clinic-table th,
+      .schedule-table-container .clinic-table td {
+        padding: 10px 6px;
+        font-size: var(--text-table);
+      }
+    }
+
+    .schedule-table-container .clinic-table th:last-child,
+    .schedule-table-container .clinic-table td:last-child {
+      border-right: 0;
+    }
+
+    .schedule-table-container .clinic-table thead th {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-strong);
+      padding: 12px 4px;
+    }
+
+    .schedule-table-container .th-date {
+      display: block;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .schedule-table-container .clinic-table thead th.today-th {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-bottom-color: var(--primary);
+    }
+
+    .schedule-table-container .clinic-table thead th.today-th .th-date {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .schedule-table-container .today-label {
+      display: block;
+      font-weight: 700;
+      margin-top: 2px;
+      color: #A6F4C5;
+    }
+
+    .schedule-table-container .room-col {
+      width: 64px;
+      background-color: var(--bg-page);
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .schedule-table-container .clinic-table td.time-slot {
+      background-color: #F4F7F5;
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 14px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .schedule-table-container .time-slot-sticky {
+      position: sticky;
+      left: 14px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .schedule-table-container .slot-note {
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-left: 10px;
+    }
+
+    .schedule-table-container .doctor-cell {
+      font-weight: 600;
+      background-color: var(--bg-surface);
+    }
+
+    .schedule-table-container td.today-cell {
+      background-color: var(--semantic-open-bg);
+      font-weight: 700;
+    }
+
+    .schedule-table-container td.closed {
+      color: var(--text-secondary);
+      background-color: #F8FAF8;
+      font-weight: 500;
+    }
+
+    .schedule-table-container td.holiday-closed {
+      color: var(--semantic-alert);
+      background-color: var(--semantic-alert-bg);
+      font-weight: 700;
+    }
+
+    .schedule-table-container td.closed.today-cell {
+      background-color: var(--semantic-alert-bg);
+      color: var(--semantic-alert);
+      font-weight: 700;
+    }
+
+    .schedule-table-container .holiday-sub {
+      display: block;
+      font-weight: 500;
+    }
+
+    .schedule-table-container .footer-row td {
+      border-bottom: 0;
+      background-color: var(--bg-subtle);
+      text-align: right;
+      padding: 8px 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .schedule-table-container .logo-img {
+      width: 24px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .schedule-footnote {
+      margin-top: 12px;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    .schedule-footnote strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .loading-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+    }
+
+    .loading-state a {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .spinner {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--border-strong);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Other Clinics Directory */
+    .other-clinics-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 768px) {
+      .other-clinics-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 0 48px;
+      }
+    }
+
+    .other-clinic-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: color 180ms var(--ease-out);
+    }
+
+    .other-clinic-link:hover {
+      color: var(--primary);
+    }
+
+    .other-clinic-link h3 {
+      font-size: var(--text-body);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .other-clinic-link p {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    .other-clinic-link svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--primary);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .other-clinic-link:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* ================================================================
+       Section 2: Latest News Editorial Rail
+       ================================================================ */
+    .carousel-controls {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .carousel-controls {
+        display: flex;
+      }
+    }
+
+    .carousel-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+
+    .carousel-arrow:hover {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .carousel-arrow.is-disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .carousel-arrow svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .news-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      gap: 20px;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+      cursor: grab;
+    }
+
+    .news-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .news-grid.grabbing {
+      cursor: grabbing;
+      scroll-behavior: auto;
+    }
+
+    .news-card {
+      flex: 0 0 85%;
+      max-width: 380px;
+      scroll-snap-align: start;
+      background-color: var(--bg-surface);
+      border-top: 3px solid var(--primary);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      border-left: 1px solid var(--border-subtle);
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    @media (min-width: 768px) {
+      .news-card {
+        flex: 0 0 360px;
+      }
+    }
+
+    .news-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: var(--text-sm);
+      margin-bottom: 12px;
+    }
+
+    .news-category {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .news-category-alert {
+      color: var(--semantic-alert);
+    }
+
+    .news-date {
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .news-doctor {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .news-doctor-photo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: var(--bg-subtle);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .news-doctor-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .news-doctor-meta {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    .news-clinic-line {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .news-title {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .news-content {
+      font-size: var(--text-body);
+      color: var(--text-secondary);
+      line-height: 1.65;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .news-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      align-self: flex-start;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .news-link:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    .news-link svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 0;
+      padding: 0;
+      background-color: rgba(24, 36, 32, 0.22);
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .carousel-dot.active {
+      background-color: var(--primary);
+      transform: scale(1.25);
+    }
+
+    /* ================================================================
+       Section 3: Doctor Team Asymmetric Editorial Split
+       ================================================================ */
+    .doctor-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .doctor-split {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 48px;
+      }
+    }
+
+    .doctor-split-media {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-subtle);
+    }
+
+    .doctor-split-media img {
+      width: 100%;
+      height: auto;
+      transition: transform 240ms var(--ease-out);
+    }
+
+    .doctor-split-media:hover img {
+      transform: scale(1.02);
+    }
+
+    .doctor-split-body h2 {
+      margin-bottom: 12px;
+    }
+
+    .doctor-split-body h3 {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .doctor-split-body p {
+      font-size: var(--text-body);
+      color: var(--text-secondary);
+      max-width: 65ch;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-size: var(--text-body);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .btn-primary:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* ================================================================
+       Section 4: Clinic Services Interactive Gallery / Accordion
+       ================================================================ */
+    .services-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .service-panel {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      cursor: pointer;
+    }
+
+    .service-mobile-trigger {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border: 0;
+      background-color: rgba(24, 61, 52, 0.94);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: var(--text-body);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .service-panel.is-active .service-mobile-trigger {
+      background-color: var(--primary);
+    }
+
+    .service-mobile-arrow {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .service-panel.is-active .service-mobile-arrow {
+      transform: rotate(180deg);
+    }
+
+    .service-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      transition: transform 260ms var(--ease-out), opacity 220ms var(--ease-out);
+    }
+
+    .service-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(16, 40, 34, 0.25) 0%, rgba(16, 40, 34, 0.78) 55%, rgba(12, 30, 26, 0.96) 100%);
+      pointer-events: none;
+    }
+
+    .service-collapsed-label {
+      display: none;
+    }
+
+    .service-body {
+      position: relative;
+      z-index: 3;
+      padding: 20px;
+      color: #FFFFFF;
+      display: none;
+    }
+
+    .service-panel.is-active .service-body {
+      display: block;
+    }
+
+    .service-title {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: var(--text-body);
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 60ch;
+      margin-bottom: 12px;
+    }
+
+    .service-highlights {
+      font-size: var(--text-sm);
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .service-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #FFFFFF;
+      color: var(--bg-deep);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .service-cta:hover {
+      background-color: var(--bg-subtle);
+      transform: translateY(-1px);
+    }
+
+    .service-cta svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Public health check sub-items using clean hairline rows */
+    .gov-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+      margin-top: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .gov-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 0 24px;
+      }
+    }
+
+    .gov-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: opacity 180ms var(--ease-out);
+    }
+
+    .gov-item:hover {
+      opacity: 0.82;
+    }
+
+    .gov-item strong {
+      display: block;
+      font-size: var(--text-body);
+      font-weight: 700;
+    }
+
+    .gov-item span {
+      font-size: var(--text-sm);
+      color: rgba(255, 255, 255, 0.80);
+    }
+
+    .gov-item-arrow {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Desktop horizontal expand gallery */
+    @media (min-width: 900px) {
+      .services-gallery {
+        flex-direction: row;
+        height: 480px;
+        gap: 12px;
+      }
+
+      .service-panel {
+        flex: 1;
+        min-width: 72px;
+        height: 100%;
+        transition: flex 240ms var(--ease-out);
+      }
+
+      .service-mobile-trigger {
+        display: none;
+      }
+
+      .service-collapsed-label {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 28px 8px;
+        writing-mode: vertical-rl;
+        letter-spacing: 0.28em;
+        font-size: var(--text-body);
+        font-weight: 700;
+        color: #FFFFFF;
+        pointer-events: none;
+        opacity: 1;
+        transition: opacity 180ms var(--ease-out);
+      }
+
+      .service-body {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 36px 32px;
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+      }
+
+      .service-panel.is-active {
+        flex: 4.8;
+      }
+
+      .service-scrim {
+        transition: background 200ms var(--ease-out), opacity 200ms var(--ease-out);
+      }
+
+      .service-panel:not(.is-active) .service-scrim {
+        background: rgba(18, 46, 39, 0.78);
+      }
+
+      .service-panel.is-active .service-scrim {
+        background: linear-gradient(180deg, rgba(16, 40, 34, 0.25) 0%, rgba(16, 40, 34, 0.78) 55%, rgba(12, 30, 26, 0.96) 100%);
+      }
+
+      .service-panel:not(.is-active) .service-bg {
+        filter: blur(1px);
+      }
+
+      .service-panel.is-active .service-bg {
+        transform: scale(1.03);
+        filter: none;
+      }
+
+      .service-panel.is-active .service-collapsed-label {
+        opacity: 0;
+      }
+
+      .service-panel.is-active .service-body {
+        opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .service-panel:hover {
+          flex: 4.8;
+        }
+        .service-panel:hover .service-scrim {
+          background: linear-gradient(180deg, rgba(16, 40, 34, 0.25) 0%, rgba(16, 40, 34, 0.78) 55%, rgba(12, 30, 26, 0.96) 100%);
+        }
+        .service-panel:hover .service-bg {
+          transform: scale(1.03);
+          filter: none;
+        }
+        .service-panel:hover .service-collapsed-label {
+          opacity: 0;
+        }
+        .service-panel:hover .service-body {
+          opacity: 1;
+          pointer-events: auto;
+          visibility: visible;
+          transform: translateY(0);
+        }
+      }
+    }
+
+    .services-footer-link {
+      margin-top: 24px;
+    }
+
+    .text-link-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .text-link-arrow:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    .text-link-arrow svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ================================================================
+       Section 5: Self-Pay Health Check Packages Grid
+       ================================================================ */
+    .packages-grid {
+      display: flex;
+      overflow-x: auto;
+      gap: 16px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 6px;
+    }
+
+    .packages-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .packages-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        overflow-x: visible;
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .packages-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .package-card {
+      flex: 0 0 84vw;
+      max-width: 360px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    @media (min-width: 640px) {
+      .package-card {
+        max-width: none;
+      }
+    }
+
+    .package-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .package-card.is-featured {
+      background-color: var(--bg-deep);
+      border-color: var(--bg-deep);
+      color: var(--text-on-deep);
+    }
+
+    .package-head {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .package-card.is-featured .package-head {
+      border-bottom-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .package-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .package-head h3 {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .package-card.is-featured .package-head h3 {
+      color: #FFFFFF;
+    }
+
+    .package-rec-note {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: #FEDF89;
+      white-space: nowrap;
+    }
+
+    .package-price {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .package-card.is-featured .package-price {
+      color: #FFFFFF;
+    }
+
+    .package-list {
+      list-style: none;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .package-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 8px;
+      font-size: var(--text-body);
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .package-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--primary);
+    }
+
+    .package-card.is-featured .package-list li {
+      color: var(--text-on-deep);
+    }
+
+    .package-card.is-featured .package-list li::before {
+      background-color: #A6F4C5;
+    }
+
+    .gov-options {
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .gov-option {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: var(--text-body);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .gov-option:last-child {
+      border-bottom: 0;
+    }
+
+    .gov-option strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .package-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      margin-top: auto;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .package-link:hover {
+      color: var(--primary-hover);
+    }
+
+    .package-card.is-featured .package-link {
+      border-top-color: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+
+    .package-card.is-featured .package-link:hover {
+      color: #A6F4C5;
+    }
+
+    .package-link svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .package-link:hover svg {
+      transform: translateX(3px);
+    }
+
+    .packages-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .packages-dots {
+        display: none;
+      }
+    }
+
+    /* ================================================================
+       Footer & Back to Top Button
+       ================================================================ */
+    .site-footer {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-subtle);
+      padding: 40px 0 48px;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.2fr 1fr 1fr 0.8fr;
+        gap: 32px;
+      }
+    }
+
+    .footer-brand {
+      font-size: var(--text-body);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .footer-heading {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .back-to-top-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .back-to-top-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top-btn:hover {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .back-to-top-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+
+    <!-- ================================================================
+         Section 1: Masthead & Live Clinic Schedule Workspace
+         ================================================================ -->
+    <section class="band-masthead band-page" id="section-schedule">
+      <div class="container">
+        <div class="masthead-intro">
+          <h1 class="masthead-title">豐田診所</h1>
+          <p class="masthead-desc">本網站介紹「豐田診所」及「豐田仁愛診所」，提供健保門診、無痛腸胃鏡、減重規劃等專業醫療服務。請選擇下方院區預約及諮詢。</p>
+          <div class="checkin-strip tabular">
+            <span class="checkin-strip-label">各門診最後報到時間</span>
+            <span class="checkin-strip-times">早診 11:45</span>
+            <span class="checkin-strip-times">午診 17:15</span>
+            <span class="checkin-strip-times">晚診 20:15</span>
+          </div>
+        </div>
+
+        <!-- Connected Segmented Tablist -->
+        <div class="clinic-tabs-wrap">
+          <div class="clinic-tablist" role="tablist" aria-label="選擇院區">
+            <button type="button" class="clinic-tab active" id="btn-tab-south" role="tab" aria-selected="true" aria-controls="tab-south" onclick="switchClinicTab('tab-south', this)">
+              <div class="clinic-tab-row">
+                <span class="clinic-tab-name">豐田診所</span>
+                <span class="tab-status-text status-closed" id="mini-status-toyota"><span class="status-dot"></span><span>載入中</span></span>
+              </div>
+              <span class="clinic-tab-sub">台中市南區建成路1848號</span>
+            </button>
+
+            <button type="button" class="clinic-tab" id="btn-tab-renai" role="tab" aria-selected="false" aria-controls="tab-renai" onclick="switchClinicTab('tab-renai', this)">
+              <div class="clinic-tab-row">
+                <span class="clinic-tab-name">豐田仁愛診所</span>
+                <span class="tab-status-text status-closed" id="mini-status-renai"><span class="status-dot"></span><span>載入中</span></span>
+              </div>
+              <span class="clinic-tab-sub">台中市大里區東榮路537號</span>
+            </button>
+
+            <button type="button" class="clinic-tab clinic-tab-more" id="btn-tab-others" role="tab" aria-selected="false" aria-controls="tab-others" onclick="switchClinicTab('tab-others', this)">
+              <div class="clinic-tab-row">
+                <span class="clinic-tab-name">體系其他診所</span>
+              </div>
+              <span class="clinic-tab-sub">精誠 / 萊賦美學</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Schedule Alert Banner (populated from GAS news data) -->
+        <div id="scheduleAlertBanner" class="schedule-alert-banner" style="display: none;" role="status"></div>
+
+        <!-- Panel 1: 豐田診所 -->
+        <div id="tab-south" class="clinic-panel active" role="tabpanel" aria-labelledby="btn-tab-south">
+          <div class="clinic-overview">
+            <div class="parallax-stage" data-parallax role="img" aria-label="台中南區豐田診所櫃檯多層次實景">
+              <div class="parallax-layer parallax-layer-bg">
+                <img src="assets/toyota-bg-layer.png" alt="">
+              </div>
+              <div class="parallax-layer parallax-layer-mid" aria-hidden="true"></div>
+              <div class="parallax-layer parallax-layer-fg">
+                <img src="assets/toyota-fg.png" alt="">
+              </div>
+            </div>
+
+            <div class="clinic-info">
+              <div class="clinic-info-head">
+                <h3 class="clinic-info-title">豐田診所</h3>
+                <div class="live-status-line status-closed" id="live-pill-toyota">
+                  <span class="status-dot"></span>
+                  <span>看診狀態載入中</span>
+                </div>
+              </div>
+
+              <div class="clinic-contact-list">
+                <a href="https://maps.google.com/?q=台中市南區建成路1848號" target="_blank" rel="noopener noreferrer" class="clinic-contact-row">
+                  <span class="clinic-contact-left">
+                    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>台中市南區建成路1848號</span>
+                  </span>
+                  <span class="clinic-contact-action">地圖導航</span>
+                </a>
+
+                <a href="tel:0422850066" class="clinic-contact-row tabular">
+                  <span class="clinic-contact-left">
+                    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span>(04) 2285-0066</span>
+                  </span>
+                  <span class="clinic-contact-action">撥打電話</span>
+                </a>
+              </div>
+
+              <div class="clinic-cta-row">
+                <a href="https://lin.ee/u3yRD2d" target="_blank" rel="noopener noreferrer" class="btn-line-primary" aria-label="加入豐田診所 LINE 掛號及諮詢">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.93 3.55 7.22 8.33 7.87.32.07.76.21.87.49.1.25.06.64.03.89l-.14.84c-.04.25-.2.98.86.53 1.06-.44 5.72-3.37 7.81-5.77C21.21 14.2 22 12.68 22 11c0-4.42-4.48-8-10-8zm-3.6 10.4H6.5a.5.5 0 0 1-.5-.5V9.1a.5.5 0 0 1 1 0v3.3h1.4a.5.5 0 0 1 0 1zm1.9-.5a.5.5 0 0 1-1 0V9.1a.5.5 0 0 1 1 0v3.8zm4.4 0a.5.5 0 0 1-.9.3l-1.9-2.55v2.25a.5.5 0 0 1-1 0V9.1a.5.5 0 0 1 .9-.3l1.9 2.55V9.1a.5.5 0 0 1 1 0v3.8zm3.3-2.4a.5.5 0 0 1 0 1h-1.4v.9H18a.5.5 0 0 1 0 1h-1.9a.5.5 0 0 1-.5-.5V9.1a.5.5 0 0 1 .5-.5H18a.5.5 0 0 1 0 1h-1.4v.9H18z"/></svg>
+                  <span>加入 LINE 掛號及諮詢</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="schedule-block">
+            <div class="schedule-head">
+              <h3 class="schedule-heading">豐田診所 最新門診時間表</h3>
+              <span class="schedule-caption">系統已自動標記今日門診，小螢幕可左右滑動瀏覽</span>
+            </div>
+            <div class="schedule-scroll">
+              <div id="schedule-toyota" class="schedule-table-container">
+                <div class="loading-state"><div class="spinner"></div>門診表連線中</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: 豐田仁愛診所 -->
+        <div id="tab-renai" class="clinic-panel" role="tabpanel" aria-labelledby="btn-tab-renai">
+          <div class="clinic-overview">
+            <div class="parallax-stage" data-parallax role="img" aria-label="台中大里區豐田仁愛診所櫃檯多層次實景">
+              <div class="parallax-layer parallax-layer-bg">
+                <img src="assets/renai-bg-layer.png" alt="">
+              </div>
+              <div class="parallax-layer parallax-layer-mid" aria-hidden="true"></div>
+              <div class="parallax-layer parallax-layer-fg">
+                <img src="assets/renai-fg.png" alt="">
+              </div>
+            </div>
+
+            <div class="clinic-info">
+              <div class="clinic-info-head">
+                <h3 class="clinic-info-title">豐田仁愛診所</h3>
+                <div class="live-status-line status-closed" id="live-pill-renai">
+                  <span class="status-dot"></span>
+                  <span>看診狀態載入中</span>
+                </div>
+              </div>
+
+              <div class="clinic-contact-list">
+                <a href="https://maps.google.com/?q=台中市大里區東榮路537號" target="_blank" rel="noopener noreferrer" class="clinic-contact-row">
+                  <span class="clinic-contact-left">
+                    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>台中市大里區東榮路537號</span>
+                  </span>
+                  <span class="clinic-contact-action">地圖導航</span>
+                </a>
+
+                <a href="tel:0424060448" class="clinic-contact-row tabular">
+                  <span class="clinic-contact-left">
+                    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span>(04) 2406-0448</span>
+                  </span>
+                  <span class="clinic-contact-action">撥打電話</span>
+                </a>
+              </div>
+
+              <div class="clinic-cta-row">
+                <a href="https://lin.ee/aYe2ZbX" target="_blank" rel="noopener noreferrer" class="btn-line-primary" aria-label="加入豐田仁愛診所 LINE 掛號及諮詢">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.93 3.55 7.22 8.33 7.87.32.07.76.21.87.49.1.25.06.64.03.89l-.14.84c-.04.25-.2.98.86.53 1.06-.44 5.72-3.37 7.81-5.77C21.21 14.2 22 12.68 22 11c0-4.42-4.48-8-10-8zm-3.6 10.4H6.5a.5.5 0 0 1-.5-.5V9.1a.5.5 0 0 1 1 0v3.3h1.4a.5.5 0 0 1 0 1zm1.9-.5a.5.5 0 0 1-1 0V9.1a.5.5 0 0 1 1 0v3.8zm4.4 0a.5.5 0 0 1-.9.3l-1.9-2.55v2.25a.5.5 0 0 1-1 0V9.1a.5.5 0 0 1 .9-.3l1.9 2.55V9.1a.5.5 0 0 1 1 0v3.8zm3.3-2.4a.5.5 0 0 1 0 1h-1.4v.9H18a.5.5 0 0 1 0 1h-1.9a.5.5 0 0 1-.5-.5V9.1a.5.5 0 0 1 .5-.5H18a.5.5 0 0 1 0 1h-1.4v.9H18z"/></svg>
+                  <span>加入 LINE 掛號及諮詢</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="schedule-block">
+            <div class="schedule-head">
+              <h3 class="schedule-heading">豐田仁愛診所 最新門診時間表</h3>
+              <span class="schedule-caption">系統已自動標記今日門診，小螢幕可左右滑動瀏覽</span>
+            </div>
+            <div class="schedule-scroll">
+              <div id="schedule-renai" class="schedule-table-container">
+                <div class="loading-state"><div class="spinner"></div>門診表連線中</div>
+              </div>
+            </div>
+            <p class="schedule-footnote">註：星期六早上腸胃科門診，單週由<strong>莊明哲醫師</strong>看診，雙週由<strong>黃士銘醫師</strong>看診。</p>
+          </div>
+        </div>
+
+        <!-- Panel 3: 體系其他診所 -->
+        <div id="tab-others" class="clinic-panel" role="tabpanel" aria-labelledby="btn-tab-others">
+          <div class="other-clinics-list">
+            <a href="https://fthealthy3.com/" target="_blank" rel="noopener noreferrer" class="other-clinic-link">
+              <div>
+                <h3>豐田之山 / 豐田精誠診所</h3>
+                <p>官方網站連結</p>
+              </div>
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+
+            <a href="https://www.lifehealthy.com.tw/" target="_blank" rel="noopener noreferrer" class="other-clinic-link">
+              <div>
+                <h3>萊賦美學診所</h3>
+                <p>醫學美容專家</p>
+              </div>
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 2: Latest News Editorial Rail
+         ================================================================ -->
+    <section class="band band-subtle" id="section-news">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-heading">最新消息</h2>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-arrow is-disabled" id="arrow-left" aria-label="向左滑動">
+              <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="carousel-arrow is-disabled" id="arrow-right" aria-label="向右滑動">
+              <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="loading" class="loading-state">
+          <div class="spinner"></div>
+          <span>最新消息載入中</span>
+        </div>
+
+        <div id="news-container" class="news-grid" style="display: none;"></div>
+        <div id="swipe-dots" class="carousel-dots"></div>
+
+        <div id="no-news" class="loading-state" style="display: none;">
+          <p>目前沒有最新消息</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 3: Doctor Team Asymmetric Split
+         ================================================================ -->
+    <section class="band band-page" id="section-doctors">
+      <div class="container">
+        <div class="doctor-split">
+          <div class="doctor-split-media">
+            <img src="https://static.wixstatic.com/media/f229cb_bb26b45578e6467692b881f4ff449f10~mv2.jpg"
+                 alt="長庚仁愛醫院專業醫師團隊合影"
+                 loading="lazy">
+          </div>
+
+          <div class="doctor-split-body">
+            <h2 class="section-heading">醫師陣容</h2>
+            <h3>醫學中心診療實力</h3>
+            <p>我們團隊由長庚、仁愛等醫學中心主任級醫師領軍，將豐富的臨床經驗轉化為對每一位病患的細膩照護。</p>
+            <a href="https://www.fthealthy.com/%E9%86%AB%E7%99%82%E5%9C%98%E9%9A%8A" target="_top" rel="noopener noreferrer" class="btn-primary">
+              <span>查看完整醫師介紹</span>
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 4: Clinic Services Interactive Gallery / Accordion
+         ================================================================ -->
+    <section class="band band-subtle" id="section-services">
+      <div class="container">
+        <div class="section-header-standalone">
+          <h2 class="section-heading">門診服務</h2>
+        </div>
+
+        <div class="services-gallery" id="servicesGallery">
+          <!-- 1. 健保業務 -->
+          <article class="service-panel" data-index="0">
+            <button type="button" class="service-mobile-trigger" aria-expanded="false">
+              <span>健保業務</span>
+              <svg class="service-mobile-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <img src="https://static.wixstatic.com/media/f229cb_d27bc83377fa452dabff9856a5ff2f88~mv2.png" alt="健保業務" class="service-bg" loading="lazy">
+            <div class="service-scrim"></div>
+            <div class="service-collapsed-label" aria-hidden="true">健保業務</div>
+            <div class="service-body">
+              <h3 class="service-title">健保業務</h3>
+              <p class="service-desc">全方位成人內科與慢性病照護，提供專業診療、處方箋釋出與定期追蹤。</p>
+              <p class="service-highlights">三高慢性病照護 · 胃食道逆流/潰瘍 · 肝膽疾病/脂肪肝 · 慢性病連續處方箋 · 抽血、X光、超音波</p>
+              <a href="https://www.fthealthy.com/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE" target="_top" rel="noopener noreferrer" class="service-cta">
+                <span>看診項目諮詢</span>
+                <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. 無痛腸胃鏡 (default active) -->
+          <article class="service-panel is-active" data-index="1">
+            <button type="button" class="service-mobile-trigger" aria-expanded="true">
+              <span>無痛腸胃鏡</span>
+              <svg class="service-mobile-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <img src="https://static.wixstatic.com/media/f229cb_d54fbaa8b6e6486d9a91476901cb5bd6~mv2.png" alt="無痛腸胃鏡" class="service-bg" loading="lazy">
+            <div class="service-scrim"></div>
+            <div class="service-collapsed-label" aria-hidden="true">無痛腸胃鏡</div>
+            <div class="service-body">
+              <h3 class="service-title">無痛腸胃鏡</h3>
+              <p class="service-desc">採用高階內視鏡系統與舒眠麻醉，全程監控生理數值。引進 CO2 充氣系統，大幅降低術後腹脹不適，精準且舒適。</p>
+              <p class="service-highlights">日本高階內視鏡 · 安全舒眠麻醉 · 醫療級 CO2 充氣 · 當日息肉切除</p>
+              <a href="https://www.fthealthy.com/%E7%84%A1%E7%97%9B%E8%85%B8%E8%83%83%E9%8F%A1" target="_top" rel="noopener noreferrer" class="service-cta">
+                <span>了解專案細節</span>
+                <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. 勞工健檢 -->
+          <article class="service-panel" data-index="2">
+            <button type="button" class="service-mobile-trigger" aria-expanded="false">
+              <span>勞工健檢</span>
+              <svg class="service-mobile-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <img src="https://static.wixstatic.com/media/f229cb_1787c0e93eb44fdd95166615aed2a959~mv2.png" alt="勞工健檢" class="service-bg" loading="lazy">
+            <div class="service-scrim"></div>
+            <div class="service-collapsed-label" aria-hidden="true">勞工健檢</div>
+            <div class="service-body">
+              <h3 class="service-title">勞工健檢</h3>
+              <p class="service-desc">依據職業安全衛生法規，提供新進與在職勞工完整健檢服務。檢測流程順暢高效，報告產出快速。</p>
+              <p class="service-highlights">新進人員體檢 · 在職定期健檢 · 企業團體受檢 · 快速出具報告</p>
+              <a href="https://www.fthealthy.com/%E5%8B%9E%E5%B7%A5%E5%81%A5%E6%AA%A2" target="_top" rel="noopener noreferrer" class="service-cta">
+                <span>了解專案細節</span>
+                <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. 減重規畫 -->
+          <article class="service-panel" data-index="3">
+            <button type="button" class="service-mobile-trigger" aria-expanded="false">
+              <span>減重規畫</span>
+              <svg class="service-mobile-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <img src="https://static.wixstatic.com/media/f229cb_d8c05498c6604a4486d04d8c9cfafb32~mv2.png" alt="減重規畫" class="service-bg" loading="lazy">
+            <div class="service-scrim"></div>
+            <div class="service-collapsed-label" aria-hidden="true">減重規畫</div>
+            <div class="service-body">
+              <h3 class="service-title">減重規畫</h3>
+              <p class="service-desc">醫師與營養師團隊規劃，分析身體組成。提供客製化飲食建議與藥物輔助，不強迫推銷，協助您健康減脂。</p>
+              <p class="service-highlights">InBody 體組成分析 · 專科醫師門診 · 個人化飲食建議 · 合法安全輔助</p>
+              <a href="https://www.fthealthy.com/%E6%B8%9B%E9%87%8D%E8%A6%8F%E7%95%AB" target="_top" rel="noopener noreferrer" class="service-cta">
+                <span>了解專案細節</span>
+                <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. 公費健檢 -->
+          <article class="service-panel" data-index="4">
+            <button type="button" class="service-mobile-trigger" aria-expanded="false">
+              <span>公費健檢</span>
+              <svg class="service-mobile-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <img src="https://static.wixstatic.com/media/f229cb_6af4f8cb2f8741ef848b9963b31d834f~mv2.png" alt="公費健檢" class="service-bg" loading="lazy">
+            <div class="service-scrim"></div>
+            <div class="service-collapsed-label" aria-hidden="true">公費健檢</div>
+            <div class="service-body">
+              <h3 class="service-title">公費健檢</h3>
+              <p class="service-desc">配合國健署預防保健政策，提供符合資格民眾免費篩檢服務。</p>
+              <div class="gov-list">
+                <a href="https://www.fthealthy.com/post/_%E6%88%90%E4%BA%BA%E5%81%A5%E6%AA%A2" target="_top" rel="noopener noreferrer" class="gov-item">
+                  <div>
+                    <strong>成人健檢</strong>
+                    <span>40歲以上分齡檢測</span>
+                  </div>
+                  <span class="gov-item-arrow">詳情</span>
+                </a>
+                <a href="https://www.fthealthy.com/post/b%E3%80%81c%E8%82%9D%E7%82%8E%E7%AF%A9%E6%AA%A2" target="_top" rel="noopener noreferrer" class="gov-item">
+                  <div>
+                    <strong>B、C型肝炎</strong>
+                    <span>45-79歲 (終身一次)</span>
+                  </div>
+                  <span class="gov-item-arrow">詳情</span>
+                </a>
+                <a href="https://www.fthealthy.com/post/%E4%BA%A4%E5%87%BA%E4%BD%A0%E7%9A%84%E5%A4%A7%E4%BE%BF%E4%BE%86%EF%BC%8C%E5%AE%8C%E6%88%90%E8%83%83%E8%85%B8%E7%9A%84%E7%AF%A9%E6%AA%A2" target="_top" rel="noopener noreferrer" class="gov-item">
+                  <div>
+                    <strong>胃幽門桿菌</strong>
+                    <span>45-74歲 (終身一次)</span>
+                  </div>
+                  <span class="gov-item-arrow">詳情</span>
+                </a>
+                <a href="https://www.fthealthy.com/post/%E4%BA%A4%E5%87%BA%E4%BD%A0%E7%9A%84%E5%A4%A7%E4%BE%BF%E4%BE%86%EF%BC%8C%E5%AE%8C%E6%88%90%E8%83%83%E8%85%B8%E7%9A%84%E7%AF%A9%E6%AA%A2" target="_top" rel="noopener noreferrer" class="gov-item">
+                  <div>
+                    <strong>大腸癌篩檢</strong>
+                    <span>45-74歲 二年一次</span>
+                  </div>
+                  <span class="gov-item-arrow">詳情</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="services-footer-link">
+          <a href="https://www.fthealthy.com/%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE" target="_top" rel="noopener noreferrer" class="text-link-arrow">
+            <span>查看更多服務項目</span>
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         Section 5: Self-Pay Health Check Packages Grid
+         ================================================================ -->
+    <section class="band band-page" id="section-packages">
+      <div class="container">
+        <div class="section-header-standalone">
+          <h2 class="section-heading">自費健檢套餐</h2>
+        </div>
+
+        <div class="packages-grid" id="packagesScrollContainer">
+          <!-- 1. 基礎專案 -->
+          <article class="package-card">
+            <div class="package-head">
+              <div class="package-title-row">
+                <h3>基礎專案</h3>
+              </div>
+              <div class="package-price">NT$ 4,880</div>
+            </div>
+            <ul class="package-list">
+              <li>腹部超音波</li>
+              <li>X光、AI骨質密度</li>
+              <li>心電圖、InBody</li>
+              <li>癌症標記</li>
+              <li>抽血檢查、尿液檢查</li>
+              <li>初步過敏</li>
+            </ul>
+            <a href="https://www.fthealthy.com/news/%E5%9F%BA%E7%A4%8E%E5%B0%88%E6%A1%88%244080" target="_top" rel="noopener noreferrer" class="package-link">
+              <span>完整內容</span>
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </article>
+
+          <!-- 2. 無痛胃腸鏡專案 (Featured deep surface) -->
+          <article class="package-card is-featured">
+            <div class="package-head">
+              <div class="package-title-row">
+                <h3>無痛胃腸鏡專案</h3>
+                <span class="package-rec-note">院長推薦</span>
+              </div>
+              <div class="package-price">NT$ 13,880</div>
+            </div>
+            <ul class="package-list">
+              <li><strong>無痛胃腸鏡</strong></li>
+              <li>X光、AI骨質密度</li>
+              <li>心電圖、InBody</li>
+              <li>癌症標記、幽門桿菌</li>
+              <li>抽血、尿液、初步過敏</li>
+              <li>清腸藥物組</li>
+            </ul>
+            <a href="https://www.fthealthy.com/news/%E7%84%A1%E7%97%9B%E8%85%B8%E8%83%83%E9%8F%A1%E7%84%A6%E9%BB%9E%E5%B0%88%E6%A1%88%2412580" target="_top" rel="noopener noreferrer" class="package-link">
+              <span>完整內容</span>
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </article>
+
+          <!-- 3. 進階超音波專案 -->
+          <article class="package-card">
+            <div class="package-head">
+              <div class="package-title-row">
+                <h3>進階超音波專案</h3>
+              </div>
+              <div class="package-price">NT$ 14,380</div>
+            </div>
+            <ul class="package-list">
+              <li><strong>心臟、頸動脈超音波</strong></li>
+              <li>腹部、甲狀腺超音波</li>
+              <li>X光、AI骨質密度</li>
+              <li>心電圖、InBody</li>
+              <li>癌症標記</li>
+              <li>抽血、尿液、初步過敏</li>
+            </ul>
+            <a href="https://www.fthealthy.com/news/%E9%80%B2%E9%9A%8E%E8%B6%85%E9%9F%B3%E6%B3%A2%E5%B0%88%E6%A1%88%2413080" target="_top" rel="noopener noreferrer" class="package-link">
+              <span>完整內容</span>
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </article>
+
+          <!-- 4. 進階無痛胃腸鏡 -->
+          <article class="package-card">
+            <div class="package-head">
+              <div class="package-title-row">
+                <h3>進階無痛胃腸鏡</h3>
+              </div>
+              <div class="package-price">NT$ 19,280</div>
+            </div>
+            <ul class="package-list">
+              <li><strong>無痛胃腸鏡</strong></li>
+              <li>腹部、甲狀腺超音波</li>
+              <li>X光、AI骨質密度</li>
+              <li>心電圖、InBody</li>
+              <li>眼底檢查、維他命D</li>
+              <li>癌症標記、幽門桿菌</li>
+            </ul>
+            <a href="https://www.fthealthy.com/news/%E9%80%B2%E9%9A%8E%E7%84%A1%E7%97%9B%E8%85%B8%E8%83%83%E9%8F%A1%E5%B0%88%E6%A1%88%2417980" target="_top" rel="noopener noreferrer" class="package-link">
+              <span>完整內容</span>
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </article>
+
+          <!-- 5. 全面進階專案 -->
+          <article class="package-card">
+            <div class="package-head">
+              <div class="package-title-row">
+                <h3>全面進階專案</h3>
+              </div>
+              <div class="package-price">NT$ 26,880</div>
+            </div>
+            <ul class="package-list">
+              <li><strong>無痛胃腸鏡</strong></li>
+              <li>心臟、頸動脈超音波</li>
+              <li>腹部、甲狀腺超音波</li>
+              <li>X光、AI骨質密度</li>
+              <li>癌症標記、幽門桿菌</li>
+              <li>眼底檢查、維他命D</li>
+            </ul>
+            <a href="https://www.fthealthy.com/news/%E5%85%A8%E9%9D%A2%E9%80%B2%E9%9A%8E%E5%B0%88%E6%A1%88%2422880" target="_top" rel="noopener noreferrer" class="package-link">
+              <span>完整內容</span>
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </article>
+
+          <!-- 6. 公務人員方案 -->
+          <article class="package-card">
+            <div class="package-head">
+              <div class="package-title-row">
+                <h3>公務人員 A.B.C</h3>
+              </div>
+              <div class="package-price">NT$ 4,500</div>
+            </div>
+            <div class="gov-options">
+              <div class="gov-option"><strong>A案：</strong>腹部+甲狀腺超音波、X光、心電圖、InBody、癌症標記、過敏原</div>
+              <div class="gov-option"><strong>B案：</strong>胃鏡、腹部超音波、X光、心電圖、InBody、癌症標記、過敏原、抽血尿液</div>
+              <div class="gov-option"><strong>C案：</strong>大腸鏡、腹部超音波、X光、心電圖、InBody、抽血尿液</div>
+            </div>
+            <a href="https://www.fthealthy.com/news/%E5%85%AC%E5%8B%99%E4%BA%BA%E5%93%A1a.b.c%E6%96%B9%E6%A1%88%244500" target="_top" rel="noopener noreferrer" class="package-link">
+              <span>完整內容</span>
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </article>
+        </div>
+
+        <div class="packages-dots" id="packageDotsContainer"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">豐田診所</div>
+        <p>健保門診、無痛腸胃鏡、減重規劃與預防保健。</p>
+      </div>
+      <div class="tabular">
+        <div class="footer-heading">豐田診所</div>
+        <p>台中市南區建成路1848號</p>
+        <p>(04) 2285-0066</p>
+      </div>
+      <div class="tabular">
+        <div class="footer-heading">豐田仁愛診所</div>
+        <p>台中市大里區東榮路537號</p>
+        <p>(04) 2406-0448</p>
+      </div>
+      <div>
+        <div class="footer-heading">快速連結</div>
+        <ul class="footer-links">
+          <li><a href="#section-schedule">門診時間</a></li>
+          <li><a href="#section-news">最新消息</a></li>
+          <li><a href="#section-doctors">醫師陣容</a></li>
+          <li><a href="#section-services">門診服務</a></li>
+          <li><a href="#section-packages">健檢套餐</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="回到頁面頂端">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script>
+  (function() {
+    'use strict';
+
+    // ---------------------------------------------------------------
+    // 1. Live Schedule & Holiday Integration (Google Apps Script)
+    // ---------------------------------------------------------------
+    var SCHEDULE_GAS_URL = 'https://script.google.com/macros/s/AKfycbzXOUrrsDNu9t0kjtPdHoYYMLaSnwET11FHt4QXSbLaLnNl78kIwt7Hwc4lGgQlW11wbw/exec';
+    var NEWS_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxbLUkw1Mcy0c0FYoVSsj3xGPSdnnHHy8VfNfDS7VaoL62VrdzKTQYTBXINZrJYKNCyzw/exec';
+
+    var currentClinicId = 'tab-south';
+    var cachedNewsData = [];
+    var cachedScheduleData = null;
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      var div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function normalizeUrl(url) {
+      if (!url) return '';
+      url = url.trim();
+      if (url && !/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+      }
+      return url;
+    }
+
+    window.switchClinicTab = function(id, btn) {
+      currentClinicId = id;
+      document.querySelectorAll('.clinic-panel').forEach(function(el) {
+        el.classList.remove('active');
+      });
+      document.querySelectorAll('.clinic-tab').forEach(function(b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+
+      var target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+      }
+
+      updateClinicAlertAndLiveStatus();
+      notifyParentHeight();
+    };
+
+    function parseDateSafe(dateStr, isEnd) {
+      if (!dateStr) return null;
+      if (dateStr instanceof Date) return dateStr;
+      var cleanStr = String(dateStr).trim();
+      var parts = cleanStr.split(/[/\-]/);
+      if (parts.length === 3) {
+        var y = parseInt(parts[0], 10);
+        var m = parseInt(parts[1], 10) - 1;
+        var d = parseInt(parts[2], 10);
+        return new Date(y, m, d, isEnd ? 23 : 0, isEnd ? 59 : 0, isEnd ? 59 : 0);
+      }
+      var dt = new Date(dateStr);
+      return isNaN(dt.getTime()) ? null : dt;
+    }
+
+    function getWeekDates(now) {
+      if (!now) now = new Date();
+      var day = now.getDay();
+      var diffToMon = (day === 0 ? -6 : 1 - day);
+      var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon);
+      var dates = [];
+      for (var i = 0; i < 7; i++) {
+        dates.push(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i));
+      }
+      return dates;
+    }
+
+    function parseHolidayNotices(clinicName, newsList, now) {
+      if (!newsList || !newsList.length) return [];
+      if (!now) now = new Date();
+      var currentYear = now.getFullYear();
+      var rules = [];
+
+      newsList.forEach(function(item) {
+        if (item.category !== '門診異動') return;
+        if (item.clinic && item.clinic !== '不選' && item.clinic !== '') {
+          if (item.clinic !== clinicName && clinicName.indexOf(item.clinic) === -1 && item.clinic.indexOf(clinicName) === -1) {
+            return;
+          }
+        }
+
+        var text = ((item.title || '') + ' ' + (item.content || '')).trim();
+        var isAllDay = /全[日天]休診|全[日天]停診|停班停課/.test(text);
+        var isMorning = isAllDay || (/早.*休診|早.*停診|上午.*休診/.test(text) && !/早.*正常|上午.*正常/.test(text));
+        var isAfternoon = isAllDay || /午.*休診|午.*停診|下午.*休診|午晚休診/.test(text);
+        var isEvening = isAllDay || /晚.*休診|夜.*休診|晚.*停診|夜.*停診|午晚休診/.test(text);
+
+        var matchedDates = [];
+
+        var rangeRegex = /(\d{1,2})[/\-月](\d{1,2})(?:日|號)?\s*[\~至\-–—]\s*(?:(\d{1,2})[/\-月])?(\d{1,2})(?:日|號)?/g;
+        var rangeMatch;
+        while ((rangeMatch = rangeRegex.exec(item.title || '')) !== null) {
+          var m1 = parseInt(rangeMatch[1], 10);
+          var d1 = parseInt(rangeMatch[2], 10);
+          var m2 = rangeMatch[3] ? parseInt(rangeMatch[3], 10) : m1;
+          var d2 = parseInt(rangeMatch[4], 10);
+          var cur = new Date(currentYear, m1 - 1, d1);
+          var end = new Date(currentYear, m2 - 1, d2);
+          while (cur <= end) {
+            var k = cur.getFullYear() + '/' + (cur.getMonth() + 1) + '/' + cur.getDate();
+            if (matchedDates.indexOf(k) === -1) matchedDates.push(k);
+            cur.setDate(cur.getDate() + 1);
+          }
+        }
+
+        var singleRegex = /(\d{1,2})[/\-月](\d{1,2})(?:日|號)?/g;
+        var singleMatch;
+        while ((singleMatch = singleRegex.exec(item.title || '')) !== null) {
+          var sm = parseInt(singleMatch[1], 10);
+          var sd = parseInt(singleMatch[2], 10);
+          if (sm >= 1 && sm <= 12 && sd >= 1 && sd <= 31) {
+            var dateKey = currentYear + '/' + sm + '/' + sd;
+            if (matchedDates.indexOf(dateKey) === -1) matchedDates.push(dateKey);
+          }
+        }
+
+        if (matchedDates.length === 0 && item.startDate) {
+          var sDate = parseDateSafe(item.startDate, false);
+          var eDate = item.endDate ? parseDateSafe(item.endDate, true) : sDate;
+          if (sDate && eDate) {
+            var curD = new Date(sDate.getFullYear(), sDate.getMonth(), sDate.getDate());
+            var endD = new Date(eDate.getFullYear(), eDate.getMonth(), eDate.getDate());
+            while (curD <= endD) {
+              var k2 = curD.getFullYear() + '/' + (curD.getMonth() + 1) + '/' + curD.getDate();
+              if (matchedDates.indexOf(k2) === -1) matchedDates.push(k2);
+              curD.setDate(curD.getDate() + 1);
+            }
+          }
+        }
+
+        if (matchedDates.length > 0) {
+          rules.push({
+            title: item.title,
+            content: item.content,
+            dates: matchedDates,
+            morning: isMorning,
+            afternoon: isAfternoon,
+            evening: isEvening
+          });
+        }
+      });
+
+      return rules;
+    }
+
+    function isNoticeActiveToday(item, now) {
+      if (!now) now = new Date();
+      var clinicName = (currentClinicId === 'tab-south') ? '豐田診所' : '豐田仁愛診所';
+      var rules = parseHolidayNotices(clinicName, [item], now);
+      if (rules.length > 0 && rules[0].dates.length > 0) {
+        var todayKey = now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDate();
+        return rules[0].dates.indexOf(todayKey) !== -1;
+      }
+      var start = parseDateSafe(item.startDate, false);
+      var end = parseDateSafe(item.endDate, true);
+      if (start && now < start) return false;
+      if (end && now > end) return false;
+      return true;
+    }
+
+    function getActiveNoticesForClinic(clinicName, newsList, now) {
+      if (!newsList || !newsList.length) return [];
+      if (!now) now = new Date();
+      return newsList.filter(function(item) {
+        if (item.category !== '門診異動') return false;
+        if (!isNoticeActiveToday(item, now)) return false;
+        if (!item.clinic || item.clinic === '不選' || item.clinic === '') return true;
+        return (item.clinic === clinicName || clinicName.indexOf(item.clinic) !== -1 || item.clinic.indexOf(clinicName) !== -1);
+      });
+    }
+
+    function calcClinicStatus(clinicName, newsList, now) {
+      if (!now) now = new Date();
+      var day = now.getDay();
+      var minutes = now.getHours() * 60 + now.getMinutes();
+
+      var mStart = 510, mEnd = 705;
+      var aStart = 840, aEnd = 1035;
+      var eStart = 1080, eEnd = 1215;
+
+      var notices = getActiveNoticesForClinic(clinicName, newsList, now);
+      var fullDayClosed = false;
+      var afternoonClosed = false;
+      var eveningClosed = false;
+      var morningClosed = false;
+      var noticeDetails = '';
+
+      notices.forEach(function(n) {
+        var text = ((n.title || '') + ' ' + (n.content || '')).trim();
+        if (/全[日天]休診|全[日天]停診|停班停課/.test(text)) { fullDayClosed = true; noticeDetails = n.title; }
+        if (/午.*休診|午.*停診|下午.*休診|午晚休診/.test(text)) { afternoonClosed = true; noticeDetails = n.title; }
+        if (/晚.*休診|夜.*休診|晚.*停診|夜.*停診|午晚休診/.test(text)) { eveningClosed = true; noticeDetails = n.title; }
+        if (/早.*休診|早.*停診|上午.*休診/.test(text) && !/早.*正常|上午.*正常/.test(text)) { morningClosed = true; noticeDetails = n.title; }
+      });
+
+      if (fullDayClosed) {
+        return { text: '今日特別休診（' + (noticeDetails || '門診異動') + '）', mini: '特別休診', statusClass: 'status-holiday' };
+      }
+      if (day === 0) {
+        return { text: '週日固定休診（明日早診 08:30 開始）', mini: '休診中', statusClass: 'status-closed' };
+      }
+      if (day === 6) {
+        if (minutes >= mStart && minutes <= mEnd) {
+          if (morningClosed) return { text: '今日早診特別休診（' + noticeDetails + '）', mini: '特別休診', statusClass: 'status-holiday' };
+          return { text: '目前看診中（早診 08:30 ~ 11:45）', mini: '看診中', statusClass: 'status-open' };
+        }
+        if (minutes < mStart) return { text: '準備看診中（早診 08:30 開始）', mini: '備診中', statusClass: 'status-break' };
+        return { text: '今日看診已結束（週六午晚休診）', mini: '休診中', statusClass: 'status-closed' };
+      }
+      if (minutes >= mStart && minutes <= mEnd) {
+        if (morningClosed) return { text: '今日早診特別休診（' + noticeDetails + '）', mini: '特別休診', statusClass: 'status-holiday' };
+        var extra = (afternoonClosed || eveningClosed) ? '（提醒：今日' + (afternoonClosed && eveningClosed ? '午晚休診' : (afternoonClosed ? '下午休診' : '晚上休診')) + '）' : '';
+        return { text: '目前看診中（早診 08:30 ~ 11:45）' + extra, mini: '看診中', statusClass: 'status-open' };
+      }
+      if (minutes < mStart) {
+        return { text: '準備看診中（早診 08:30 開始）', mini: '備診中', statusClass: 'status-break' };
+      }
+      if (minutes > mEnd && minutes < aStart) {
+        if (afternoonClosed) return { text: '午間休診中（提醒：' + (noticeDetails || '今日下午特別休診') + '）', mini: '下午休診', statusClass: 'status-holiday' };
+        return { text: '午間休息中（下午診 14:00 開始看診）', mini: '休息中', statusClass: 'status-break' };
+      }
+      if (minutes >= aStart && minutes <= aEnd) {
+        if (afternoonClosed) return { text: '今日下午特別休診（' + (noticeDetails || '門診異動') + '）', mini: '特別休診', statusClass: 'status-holiday' };
+        var extra2 = eveningClosed ? '（提醒：今日夜診休診）' : '';
+        return { text: '目前看診中（午診 14:00 ~ 17:15）' + extra2, mini: '看診中', statusClass: 'status-open' };
+      }
+      if (minutes > aEnd && minutes < eStart) {
+        if (eveningClosed) return { text: '休息備診中（提醒：' + (noticeDetails || '今日夜診特別休診') + '）', mini: '夜診休診', statusClass: 'status-holiday' };
+        return { text: '休息備診中（晚診 18:00 開始看診）', mini: '備診中', statusClass: 'status-break' };
+      }
+      if (minutes >= eStart && minutes <= eEnd) {
+        if (eveningClosed) return { text: '今日晚診特別休診（' + (noticeDetails || '門診異動') + '）', mini: '特別休診', statusClass: 'status-holiday' };
+        return { text: '目前看診中（晚診 18:00 ~ 20:15）', mini: '看診中', statusClass: 'status-open' };
+      }
+      return { text: '今日門診已結束（明日早診 08:30 開始）', mini: '休診中', statusClass: 'status-closed' };
+    }
+
+    function updateClinicAlertAndLiveStatus() {
+      var now = new Date();
+      var toyotaStatus = calcClinicStatus('豐田診所', cachedNewsData, now);
+      var renaiStatus = calcClinicStatus('豐田仁愛診所', cachedNewsData, now);
+
+      var miniToyota = document.getElementById('mini-status-toyota');
+      if (miniToyota) {
+        miniToyota.className = 'tab-status-text ' + toyotaStatus.statusClass;
+        miniToyota.innerHTML = '<span class="status-dot"></span><span>' + escapeHtml(toyotaStatus.mini) + '</span>';
+      }
+      var miniRenai = document.getElementById('mini-status-renai');
+      if (miniRenai) {
+        miniRenai.className = 'tab-status-text ' + renaiStatus.statusClass;
+        miniRenai.innerHTML = '<span class="status-dot"></span><span>' + escapeHtml(renaiStatus.mini) + '</span>';
+      }
+
+      var liveToyota = document.getElementById('live-pill-toyota');
+      if (liveToyota) {
+        liveToyota.className = 'live-status-line ' + toyotaStatus.statusClass;
+        liveToyota.innerHTML = '<span class="status-dot"></span><span>' + escapeHtml(toyotaStatus.text) + '</span>';
+      }
+      var liveRenai = document.getElementById('live-pill-renai');
+      if (liveRenai) {
+        liveRenai.className = 'live-status-line ' + renaiStatus.statusClass;
+        liveRenai.innerHTML = '<span class="status-dot"></span><span>' + escapeHtml(renaiStatus.text) + '</span>';
+      }
+
+      var alertBanner = document.getElementById('scheduleAlertBanner');
+      if (!alertBanner) return;
+
+      var currentClinicName = (currentClinicId === 'tab-south') ? '豐田診所' : (currentClinicId === 'tab-renai' ? '豐田仁愛診所' : '');
+      if (!currentClinicName) {
+        alertBanner.style.display = 'none';
+        return;
+      }
+
+      var activeNotices = getActiveNoticesForClinic(currentClinicName, cachedNewsData, now);
+      if (activeNotices && activeNotices.length > 0) {
+        var noticeHtml = '';
+        activeNotices.forEach(function(item) {
+          noticeHtml += '<div class="alert-banner-item">';
+          noticeHtml += '  <div class="alert-banner-header">';
+          noticeHtml += '    <span class="alert-banner-label">門診異動</span>';
+          noticeHtml += '    <strong class="alert-banner-title">' + escapeHtml(item.title) + '</strong>';
+          if (item.startDate) {
+            noticeHtml += '  <span class="alert-banner-date tabular">' + escapeHtml(item.startDate) + (item.endDate ? ' ~ ' + escapeHtml(item.endDate) : '') + '</span>';
+          }
+          noticeHtml += '  </div>';
+          if (item.content) {
+            noticeHtml += '  <div class="alert-banner-body">' + escapeHtml(item.content) + '</div>';
+          }
+          noticeHtml += '</div>';
+        });
+        alertBanner.innerHTML = noticeHtml;
+        alertBanner.style.display = 'block';
+      } else {
+        alertBanner.style.display = 'none';
+      }
+    }
+
+    function buildScheduleTable(data, clinicName) {
+      var now = new Date();
+      var dayOfWeek = now.getDay();
+      var todayCol = (dayOfWeek === 0) ? 7 : dayOfWeek;
+      var weekDates = getWeekDates(now);
+      var weekNames = ['一', '二', '三', '四', '五', '六', '日'];
+      var holidayRules = parseHolidayNotices(clinicName + '診所', cachedNewsData, now);
+
+      var colHolidayInfo = {};
+      for (var i = 0; i < 7; i++) {
+        var cIdx = i + 1;
+        var d = weekDates[i];
+        var dKey = d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate();
+        var mClose = false, aClose = false, eClose = false;
+        holidayRules.forEach(function(rule) {
+          if (rule.dates.indexOf(dKey) !== -1) {
+            if (rule.morning) mClose = true;
+            if (rule.afternoon) aClose = true;
+            if (rule.evening) eClose = true;
+          }
+        });
+        colHolidayInfo[cIdx] = {
+          dateStr: (d.getMonth() + 1) + '/' + d.getDate(),
+          morning: mClose,
+          afternoon: aClose,
+          evening: eClose
+        };
+      }
+
+      var html = '<table class="clinic-table"><thead><tr>';
+      html += '<th style="width:64px;"><img class="logo-img" src="https://static.wixstatic.com/media/f229cb_a5f1583dbc15468ea60f0a54eab377a4~mv2.webp" alt="Logo"></th>';
+
+      for (var w = 0; w < 7; w++) {
+        var colIdx = w + 1;
+        var isToday = (colIdx === todayCol);
+        var dateLabel = colHolidayInfo[colIdx] ? colHolidayInfo[colIdx].dateStr : '';
+        if (isToday) {
+          html += '<th class="today-th">' + weekNames[w] + '<span class="th-date">' + dateLabel + '</span><span class="today-label">今日</span></th>';
+        } else {
+          html += '<th>' + weekNames[w] + '<span class="th-date">' + dateLabel + '</span></th>';
+        }
+      }
+      html += '</tr></thead><tbody>';
+
+      // Morning
+      html += '<tr><td colspan="8" class="time-slot"><span class="time-slot-sticky">早 08:30 ~ 11:45 <span class="slot-note">最後報到 11:45</span></span></td></tr>';
+      for (var r = 0; r < 3; r++) {
+        html += '<tr><td class="room-col">' + ['一診','二診','三診'][r] + '</td>';
+        for (var c = 1; c <= 6; c++) {
+          var isHolidayM = colHolidayInfo[c] && colHolidayInfo[c].morning;
+          var val = isHolidayM ? '休診' : (data[r] ? (data[r][c] || '') : '');
+          var isClosed = (val === '休診');
+          var cls = (isHolidayM ? 'closed holiday-closed' : (isClosed ? 'closed' : 'doctor-cell')) + (c === todayCol ? ' today-cell' : '');
+          html += '<td class="' + cls + '">' + (isHolidayM ? '特別休診<span class="holiday-sub">連假</span>' : escapeHtml(val)) + '</td>';
+        }
+        if (r === 0) {
+          html += '<td rowspan="3" class="closed' + (todayCol === 7 ? ' today-cell' : '') + '">休診</td>';
+        }
+        html += '</tr>';
+      }
+
+      // Afternoon
+      html += '<tr><td colspan="8" class="time-slot"><span class="time-slot-sticky">午 14:00 ~ 17:15 <span class="slot-note">最後報到 17:15</span></span></td></tr>';
+      for (var r2 = 3; r2 < 6; r2++) {
+        html += '<tr><td class="room-col">' + ['一診','二診','三診'][r2 - 3] + '</td>';
+        for (var c2 = 1; c2 <= 5; c2++) {
+          var isHolidayA = colHolidayInfo[c2] && colHolidayInfo[c2].afternoon;
+          var val2 = isHolidayA ? '休診' : (data[r2] ? (data[r2][c2] || '') : '');
+          var isClosed2 = (val2 === '休診');
+          var cls2 = (isHolidayA ? 'closed holiday-closed' : (isClosed2 ? 'closed' : 'doctor-cell')) + (c2 === todayCol ? ' today-cell' : '');
+          html += '<td class="' + cls2 + '">' + (isHolidayA ? '特別休診<span class="holiday-sub">連假</span>' : escapeHtml(val2)) + '</td>';
+        }
+        if (r2 === 3) {
+          html += '<td rowspan="3" class="closed' + (todayCol === 6 ? ' today-cell' : '') + '">休診</td>';
+          html += '<td rowspan="3" class="closed' + (todayCol === 7 ? ' today-cell' : '') + '">休診</td>';
+        }
+        html += '</tr>';
+      }
+
+      // Evening
+      html += '<tr><td colspan="8" class="time-slot"><span class="time-slot-sticky">晚 18:00 ~ 20:15 <span class="slot-note">最後報到 20:15</span></span></td></tr>';
+      for (var r3 = 6; r3 < 9; r3++) {
+        html += '<tr><td class="room-col">' + ['一診','二診','三診'][r3 - 6] + '</td>';
+        for (var c3 = 1; c3 <= 5; c3++) {
+          var isHolidayE = colHolidayInfo[c3] && colHolidayInfo[c3].evening;
+          var val3 = isHolidayE ? '休診' : (data[r3] ? (data[r3][c3] || '') : '');
+          var isClosed3 = (val3 === '休診');
+          var cls3 = (isHolidayE ? 'closed holiday-closed' : (isClosed3 ? 'closed' : 'doctor-cell')) + (c3 === todayCol ? ' today-cell' : '');
+          html += '<td class="' + cls3 + '">' + (isHolidayE ? '特別休診<span class="holiday-sub">連假</span>' : escapeHtml(val3)) + '</td>';
+        }
+        if (r3 === 6) {
+          html += '<td rowspan="3" class="closed' + (todayCol === 6 ? ' today-cell' : '') + '">休診</td>';
+          html += '<td rowspan="3" class="closed' + (todayCol === 7 ? ' today-cell' : '') + '">休診</td>';
+        }
+        html += '</tr>';
+      }
+
+      html += '<tr class="footer-row"><td colspan="8">' + escapeHtml(clinicName) + '診所</td></tr>';
+      html += '</tbody></table>';
+      return html;
+    }
+
+    function renderScheduleTables() {
+      if (!cachedScheduleData) return;
+      var toyotaEl = document.getElementById('schedule-toyota');
+      if (toyotaEl && cachedScheduleData['豐田']) {
+        toyotaEl.innerHTML = buildScheduleTable(cachedScheduleData['豐田'], '豐田');
+      }
+      var renaiEl = document.getElementById('schedule-renai');
+      if (renaiEl && cachedScheduleData['豐田仁愛']) {
+        renaiEl.innerHTML = buildScheduleTable(cachedScheduleData['豐田仁愛'], '豐田仁愛');
+      }
+    }
+
+    function initSchedule() {
+      fetch(SCHEDULE_GAS_URL + '?output=json')
+        .then(function(res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function(scheduleData) {
+          cachedScheduleData = scheduleData;
+          renderScheduleTables();
+          updateClinicAlertAndLiveStatus();
+          notifyParentHeight();
+        })
+        .catch(function(err) {
+          console.error('門診表載入失敗：', err);
+          document.querySelectorAll('.schedule-table-container').forEach(function(el) {
+            el.innerHTML = '<div class="loading-state">門診表暫時無法載入，請點此 <a href="javascript:location.reload()">重新整理</a></div>';
+          });
+          updateClinicAlertAndLiveStatus();
+          notifyParentHeight();
+        });
+    }
+
+    // ---------------------------------------------------------------
+    // 2. Latest News Integration & Carousel
+    // ---------------------------------------------------------------
+    var ACCENT_COLORS = {
+      '歡迎新醫師': '#1F4E42',
+      '門診異動':   '#B54708',
+      '其他消息':   '#1D4ED8',
+      '特惠活動':   '#B42318'
+    };
+
+    var FALLBACK_DOCTOR_SVG = '<svg viewBox="0 0 24 24" style="width:28px;height:28px;stroke:#1F4E42;fill:none;stroke-width:1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+
+    function createNewsCard(item) {
+      var accentColor = ACCENT_COLORS[item.category] || '#4B5D56';
+      var card = document.createElement('article');
+      card.className = 'news-card';
+      card.style.borderTopColor = accentColor;
+
+      var categoryLabel = escapeHtml(item.category || '最新消息');
+      if (item.important) categoryLabel += ' · 重要';
+
+      var html = '';
+      html += '<div class="news-meta">';
+      html += '  <span class="news-category' + (item.important || item.category === '門診異動' ? ' news-category-alert' : '') + '">' + categoryLabel + '</span>';
+      if (item.startDate) {
+        html += '  <span class="news-date tabular">' + escapeHtml(item.startDate) + '</span>';
+      }
+      html += '</div>';
+
+      if (item.clinic && item.clinic !== '不選') {
+        html += '<p class="news-clinic-line">' + escapeHtml(item.clinic) + '</p>';
+      }
+
+      if (item.category === '歡迎新醫師') {
+        html += '<div class="news-doctor">';
+        html += '  <div class="news-doctor-photo">';
+        if (item.imageUrl) {
+          html += '    <img src="' + escapeHtml(item.imageUrl) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" onerror="this.parentNode.innerHTML=\'' + FALLBACK_DOCTOR_SVG.replace(/'/g, "\\'") + '\'">';
+        } else {
+          html += '    ' + FALLBACK_DOCTOR_SVG;
+        }
+        html += '  </div>';
+        if (item.specialty) {
+          html += '  <div class="news-doctor-meta">' + escapeHtml(item.specialty) + '</div>';
+        }
+        html += '</div>';
+      }
+
+      html += '<h3 class="news-title">' + escapeHtml(item.title) + '</h3>';
+      if (item.content) {
+        html += '<p class="news-content">' + escapeHtml(item.content) + '</p>';
+      }
+
+      if (item.link) {
+        html += '<a class="news-link" href="' + escapeHtml(normalizeUrl(item.link)) + '" target="_blank" rel="noopener noreferrer">';
+        html += '  <span>查看詳情</span>';
+        html += '  <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+        html += '</a>';
+      }
+
+      card.innerHTML = html;
+      return card;
+    }
+
+    function setupNewsCarousel(count) {
+      var container = document.getElementById('news-container');
+      var arrowLeft = document.getElementById('arrow-left');
+      var arrowRight = document.getElementById('arrow-right');
+      var dotsContainer = document.getElementById('swipe-dots');
+      var cards = container.querySelectorAll('.news-card');
+
+      if (dotsContainer && count > 1) {
+        dotsContainer.innerHTML = '';
+        for (var i = 0; i < count; i++) {
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', '切換至第 ' + (i + 1) + ' 則消息');
+          (function(idx) {
+            dot.onclick = function() {
+              if (cards[idx]) cards[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+            };
+          })(i);
+          dotsContainer.appendChild(dot);
+        }
+
+        container.addEventListener('scroll', function() {
+          var cardWidth = cards[0] ? cards[0].offsetWidth : 340;
+          var index = Math.round(container.scrollLeft / (cardWidth + 20));
+          index = Math.max(0, Math.min(index, count - 1));
+          dotsContainer.querySelectorAll('.carousel-dot').forEach(function(d, idx) {
+            d.classList.toggle('active', idx === index);
+          });
+        });
+      }
+
+      if (arrowLeft && arrowRight) {
+        function updateArrows() {
+          var canScroll = container.scrollWidth > container.clientWidth + 10;
+          arrowLeft.classList.toggle('is-disabled', !canScroll || container.scrollLeft <= 10);
+          arrowRight.classList.toggle('is-disabled', !canScroll || container.scrollLeft + container.clientWidth >= container.scrollWidth - 10);
+          if (dotsContainer) {
+            dotsContainer.style.display = canScroll && count > 1 ? 'flex' : 'none';
+          }
+        }
+
+        arrowLeft.onclick = function() {
+          container.scrollBy({ left: -(container.clientWidth * 0.75), behavior: 'smooth' });
+        };
+        arrowRight.onclick = function() {
+          container.scrollBy({ left: container.clientWidth * 0.75, behavior: 'smooth' });
+        };
+
+        container.addEventListener('scroll', updateArrows);
+        window.addEventListener('resize', updateArrows);
+        setTimeout(updateArrows, 120);
+      }
+
+      var isDown = false, startX = 0, scrollLeftVal = 0;
+      container.addEventListener('mousedown', function(e) {
+        if (e.target.closest && e.target.closest('a')) return;
+        isDown = true;
+        startX = e.pageX - container.offsetLeft;
+        scrollLeftVal = container.scrollLeft;
+        container.classList.add('grabbing');
+      });
+      document.addEventListener('mouseup', function() {
+        if (isDown) {
+          isDown = false;
+          container.classList.remove('grabbing');
+        }
+      });
+      document.addEventListener('mousemove', function(e) {
+        if (!isDown) return;
+        e.preventDefault();
+        var x = e.pageX - container.offsetLeft;
+        container.scrollLeft = scrollLeftVal - (x - startX) * 1.4;
+      });
+    }
+
+    function initNews() {
+      var loadingEl = document.getElementById('loading');
+      var containerEl = document.getElementById('news-container');
+      var noNewsEl = document.getElementById('no-news');
+
+      fetch(NEWS_GAS_API_URL + '?output=json')
+        .then(function(res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function(data) {
+          cachedNewsData = data || [];
+          updateClinicAlertAndLiveStatus();
+          renderScheduleTables();
+
+          if (loadingEl) loadingEl.style.display = 'none';
+          if (!data || data.length === 0) {
+            if (noNewsEl) noNewsEl.style.display = 'block';
+            return;
+          }
+          if (containerEl) {
+            containerEl.style.display = 'flex';
+            data.forEach(function(item) {
+              containerEl.appendChild(createNewsCard(item));
+            });
+            setupNewsCarousel(data.length);
+          }
+          notifyParentHeight();
+        })
+        .catch(function(err) {
+          console.error('最新消息載入失敗：', err);
+          if (loadingEl) loadingEl.style.display = 'none';
+          if (noNewsEl) noNewsEl.style.display = 'block';
+          updateClinicAlertAndLiveStatus();
+          notifyParentHeight();
+        });
+    }
+
+    // ---------------------------------------------------------------
+    // 3. Services Interactive Gallery & Mobile Accordion
+    // ---------------------------------------------------------------
+    function initServicesGallery() {
+      var gallery = document.getElementById('servicesGallery');
+      if (!gallery) return;
+      var panels = gallery.querySelectorAll('.service-panel');
+      var defaultActiveIndex = 1;
+
+      function syncAria() {
+        panels.forEach(function(p) {
+          var btn = p.querySelector('.service-mobile-trigger');
+          if (btn) btn.setAttribute('aria-expanded', p.classList.contains('is-active') ? 'true' : 'false');
+        });
+      }
+
+      function setActivePanel(targetPanel, allowToggle) {
+        var isMobile = window.innerWidth < 900;
+        var wasActive = targetPanel.classList.contains('is-active');
+
+        if (isMobile && allowToggle && wasActive) {
+          targetPanel.classList.remove('is-active');
+          syncAria();
+          notifyParentHeight();
+          return;
+        }
+
+        panels.forEach(function(p) { p.classList.remove('is-active'); });
+        targetPanel.classList.add('is-active');
+        syncAria();
+        notifyParentHeight();
+
+        if (!isMobile) {
+          defaultActiveIndex = Array.prototype.indexOf.call(panels, targetPanel);
+        }
+      }
+
+      panels.forEach(function(panel) {
+        panel.addEventListener('mouseenter', function() {
+          if (window.innerWidth >= 900 && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+            panels.forEach(function(p) { p.classList.remove('is-active'); });
+            panel.classList.add('is-active');
+            syncAria();
+          }
+        });
+
+        panel.addEventListener('click', function(e) {
+          if (e.target.closest('a')) return;
+          var isTrigger = !!e.target.closest('.service-mobile-trigger');
+          var wasActive = panel.classList.contains('is-active');
+          if (window.innerWidth < 900 && wasActive && !isTrigger) return;
+          setActivePanel(panel, isTrigger);
+        });
+      });
+
+      gallery.addEventListener('mouseleave', function() {
+        if (window.innerWidth >= 900 && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+          panels.forEach(function(p, i) {
+            p.classList.toggle('is-active', i === defaultActiveIndex);
+          });
+          syncAria();
+        }
+      });
+    }
+
+    // ---------------------------------------------------------------
+    // 4. Packages Mobile Scroll Dots
+    // ---------------------------------------------------------------
+    function initPackagesDots() {
+      var container = document.getElementById('packagesScrollContainer');
+      var dotsContainer = document.getElementById('packageDotsContainer');
+      if (!container || !dotsContainer) return;
+
+      var cards = container.querySelectorAll('.package-card');
+      dotsContainer.innerHTML = '';
+      cards.forEach(function(card, i) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', '切換至第 ' + (i + 1) + ' 個健檢方案');
+        dot.addEventListener('click', function() {
+          card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+        });
+        dotsContainer.appendChild(dot);
+      });
+
+      container.addEventListener('scroll', function() {
+        var cardWidth = cards[0] ? cards[0].offsetWidth : 300;
+        var index = Math.round(container.scrollLeft / (cardWidth + 16));
+        index = Math.max(0, Math.min(index, cards.length - 1));
+        dotsContainer.querySelectorAll('.carousel-dot').forEach(function(d, i) {
+          d.classList.toggle('active', i === index);
+        });
+      });
+    }
+
+    // ---------------------------------------------------------------
+    // 5. Back-to-Top Button
+    // ---------------------------------------------------------------
+    function initScrollChrome() {
+      var topBtn = document.getElementById('backToTopBtn');
+
+      function onScroll() {
+        var y = window.pageYOffset || document.documentElement.scrollTop;
+        if (topBtn) topBtn.classList.toggle('show', y > 350);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      if (topBtn) {
+        topBtn.addEventListener('click', function() {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    }
+
+    // ---------------------------------------------------------------
+    // 6. 3-Layer 2.5D Depth Parallax Controller
+    // ---------------------------------------------------------------
+    function initParallaxStages() {
+      var stages = document.querySelectorAll('[data-parallax]');
+      if (!stages.length) return;
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+
+      stages.forEach(function(stage) {
+        var targetX = 0, targetY = 0;
+        var currentX = 0, currentY = 0;
+        var rafId = null;
+
+        function animate() {
+          currentX += (targetX - currentX) * 0.14;
+          currentY += (targetY - currentY) * 0.14;
+          stage.style.setProperty('--px', currentX.toFixed(4));
+          stage.style.setProperty('--py', currentY.toFixed(4));
+          stage.style.setProperty('--rx', (currentY * -2.8).toFixed(3) + 'deg');
+          stage.style.setProperty('--ry', (currentX * 2.8).toFixed(3) + 'deg');
+
+          if (Math.abs(targetX - currentX) > 0.002 || Math.abs(targetY - currentY) > 0.002) {
+            rafId = requestAnimationFrame(animate);
+          } else {
+            rafId = null;
+          }
+        }
+
+        function schedule() {
+          if (rafId === null) rafId = requestAnimationFrame(animate);
+        }
+
+        stage.addEventListener('pointermove', function(e) {
+          if (e.pointerType !== 'mouse') return;
+          var rect = stage.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          var ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+          targetX = Math.max(-1, Math.min(1, nx));
+          targetY = Math.max(-1, Math.min(1, ny));
+          schedule();
+        });
+
+        stage.addEventListener('pointerleave', function() {
+          targetX = 0;
+          targetY = 0;
+          schedule();
+        });
+
+        // Subtle scroll-linked vertical parallax on touch/mobile
+        var isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (!isFinePointer) {
+          function onScrollParallax() {
+            var rect = stage.getBoundingClientRect();
+            if (!rect.height) return;
+            var vh = window.innerHeight || 800;
+            var progress = ((rect.top + rect.height / 2) - vh / 2) / (vh / 2);
+            targetY = Math.max(-1, Math.min(1, progress)) * 0.7;
+            targetX = 0;
+            schedule();
+          }
+          window.addEventListener('scroll', onScrollParallax, { passive: true });
+          onScrollParallax();
+        }
+      });
+    }
+
+    // ---------------------------------------------------------------
+    // 7. Embed Auto-Height Notification (postMessage to parent iframe)
+    // ---------------------------------------------------------------
+    var heightNotifyTimer = null;
+    function notifyParentHeight() {
+      if (window.parent === window) return;
+      clearTimeout(heightNotifyTimer);
+      heightNotifyTimer = setTimeout(function() {
+        var height = Math.ceil(document.documentElement.scrollHeight);
+        window.parent.postMessage({ type: 'embed-resize', height: height }, '*');
+      }, 60);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      updateClinicAlertAndLiveStatus();
+      initSchedule();
+      initNews();
+      initServicesGallery();
+      initPackagesDots();
+      initScrollChrome();
+      initParallaxStages();
+      notifyParentHeight();
+      window.addEventListener('resize', notifyParentHeight);
+      if (typeof ResizeObserver !== 'undefined') {
+        var ro = new ResizeObserver(notifyParentHeight);
+        ro.observe(document.body);
+      }
+      setInterval(updateClinicAlertAndLiveStatus, 60000);
+    });
+  })();
+  </script>
+</body>
+</html>
