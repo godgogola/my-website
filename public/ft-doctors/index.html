@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <meta name="robots" content="noindex, nofollow">
+  <title>專業醫師團隊 | 豐田診所</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================================================
+       Obsidian Healthcare Editorial Design System
+       ================================================================ */
+    :root {
+      --bg-page: #0A0D11;
+      --bg-surface: #11161E;
+      --bg-surface-hover: #161C26;
+      --bg-subtle: #0E1218;
+
+      --text-primary: #F4F7FA;
+      --text-secondary: #9BA7B4;
+
+      --accent-emerald: #10B981;
+      --accent-emerald-soft: #34D399;
+      --accent-gold: #E5B96F;
+
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.22);
+
+      /* Typography: 3-size body discipline */
+      --font-sans: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --text-heading: clamp(1.375rem, 2.2vw, 1.875rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --container-max: 1280px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 14px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--accent-emerald);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    /* ================================================================
+       Layout & Alternating Subtle Surface Rhythm
+       ================================================================ */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 32px;
+      }
+    }
+
+    .section-doctors {
+      padding: 48px 0 64px;
+      background-color: var(--bg-page);
+    }
+
+    @media (min-width: 768px) {
+      .section-doctors {
+        padding: 64px 0 80px;
+      }
+    }
+
+    .section-teams {
+      padding: 56px 0 72px;
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 768px) {
+      .section-teams {
+        padding: 72px 0 88px;
+      }
+    }
+
+    /* ================================================================
+       Opening Masthead (Direct H1, no eyebrow)
+       ================================================================ */
+    .page-header {
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .page-title {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .page-title {
+        font-size: 2rem;
+      }
+    }
+
+    .page-desc {
+      font-size: clamp(1rem, 1.7vw, 1.12rem);
+      color: var(--text-secondary);
+      max-width: 65ch;
+      text-wrap: balance;
+    }
+
+    /* ================================================================
+       Liquid Chrome Pill Filter Bar
+       ================================================================ */
+    .filter-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-bottom: 36px;
+      padding: 6px 2px 14px;
+    }
+
+    @media (max-width: 639px) {
+      .filter-scroll {
+        -webkit-mask-image: linear-gradient(to right, black 88%, transparent 100%);
+        mask-image: linear-gradient(to right, black 88%, transparent 100%);
+      }
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-tablist {
+      display: inline-flex;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(17, 21, 28, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 9999px;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05), 0 8px 24px rgba(0, 0, 0, 0.4);
+      min-width: max-content;
+    }
+
+    .filter-tab {
+      position: relative;
+      flex-shrink: 0;
+      padding: 9px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      white-space: nowrap;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+    }
+
+    .filter-tab:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .filter-tab.active {
+      background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 20%), rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 25%, #CBD5E1 55%, #F8FAFC 80%, #94A3B8 100%);
+      border-color: #FFFFFF;
+      color: #0A0D12;
+      font-weight: 800;
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(255, 255, 255, 0.35),
+        0 0 16px rgba(56, 189, 248, 0.25),
+        inset 0 1px 1px #FFFFFF,
+        inset 0 -1.5px 2px rgba(15, 23, 42, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .filter-tab.active::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(115deg, rgba(244, 114, 182, 0.6) 0%, rgba(56, 189, 248, 0.7) 40%, rgba(250, 204, 21, 0.6) 75%, rgba(168, 85, 247, 0.5) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    /* ================================================================
+       Doctors Grid
+       ================================================================ */
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .doctors-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .doctors-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .doctors-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+    }
+
+    /* Doctor Card */
+    .doctor-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+
+    .doctor-card:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .doctor-card.hidden {
+      display: none !important;
+    }
+
+    .card-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      background-color: #141A23;
+      overflow: hidden;
+    }
+
+    .card-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      filter: brightness(0.93) contrast(1.02);
+      transition: transform 240ms var(--ease-out), filter 200ms var(--ease-out);
+    }
+
+    .card-photo-img[src*="dr_huang_cw"] {
+      transform: scale(1.04);
+    }
+
+    .doctor-card:hover .card-photo-img {
+      transform: scale(1.03);
+      filter: brightness(0.96) contrast(1.02);
+    }
+
+    .doctor-card:hover .card-photo-img[src*="dr_huang_cw"] {
+      transform: scale(1.07);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .card-meta {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin-bottom: 6px;
+      color: var(--accent-emerald-soft);
+      font-weight: 600;
+    }
+
+    .card-meta .meta-role {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .card-meta .meta-sep {
+      color: var(--text-secondary);
+      margin: 0 4px;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .doctor-name-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .doctor-name {
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg,
+        #FFFFFF 0%,
+        #F8FAFC 24%,
+        #E2E8F0 44%,
+        #94A3B8 58%,
+        #CBD5E1 74%,
+        #FFFFFF 88%,
+        #A0AEC0 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+    }
+
+    .role-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .role-pill.role-director {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FEF3C7 30%, #FDE68A 55%, #F59E0B 85%, #D97706 100%);
+      color: #451A03;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.35),
+        0 0 14px rgba(245, 158, 11, 0.45),
+        inset 0 1px 1px #FFFFFF,
+        inset 0 -1px 2px rgba(120, 53, 15, 0.35);
+    }
+
+    .role-pill.role-director::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(115deg, rgba(251, 191, 36, 0.7) 0%, rgba(245, 158, 11, 0.8) 50%, rgba(217, 119, 6, 0.6) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .role-pill.role-sub-director {
+      background: linear-gradient(180deg, #FFFFFF 0%, #D1FAE5 30%, #A7F3D0 55%, #10B981 85%, #059669 100%);
+      color: #022C22;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.35),
+        0 0 14px rgba(16, 185, 129, 0.45),
+        inset 0 1px 1px #FFFFFF,
+        inset 0 -1px 2px rgba(6, 78, 59, 0.35);
+    }
+
+    .role-pill.role-sub-director::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(115deg, rgba(110, 231, 183, 0.7) 0%, rgba(16, 185, 129, 0.8) 50%, rgba(5, 150, 105, 0.6) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .card-arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #CBD5E1;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      transition: background 220ms var(--ease-out), color 220ms var(--ease-out), border-color 220ms var(--ease-out), transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+    }
+
+    .card-arrow-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .doctor-card:hover .card-arrow-btn {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 40%, #94A3B8 100%);
+      color: #0A0D12;
+      border-color: #FFFFFF;
+      transform: scale(1.08);
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.4), inset 0 1px 1px #FFFFFF;
+    }
+
+    .doctor-card:hover .card-arrow-btn svg {
+      transform: translate(2px, -2px);
+    }
+
+    .card-summary {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: auto;
+    }
+
+    .card-detail-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin-left: auto;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .card-detail-btn:hover {
+      color: var(--accent-emerald-soft);
+    }
+
+    .card-detail-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .doctor-card:hover .card-detail-btn svg {
+      transform: translateX(3px);
+    }
+
+    .card-personal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .card-personal-link:hover {
+      color: var(--accent-emerald-soft);
+    }
+
+    .card-personal-link svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ================================================================
+       In-Card Slide-Up Credential Drawer
+       ================================================================ */
+    .card-detail-drawer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      transform: translateY(102%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 220ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+
+    .doctor-card.is-expanded {
+      border-color: var(--border-strong);
+      transform: none;
+    }
+
+    .doctor-card.is-expanded .card-detail-drawer {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-subtle);
+      flex-shrink: 0;
+    }
+
+    .drawer-name {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .drawer-meta {
+      font-size: 0.85rem;
+      color: var(--accent-emerald-soft);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .drawer-meta .meta-role {
+      color: var(--accent-gold);
+    }
+
+    .drawer-close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background-color: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .drawer-close-btn:hover {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg-page);
+    }
+
+    .drawer-close-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+
+    .drawer-quote {
+      border-left: 2px solid var(--accent-emerald);
+      padding-left: 12px;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .drawer-section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .drawer-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .drawer-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent-emerald);
+    }
+
+    .drawer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-subtle);
+      flex-shrink: 0;
+    }
+
+    .drawer-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 0;
+      padding: 0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .drawer-back-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .drawer-back-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .drawer-site-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-emerald-soft);
+      text-decoration: none;
+      transition: opacity 180ms var(--ease-out);
+    }
+
+    .drawer-site-link:hover {
+      opacity: 0.82;
+    }
+
+    .drawer-site-link svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ================================================================
+       Teams Editorial Section (No eyebrow, no badges)
+       ================================================================ */
+    .teams-header {
+      max-width: 780px;
+      margin-bottom: 36px;
+    }
+
+    .teams-heading {
+      font-size: clamp(2rem, 3.8vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .teams-desc {
+      font-size: clamp(0.98rem, 1.6vw, 1.1rem);
+      color: var(--text-secondary);
+      max-width: 65ch;
+      text-wrap: balance;
+    }
+
+    .teams-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 840px) {
+      .teams-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px;
+      }
+    }
+
+    .team-article {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .team-photo-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-surface);
+      margin-bottom: 20px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .team-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 240ms var(--ease-out);
+    }
+
+    .team-article:hover .team-photo-img {
+      transform: scale(1.02);
+    }
+
+    .team-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .team-subtitle {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-emerald-soft);
+      margin-bottom: 12px;
+    }
+
+    .team-desc {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      max-width: 65ch;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .team-values {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section class="section-doctors" id="section-doctors">
+      <div class="container">
+        <div class="page-header">
+          <h1 class="page-title">專業醫師團隊</h1>
+          <p class="page-desc">由長庚、仁愛等醫學中心主任級醫師領軍，匯聚各科專業診療實力，細膩傾聽每位病患的健康需求。</p>
+        </div>
+
+        <div class="filter-scroll">
+          <div class="filter-tablist" role="tablist" aria-label="科別切換">
+            <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-filter="all" onclick="filterBySpecialty('all', this)">全部醫師</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="肝膽腸胃內科" onclick="filterBySpecialty('肝膽腸胃內科', this)">肝膽腸胃內科</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="心臟血管內科" onclick="filterBySpecialty('心臟血管內科', this)">心臟血管內科</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="新陳代謝內科" onclick="filterBySpecialty('新陳代謝內科', this)">新陳代謝內科</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="神經內科" onclick="filterBySpecialty('神經內科', this)">神經內科</button>
+          </div>
+        </div>
+
+        <div class="doctors-grid" id="doctorsGrid">
+
+          <!-- 1. 何尉旗 醫師 -->
+          <article class="doctor-card" data-specialty="肝膽腸胃內科" data-doctor-id="dr-ho">
+            <div class="card-photo-wrap">
+              <img src="https://static.wixstatic.com/media/f229cb_6f26c92fbd6449f7b2007552e51ed89b~mv2.jpg" alt="何尉旗醫師" class="card-photo-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">肝膽腸胃內科</div>
+              <div class="card-header-row">
+                <div class="doctor-name-wrap">
+                  <h2 class="doctor-name">何尉旗 醫師</h2>
+                </div>
+                <span class="card-arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+              </div>
+              <p class="card-summary">中山醫學大學消化內科主治醫師暨內視鏡主任・大里仁愛/長庚健康管理中心主任</p>
+              <div class="card-footer">
+                <button type="button" class="card-detail-btn" data-doctor-id="dr-ho" aria-label="查看何尉旗醫師詳細資歷">
+                  <span>詳細資歷</span>
+                  <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="card-detail-drawer" id="drawer-dr-ho" aria-hidden="true">
+              <div class="drawer-header">
+                <div>
+                  <h3 class="drawer-name">何尉旗 醫師</h3>
+                  <div class="drawer-meta">肝膽腸胃內科</div>
+                </div>
+                <button type="button" class="drawer-close-btn" aria-label="收合資歷">
+                  <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div class="drawer-body">
+                <div>
+                  <h4 class="drawer-section-title">學歷與專業證照</h4>
+                  <ul class="drawer-list">
+                    <li>中山醫學大學醫學系學士</li>
+                    <li>中山醫學大學生化暨生物科技研究所碩士</li>
+                    <li>中華民國內科專科醫師</li>
+                    <li>中華民國消化內科專科醫師</li>
+                    <li>中華民國消化內視鏡專科醫師</li>
+                    <li>中華民國勞工健檢醫師</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="drawer-section-title">臨床經歷</h4>
+                  <ul class="drawer-list">
+                    <li>中山醫學大學消化內科主治醫師暨內視鏡主任</li>
+                    <li>大里仁愛醫院 / 長庚醫院 消化內科主任</li>
+                    <li>大里仁愛醫院 / 長庚醫院 健康管理中心主任</li>
+                    <li>大里仁愛醫院 癌症防治中心團隊主任</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="drawer-footer">
+                <button type="button" class="drawer-back-btn">
+                  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                  <span>返回醫師簡介</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. 黃冠智 醫師 -->
+          <article class="doctor-card" data-specialty="肝膽腸胃內科" data-doctor-id="dr-huang">
+            <div class="card-photo-wrap">
+              <img src="https://static.wixstatic.com/media/f229cb_5dcb4100d96e46e1bab7ea4cb7062215~mv2.jpg" alt="黃冠智院長" class="card-photo-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">肝膽腸胃內科</div>
+              <div class="card-header-row">
+                <div class="doctor-name-wrap">
+                  <h2 class="doctor-name">黃冠智 醫師</h2>
+                  <span class="role-pill role-director">豐田診所院長</span>
+                </div>
+                <span class="card-arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+              </div>
+              <p class="card-summary">大里仁愛/長庚消化內科內視鏡室主任・肝癌團隊召集人・中山醫學大學附醫主治醫師</p>
+              <div class="card-footer">
+                <a href="https://drhuanggi.vercel.app/" target="_blank" rel="noopener noreferrer" class="card-personal-link">
+                  <span>個人網站</span>
+                  <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+                <button type="button" class="card-detail-btn" data-doctor-id="dr-huang" aria-label="查看黃冠智醫師詳細資歷">
+                  <span>詳細資歷</span>
+                  <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="card-detail-drawer" id="drawer-dr-huang" aria-hidden="true">
+              <div class="drawer-header">
+                <div>
+                  <h3 class="drawer-name">黃冠智 醫師</h3>
+                  <div class="drawer-meta"><span class="meta-role">豐田診所院長</span> · 肝膽腸胃內科</div>
+                </div>
+                <button type="button" class="drawer-close-btn" aria-label="收合資歷">
+                  <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div class="drawer-body">
+                <p class="drawer-quote">本網站由本人親自設計與撰寫內容，期望透過專業且易懂的衛教，幫助大家照顧腸胃健康。</p>
+                <div>
+                  <h4 class="drawer-section-title">學歷與專業證照</h4>
+                  <ul class="drawer-list">
+                    <li>中山醫學大學醫學系學士</li>
+                    <li>中華民國內科專科醫師</li>
+                    <li>中華民國消化內科專科醫師</li>
+                    <li>中華民國消化內視鏡專科醫師</li>
+                    <li>中華民國勞工健檢醫師</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="drawer-section-title">臨床經歷</h4>
+                  <ul class="drawer-list">
+                    <li>中山醫學大學附設醫院胃腸肝膽科主治醫師</li>
+                    <li>大里仁愛醫院 / 長庚醫院 消化內科內視鏡室主任</li>
+                    <li>大里仁愛醫院 / 長庚醫院 肝癌團隊召集人</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="drawer-footer">
+                <button type="button" class="drawer-back-btn">
+                  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                  <span>返回醫師簡介</span>
+                </button>
+                <a href="https://drhuanggi.vercel.app/" target="_blank" rel="noopener noreferrer" class="drawer-site-link">
+                  <span>個人網站</span>
+                  <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. 黃士銘 醫師 -->
+          <article class="doctor-card" data-specialty="肝膽腸胃內科" data-doctor-id="dr-huang-sm">
+            <div class="card-photo-wrap">
+              <img src="https://static.wixstatic.com/media/f229cb_4b1f83f1bf0e4a168d6c80641ff666ea~mv2.jpg" alt="黃士銘院長" class="card-photo-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">肝膽腸胃內科</div>
+              <div class="card-header-row">
+                <div class="doctor-name-wrap">
+                  <h2 class="doctor-name">黃士銘 醫師</h2>
+                  <span class="role-pill role-director">豐田仁愛診所院長</span>
+                </div>
+                <span class="card-arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+              </div>
+              <p class="card-summary">中山醫學大學附醫整合醫學病房主任・大里仁愛醫院/長庚醫院消化內科主任</p>
+              <div class="card-footer">
+                <button type="button" class="card-detail-btn" data-doctor-id="dr-huang-sm" aria-label="查看黃士銘醫師詳細資歷">
+                  <span>詳細資歷</span>
+                  <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="card-detail-drawer" id="drawer-dr-huang-sm" aria-hidden="true">
+              <div class="drawer-header">
+                <div>
+                  <h3 class="drawer-name">黃士銘 醫師</h3>
+                  <div class="drawer-meta"><span class="meta-role">豐田仁愛診所院長</span> · 肝膽腸胃內科</div>
+                </div>
+                <button type="button" class="drawer-close-btn" aria-label="收合資歷">
+                  <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div class="drawer-body">
+                <div>
+                  <h4 class="drawer-section-title">學歷與專業證照</h4>
+                  <ul class="drawer-list">
+                    <li>中山醫學大學醫學系學士</li>
+                    <li>中華民國內科專科醫師</li>
+                    <li>中華民國消化內科專科醫師</li>
+                    <li>中華民國消化內視鏡專科醫師</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="drawer-section-title">臨床經歷</h4>
+                  <ul class="drawer-list">
+                    <li>中山醫學大學附設醫院整合醫學病房主任</li>
+                    <li>中山醫學大學附設醫院胃腸肝膽科主治醫師</li>
+                    <li>大里仁愛醫院 / 長庚醫院 消化內科主任</li>
+                    <li>大里仁愛醫院 / 長庚醫院 健康管理中心主任</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="drawer-footer">
+                <button type="button" class="drawer-back-btn">
+                  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                  <span>返回醫師簡介</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. 洪文泓 醫師 -->
+          <article class="doctor-card" data-specialty="肝膽腸胃內科" data-doctor-id="dr-hong">
+            <div class="card-photo-wrap">
+              <img src="https://static.wixstatic.com/media/f229cb_3e89ec905c87458ab6030fdfea30c40c~mv2.png" alt="洪文泓院長" class="card-photo-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">肝膽腸胃內科</div>
+              <div class="card-header-row">
+                <div class="doctor-name-wrap">
+                  <h2 class="doctor-name">洪文泓 醫師</h2>
+                  <span class="role-pill role-director">豐田之山院長</span>
+                </div>
+                <span class="card-arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+              </div>
+              <p class="card-summary">中山醫學大學消化內科主治醫師・內科總醫師・消化內科與內視鏡專科醫師</p>
+              <div class="card-footer">
+                <button type="button" class="card-detail-btn" data-doctor-id="dr-hong" aria-label="查看洪文泓醫師詳細資歷">
+                  <span>詳細資歷</span>
+                  <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="card-detail-drawer" id="drawer-dr-hong" aria-hidden="true">
+              <div class="drawer-header">
+                <div>
+                  <h3 class="drawer-name">洪文泓 醫師</h3>
+                  <div class="drawer-meta"><span class="meta-role">豐田之山院長</span> · 肝膽腸胃內科</div>
+                </div>
+                <button type="button" class="drawer-close-btn" aria-label="收合資歷">
+                  <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div class="drawer-body">
+                <div>
+                  <h4 class="drawer-section-title">學歷與專業證照</h4>
+                  <ul class="drawer-list">
+                    <li>中山醫學大學醫學系學士</li>
+                    <li>中華民國內科專科醫師</li>
+                    <li>中華民國消化內科專科醫師</li>
+                    <li>中華民國消化內視鏡專科醫師</li>
+                    <li>中華民國勞工健檢醫師</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="drawer-section-title">臨床經歷</h4>
+                  <ul class="drawer-list">
+                    <li>中山醫學大學消化內科主治醫師</li>
+                    <li>中山醫學大學內科總醫師</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="drawer-footer">
+                <button type="button" class="drawer-back-btn">
+                  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                  <span>返回醫師簡介</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. 謝旻晃 醫師 -->
+          <article class="doctor-card" data-specialty="新陳代謝內科" data-doctor-id="dr-hsieh">
+            <div class="card-photo-wrap">
+              <img src="https://static.wixstatic.com/media/f229cb_51c71ca5cc92452d9452ec3f5428a03e~mv2.jpg" alt="謝旻晃副院長" class="card-photo-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">新陳代謝內科</div>
+              <div class="card-header-row">
+                <div class="doctor-name-wrap">
+                  <h2 class="doctor-name">謝旻晃 醫師</h2>
+                  <span class="role-pill role-sub-director">豐田仁愛副院長</span>
+                </div>
+                <span class="card-arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+              </div>
+              <p class="card-summary">國立臺灣大學醫學系・中國醫藥大學附設醫院內分泌新陳代謝科主治醫師</p>
+              <div class="card-footer">
+                <button type="button" class="card-detail-btn" data-doctor-id="dr-hsieh" aria-label="查看謝旻晃醫師詳細資歷">
+                  <span>詳細資歷</span>
+                  <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="card-detail-drawer" id="drawer-dr-hsieh" aria-hidden="true">
+              <div class="drawer-header">
+                <div>
+                  <h3 class="drawer-name">謝旻晃 醫師</h3>
+                  <div class="drawer-meta"><span class="meta-role">豐田仁愛診所副院長</span> · 新陳代謝內科</div>
+                </div>
+                <button type="button" class="drawer-close-btn" aria-label="收合資歷">
+                  <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div class="drawer-body">
+                <div>
+                  <h4 class="drawer-section-title">學歷與專業證照</h4>
+                  <ul class="drawer-list">
+                    <li>國立臺灣大學醫學院醫學系畢業</li>
+                    <li>中華民國內科專科醫師</li>
+                    <li>中華民國新陳代謝內科專科醫師</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="drawer-section-title">臨床經歷</h4>
+                  <ul class="drawer-list">
+                    <li>中國醫藥大學附設醫院內分泌暨新陳代謝科主治醫師</li>
+                    <li>中國醫藥大學附設醫院一般內科示範病房病房主治醫師</li>
+                    <li>大里仁愛醫院 / 長庚醫院內分泌暨新陳代謝科主治醫師</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="drawer-footer">
+                <button type="button" class="drawer-back-btn">
+                  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                  <span>返回醫師簡介</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. 徐敏耀 醫師 -->
+          <article class="doctor-card" data-specialty="心臟血管內科" data-doctor-id="dr-hsu">
+            <div class="card-photo-wrap">
+              <img src="https://static.wixstatic.com/media/f229cb_499f6d94eaa244e7af8b8a1a75ed2d12~mv2.jpg" alt="徐敏耀醫師" class="card-photo-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">心臟血管內科</div>
+              <div class="card-header-row">
+                <div class="doctor-name-wrap">
+                  <h2 class="doctor-name">徐敏耀 醫師</h2>
+                </div>
+                <span class="card-arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+              </div>
+              <p class="card-summary">三軍總醫院心臟內科主治醫師・台中仁愛醫院心臟內科主任・中國醫藥大學醫管碩士</p>
+              <div class="card-footer">
+                <button type="button" class="card-detail-btn" data-doctor-id="dr-hsu" aria-label="查看徐敏耀醫師詳細資歷">
+                  <span>詳細資歷</span>
+                  <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="card-detail-drawer" id="drawer-dr-hsu" aria-hidden="true">
+              <div class="drawer-header">
+                <div>
+                  <h3 class="drawer-name">徐敏耀 醫師</h3>
+                  <div class="drawer-meta">心臟血管內科</div>
+                </div>
+                <button type="button" class="drawer-close-btn" aria-label="收合資歷">
+                  <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div class="drawer-body">
+                <div>
+                  <h4 class="drawer-section-title">學歷與專業證照</h4>
+                  <ul class="drawer-list">
+                    <li>國防醫學院醫學系畢業</li>
+                    <li>中國醫藥大學醫管碩士</li>
+                    <li>教育部定講師</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="drawer-section-title">臨床經歷</h4>
+                  <ul class="drawer-list">
+                    <li>三軍總醫院心臟內科主治醫師</li>
+                    <li>三軍總醫院急診部主治醫師</li>
+                    <li>台中仁愛醫院心臟內科主任</li>
+                    <li>大里仁愛醫院心臟內科主治醫師</li>
+                    <li>仁愛暨長庚聯盟合作醫院心臟內科主治醫師</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="drawer-footer">
+                <button type="button" class="drawer-back-btn">
+                  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                  <span>返回醫師簡介</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. 施昇宏 醫師 -->
+          <article class="doctor-card" data-specialty="心臟血管內科" data-doctor-id="dr-shih">
+            <div class="card-photo-wrap">
+              <img src="assets/dr_shih.jpg" alt="施昇宏醫師" class="card-photo-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">心臟血管內科</div>
+              <div class="card-header-row">
+                <div class="doctor-name-wrap">
+                  <h2 class="doctor-name">施昇宏 醫師</h2>
+                </div>
+                <span class="card-arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+              </div>
+              <p class="card-summary">中國醫藥大學醫學系・彰化基督教醫院內科醫師・仁愛醫院心臟內科主治醫師</p>
+              <div class="card-footer">
+                <button type="button" class="card-detail-btn" data-doctor-id="dr-shih" aria-label="查看施昇宏醫師詳細資歷">
+                  <span>詳細資歷</span>
+                  <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="card-detail-drawer" id="drawer-dr-shih" aria-hidden="true">
+              <div class="drawer-header">
+                <div>
+                  <h3 class="drawer-name">施昇宏 醫師</h3>
+                  <div class="drawer-meta">心臟血管內科</div>
+                </div>
+                <button type="button" class="drawer-close-btn" aria-label="收合資歷">
+                  <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div class="drawer-body">
+                <div>
+                  <h4 class="drawer-section-title">學歷與專業證照</h4>
+                  <ul class="drawer-list">
+                    <li>中國醫藥大學醫學系</li>
+                    <li>彰化基督教醫院內科醫師</li>
+                    <li>中華民國內科專科醫師</li>
+                    <li>中華民國心臟血管內科專科醫師</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="drawer-section-title">臨床經歷</h4>
+                  <ul class="drawer-list">
+                    <li>仁愛醫院心臟內科主治醫師</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="drawer-footer">
+                <button type="button" class="drawer-back-btn">
+                  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                  <span>返回醫師簡介</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. 莊明哲 醫師 -->
+          <article class="doctor-card" data-specialty="肝膽腸胃內科" data-doctor-id="dr-chuang">
+            <div class="card-photo-wrap">
+              <img src="https://static.wixstatic.com/media/f229cb_e90f441a72fb43d18cb0f3a9d4133f90~mv2.jpg" alt="莊明哲醫師" class="card-photo-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">肝膽腸胃內科</div>
+              <div class="card-header-row">
+                <div class="doctor-name-wrap">
+                  <h2 class="doctor-name">莊明哲 醫師</h2>
+                </div>
+                <span class="card-arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+              </div>
+              <p class="card-summary">中國醫藥大學附設醫院肝膽腸胃科研究醫師・內科部行政總醫師與主治醫師</p>
+              <div class="card-footer">
+                <button type="button" class="card-detail-btn" data-doctor-id="dr-chuang" aria-label="查看莊明哲醫師詳細資歷">
+                  <span>詳細資歷</span>
+                  <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="card-detail-drawer" id="drawer-dr-chuang" aria-hidden="true">
+              <div class="drawer-header">
+                <div>
+                  <h3 class="drawer-name">莊明哲 醫師</h3>
+                  <div class="drawer-meta">肝膽腸胃內科</div>
+                </div>
+                <button type="button" class="drawer-close-btn" aria-label="收合資歷">
+                  <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div class="drawer-body">
+                <div>
+                  <h4 class="drawer-section-title">學歷與專業證照</h4>
+                  <ul class="drawer-list">
+                    <li>中國醫藥大學中醫系雙主修醫學系</li>
+                    <li>中華民國內科專科醫師</li>
+                    <li>中華民國消化內科專科醫師</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="drawer-section-title">臨床經歷</h4>
+                  <ul class="drawer-list">
+                    <li>中國醫藥大學附設醫院內科部住院醫師</li>
+                    <li>中國醫藥大學附設醫院內科部行政總醫師</li>
+                    <li>中國醫藥大學附設醫院內科部肝膽腸胃科研究醫師</li>
+                    <li>中國醫藥大學附設醫院內科部主治醫師</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="drawer-footer">
+                <button type="button" class="drawer-back-btn">
+                  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                  <span>返回醫師簡介</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. 黃喬偉 醫師 -->
+          <article class="doctor-card" data-specialty="肝膽腸胃內科" data-doctor-id="dr-huang-cw">
+            <div class="card-photo-wrap">
+              <img src="assets/dr_huang_cw.jpg" alt="黃喬偉醫師" class="card-photo-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">肝膽腸胃內科</div>
+              <div class="card-header-row">
+                <div class="doctor-name-wrap">
+                  <h2 class="doctor-name">黃喬偉 醫師</h2>
+                </div>
+                <span class="card-arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+              </div>
+              <p class="card-summary">臺中榮民總醫院胃腸肝膽科專科醫師・中山醫學大學醫學系學士・糖尿病衛教師（CDE）</p>
+              <div class="card-footer">
+                <button type="button" class="card-detail-btn" data-doctor-id="dr-huang-cw" aria-label="查看黃喬偉醫師詳細資歷">
+                  <span>詳細資歷</span>
+                  <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="card-detail-drawer" id="drawer-dr-huang-cw" aria-hidden="true">
+              <div class="drawer-header">
+                <div>
+                  <h3 class="drawer-name">黃喬偉 醫師</h3>
+                  <div class="drawer-meta">肝膽腸胃內科</div>
+                </div>
+                <button type="button" class="drawer-close-btn" aria-label="收合資歷">
+                  <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div class="drawer-body">
+                <div>
+                  <h4 class="drawer-section-title">學歷與專業證照</h4>
+                  <ul class="drawer-list">
+                    <li>中山醫學大學醫學系學士</li>
+                    <li>中華民國內科專科醫師</li>
+                    <li>中華民國消化內科專科醫師</li>
+                    <li>中華民國消化內視鏡專科醫師</li>
+                    <li>糖尿病衛教師執照（CDE）</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="drawer-section-title">臨床經歷</h4>
+                  <ul class="drawer-list">
+                    <li>台中榮民總醫院內科住院醫師</li>
+                    <li>臺中榮民總醫院胃腸肝膽科專科醫師</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="drawer-footer">
+                <button type="button" class="drawer-back-btn">
+                  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                  <span>返回醫師簡介</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10. 林俊豪 醫師 -->
+          <article class="doctor-card" data-specialty="神經內科" data-doctor-id="dr-lin">
+            <div class="card-photo-wrap">
+              <img src="https://static.wixstatic.com/media/f229cb_baca601b0f534e55808a8751c9ec3a1e~mv2.jpg" alt="林俊豪醫師" class="card-photo-img" loading="lazy">
+            </div>
+            <div class="card-body">
+              <div class="card-meta">神經內科</div>
+              <div class="card-header-row">
+                <div class="doctor-name-wrap">
+                  <h2 class="doctor-name">林俊豪 醫師</h2>
+                </div>
+                <span class="card-arrow-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+              </div>
+              <p class="card-summary">台北馬偕神經內科主治醫師・大里仁愛神經內科主任/內科部副主任・品管中心主任</p>
+              <div class="card-footer">
+                <button type="button" class="card-detail-btn" data-doctor-id="dr-lin" aria-label="查看林俊豪醫師詳細資歷">
+                  <span>詳細資歷</span>
+                  <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="card-detail-drawer" id="drawer-dr-lin" aria-hidden="true">
+              <div class="drawer-header">
+                <div>
+                  <h3 class="drawer-name">林俊豪 醫師</h3>
+                  <div class="drawer-meta">神經內科</div>
+                </div>
+                <button type="button" class="drawer-close-btn" aria-label="收合資歷">
+                  <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div class="drawer-body">
+                <div>
+                  <h4 class="drawer-section-title">學歷與專業證照</h4>
+                  <ul class="drawer-list">
+                    <li>台北醫學大學醫學系畢業</li>
+                    <li>中華民國神經內科專科醫師</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="drawer-section-title">臨床經歷</h4>
+                  <ul class="drawer-list">
+                    <li>台北馬偕醫院神經內科住院醫師</li>
+                    <li>台北馬偕醫院神經內科主治醫師</li>
+                    <li>新竹馬偕醫院神經內科主治醫師</li>
+                    <li>大里仁愛醫院神經內科主治醫師</li>
+                    <li>大里仁愛醫院神經內科主任</li>
+                    <li>大里仁愛醫院教研部副主任</li>
+                    <li>大里仁愛醫院內科部副主任</li>
+                    <li>仁愛長庚合作聯盟醫院品管中心主任</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="drawer-footer">
+                <button type="button" class="drawer-back-btn">
+                  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                  <span>返回醫師簡介</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section-teams" id="teamShowcase">
+      <div class="container">
+        <div class="teams-header">
+          <h2 class="teams-heading">我們的醫療團隊</h2>
+          <p class="teams-desc">專業、用心、關懷，我們的團隊致力於提供最優質的醫療服務，守護您與家人的健康。</p>
+        </div>
+
+        <div class="teams-grid">
+          <article class="team-article">
+            <div class="team-photo-wrap">
+              <img src="https://static.wixstatic.com/media/f229cb_aa37cbdde82c4c61b31688b7d6eb72bb~mv2.jpg" alt="專業醫療團隊合照" class="team-photo-img" loading="lazy">
+            </div>
+            <h3 class="team-title">專業醫療團隊</h3>
+            <p class="team-subtitle">團結合作，共同守護健康</p>
+            <p class="team-desc">我們的醫療團隊由各領域專業人士組成，擁有豐富的臨床經驗與專業知識。團隊成員彼此協作，為患者提供全方位的醫療照護服務。</p>
+            <p class="team-values">專業診療 · 團隊合作 · 醫療創新</p>
+          </article>
+
+          <article class="team-article">
+            <div class="team-photo-wrap">
+              <img src="https://static.wixstatic.com/media/f229cb_7e039c35f8794ff69b91d714f2fe8ccb~mv2.jpg" alt="溫馨服務團隊合照" class="team-photo-img" loading="lazy">
+            </div>
+            <h3 class="team-title">溫馨服務團隊</h3>
+            <p class="team-subtitle">以病患為中心的醫療照護</p>
+            <p class="team-desc">我們相信，優質的醫療服務不僅是專業技術，更是人性化的關懷。每位團隊成員都秉持著同理心，致力於提供溫馨、貼心的醫療體驗。</p>
+            <p class="team-values">溫馨照護 · 細心服務 · 全人關懷</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (function() {
+    'use strict';
+
+    var heightNotifyTimer = null;
+    function notifyParentHeight() {
+      if (window.parent === window) return;
+      clearTimeout(heightNotifyTimer);
+      heightNotifyTimer = setTimeout(function() {
+        var height = Math.ceil(document.documentElement.scrollHeight);
+        window.parent.postMessage({ type: 'embed-resize', height: height }, '*');
+      }, 60);
+    }
+
+    function toggleDoctorDrawer(doctorId, shouldExpand) {
+      var card = document.querySelector('.doctor-card[data-doctor-id="' + doctorId + '"]');
+      if (!card) return;
+      if (shouldExpand === undefined) {
+        shouldExpand = !card.classList.contains('is-expanded');
+      }
+
+      var drawer = card.querySelector('.card-detail-drawer');
+      if (shouldExpand) {
+        document.querySelectorAll('.doctor-card.is-expanded').forEach(function(c) {
+          if (c !== card) {
+            c.classList.remove('is-expanded');
+            var d = c.querySelector('.card-detail-drawer');
+            if (d) d.setAttribute('aria-hidden', 'true');
+          }
+        });
+        var body = card.querySelector('.drawer-body');
+        if (body) body.scrollTop = 0;
+        card.classList.add('is-expanded');
+        if (drawer) drawer.setAttribute('aria-hidden', 'false');
+      } else {
+        card.classList.remove('is-expanded');
+        if (drawer) drawer.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    window.toggleDoctorDrawer = toggleDoctorDrawer;
+
+    function filterBySpecialty(specialty, clickedBtn) {
+      document.querySelectorAll('.filter-tab').forEach(function(tab) {
+        tab.classList.remove('active');
+        tab.setAttribute('aria-selected', 'false');
+      });
+      if (clickedBtn) {
+        clickedBtn.classList.add('active');
+        clickedBtn.setAttribute('aria-selected', 'true');
+      }
+
+      document.querySelectorAll('.doctor-card').forEach(function(card) {
+        card.classList.remove('is-expanded');
+        var drawer = card.querySelector('.card-detail-drawer');
+        if (drawer) drawer.setAttribute('aria-hidden', 'true');
+        if (specialty === 'all' || card.dataset.specialty === specialty) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      notifyParentHeight();
+    }
+
+    window.filterBySpecialty = filterBySpecialty;
+
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('.card-personal-link') || e.target.closest('.drawer-site-link')) {
+        return;
+      }
+
+      var closeBtn = e.target.closest('.drawer-back-btn') || e.target.closest('.drawer-close-btn');
+      if (closeBtn) {
+        e.stopPropagation();
+        var parentCard = closeBtn.closest('.doctor-card');
+        if (parentCard && parentCard.dataset.doctorId) {
+          toggleDoctorDrawer(parentCard.dataset.doctorId, false);
+        }
+        return;
+      }
+
+      var detailBtn = e.target.closest('.card-detail-btn');
+      if (detailBtn && detailBtn.dataset.doctorId) {
+        e.stopPropagation();
+        toggleDoctorDrawer(detailBtn.dataset.doctorId, true);
+        return;
+      }
+
+      var card = e.target.closest('.doctor-card');
+      if (card && card.dataset.doctorId) {
+        if (!card.classList.contains('is-expanded')) {
+          toggleDoctorDrawer(card.dataset.doctorId, true);
+        }
+        return;
+      }
+
+      if (!e.target.closest('.doctor-card')) {
+        document.querySelectorAll('.doctor-card.is-expanded').forEach(function(c) {
+          c.classList.remove('is-expanded');
+          var d = c.querySelector('.card-detail-drawer');
+          if (d) d.setAttribute('aria-hidden', 'true');
+        });
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        document.querySelectorAll('.doctor-card.is-expanded').forEach(function(c) {
+          c.classList.remove('is-expanded');
+          var d = c.querySelector('.card-detail-drawer');
+          if (d) d.setAttribute('aria-hidden', 'true');
+        });
+      }
+    });
+
+    function initCursorReflection() {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+      document.querySelectorAll('.filter-tab').forEach(function(el) {
+        el.addEventListener('mousemove', function(e) {
+          var rect = el.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var x = ((e.clientX - rect.left) / rect.width) * 100;
+          var y = ((e.clientY - rect.top) / rect.height) * 100;
+          el.style.setProperty('--mx', x.toFixed(1) + '%');
+          el.style.setProperty('--my', y.toFixed(1) + '%');
+        });
+        el.addEventListener('mouseleave', function() {
+          el.style.setProperty('--mx', '50%');
+          el.style.setProperty('--my', '20%');
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      initCursorReflection();
+      notifyParentHeight();
+      window.addEventListener('resize', notifyParentHeight);
+      if (typeof ResizeObserver !== 'undefined') {
+        var ro = new ResizeObserver(notifyParentHeight);
+        ro.observe(document.body);
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
