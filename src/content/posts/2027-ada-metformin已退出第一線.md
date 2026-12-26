@@ -6,7 +6,6 @@ draft: false
 slug: "2027-ada-metformin已退出第一線"
 order: 16
 coverImage: "【2027 ADA】 Metformin已退出第一線.webp"
-videoId: "gqtlnD-2mio"
 ---
 # **2027 ADA 糖尿病治療**
 
