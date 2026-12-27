@@ -42,10 +42,6 @@ import Layout from '../../layouts/Layout.astro';
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" id="icon-fs"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
           <span class="btn-text-full">全螢幕</span>
         </button>
-        <button class="btn btn-outline" id="btn-toggle-quiz" onclick="toggleQuizMode()">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-          <span class="btn-text-full">3D 測驗</span>
-        </button>
         <button class="btn btn-primary" onclick="reset3DCamera()">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           <span>重設</span>
@@ -446,7 +442,6 @@ import Layout from '../../layouts/Layout.astro';
     let focusBeaconGroup, focusBeaconMesh;
     let activePathology = { gerd: false, ulcer: false, polyp: false, metaplasia: false };
     let selectedId = 'body';
-    let isQuizMode = false, quizTarget = null;
     let raycaster, mouse;
     let gastroscopySplineCurve;
 
@@ -1738,11 +1733,6 @@ import Layout from '../../layouts/Layout.astro';
 
     // Segment Selection
     function selectSegment(id) {
-      if (isQuizMode) {
-        handleQuizClick(id);
-        return;
-      }
-
       selectedId = id;
       const conf = segmentConfigs[id];
       const data = stomachData[id];
@@ -1966,44 +1956,6 @@ import Layout from '../../layouts/Layout.astro';
       msgEl.textContent = msg;
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 2500);
-    }
-
-    const quizCandidates = ['esophagus', 'cardia', 'fundus', 'body', 'antrum', 'pylorus'];
-    function toggleQuizMode() {
-      isQuizMode = !isQuizMode;
-      const btn = document.getElementById('btn-toggle-quiz');
-      if (isQuizMode) {
-        btn.classList.add('btn-primary');
-        btn.classList.remove('btn-outline');
-        btn.textContent = '結束測驗';
-        nextQuizQuestion();
-      } else {
-        btn.classList.remove('btn-primary');
-        btn.classList.add('btn-outline');
-        btn.innerHTML = `
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-          3D 測驗模式
-        `;
-        selectSegment(selectedId);
-      }
-    }
-
-    function nextQuizQuestion() {
-      const idx = Math.floor(Math.random() * quizCandidates.length);
-      quizTarget = quizCandidates[idx];
-      const data = stomachData[quizTarget];
-      showToast(`🎯 請在 3D 空間中找出並點擊：【${data.titleZh}】`);
-    }
-
-    function handleQuizClick(clickedId) {
-      if (clickedId === quizTarget) {
-        showToast('🎉 答對了！非常優秀！');
-        selectSegment(clickedId);
-        setTimeout(nextQuizQuestion, 1400);
-      } else {
-        const clickedName = stomachData[clickedId] ? stomachData[clickedId].titleZh : clickedId;
-        showToast(`❌ 答錯囉！您點到的是【${clickedName}】，旋轉一下角度再試一次！`);
-      }
     }
 
     function animate(time) {

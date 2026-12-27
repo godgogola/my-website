@@ -34,10 +34,6 @@ import Layout from '../../layouts/Layout.astro';
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" id="icon-fs"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
           <span class="btn-text-full">全螢幕</span>
         </button>
-        <button class="btn btn-outline" id="btn-toggle-quiz" onclick="toggleQuizMode()">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-          <span class="btn-text-full">3D 測驗</span>
-        </button>
         <button class="btn btn-primary" onclick="reset3DCamera()">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           <span>重設</span>
@@ -85,9 +81,9 @@ import Layout from '../../layouts/Layout.astro';
           <div class="control-row">
             <div class="control-label-group">
               <span>肝實質透明度 (Tissue Opacity)</span>
-              <span id="txt-opacity-val" class="slider-val">88%</span>
+              <span id="txt-opacity-val" class="slider-val">98%</span>
             </div>
-            <input type="range" id="slider-opacity" min="15" max="100" value="88" oninput="onOpacitySlider(this.value)">
+            <input type="range" id="slider-opacity" min="15" max="100" value="98" oninput="onOpacitySlider(this.value)">
             <div class="slider-subtext-single">
               調低透明度可透視內部 3D 門脈與肝靜脈血管網絡
             </div>
@@ -254,9 +250,9 @@ import Layout from '../../layouts/Layout.astro';
           <div class="control-row" style="margin-bottom: 0;">
             <div class="control-label-group">
               <span style="color: #38bdf8; font-weight: 800;">3D 炸開程度 (Explosion)</span>
-              <span id="txt-explode-val" class="slider-val">30%</span>
+              <span id="txt-explode-val" class="slider-val">0%</span>
             </div>
-            <input type="range" id="slider-explode" min="0" max="100" value="30" oninput="onExplodeSlider(this.value)">
+            <input type="range" id="slider-explode" min="0" max="100" value="0" oninput="onExplodeSlider(this.value)">
             <div class="slider-subtext">
               <span>0% (緊密天然形狀)</span>
               <span>100% (完全炸開)</span>
@@ -499,11 +495,10 @@ import Layout from '../../layouts/Layout.astro';
     let segmentLabelSprites = {};
     let basePositions = {};
     let explodeVectors = {};
-    let vesselGroupPortal, vesselGroupHepatic, falciformMesh;
+    let vesselGroupPortal, vesselGroupHepatic, falciformMesh, gallbladderMesh;
     let selectedId = 's6';
-    let isQuizMode = false, quizTarget = null;
     let raycaster, mouse;
-    let currentOpacity = 0.88;
+    let currentOpacity = 0.98;
 
     /**
      * Gemini 4 Argon: Anatomical 3D Field, Depth Math & Spatial Normal Welding
@@ -544,64 +539,66 @@ import Layout from '../../layouts/Layout.astro';
      * in the global liver domain. Adjacent segments fit together with 0.0000 seam error.
      */
     function evaluateGlobalLiverHull(xi, eta, zeta, edgeBevelFactor) {
-      // 1. Physiological Scissurae Warping
-      const ivcConvergence = 0.08 * (eta * 0.5 + 0.5) * (1.0 - xi * xi) * (0.5 - zeta * 0.3);
-      const portalArch = 0.09 * Math.exp(-xi * xi * 1.8) * (1.0 - eta * eta)
-                       - 0.06 * xi * (1.0 - xi * xi) * (1.0 - eta * eta);
+      // 1. Physiological Scissurae Warping (curved intersegmental fissures matching Image 1)
+      const fissureBow = -0.11 * (1.0 - xi * xi) * (0.30 + 0.70 * eta);
+      const portalCurve = 0.14 * smoothStep(-0.85, 0.85, xi) * (1.0 - eta * eta)
+                        - 0.05 * (1.0 - xi * xi) * (1.0 - eta * eta);
 
-      const wXi = THREE.MathUtils.clamp(xi + ivcConvergence, -1.0, 1.0);
-      const wEta = THREE.MathUtils.clamp(eta + portalArch, -1.0, 1.0);
+      const wXi = THREE.MathUtils.clamp(xi + fissureBow, -1.0, 1.0);
+      const wEta = THREE.MathUtils.clamp(eta + portalCurve, -1.0, 1.0);
       const wZeta = THREE.MathUtils.clamp(zeta, -1.0, 1.0);
 
-      // 2. Asymmetric Spherified-Cube Mapping
+      // 2. Mild Spherified-Cube Rounding (plump organic contour without boxy corners or needle tips)
       const xi2 = wXi * wXi;
       const eta2 = wEta * wEta;
       const zeta2 = wZeta * wZeta;
 
-      const zRoundness = wEta < 0.0 ? 0.38 : 0.48;
-      const sXi = wXi * Math.sqrt(Math.max(0.04, 1.0 - 0.42 * eta2 - 0.36 * zeta2 + 0.24 * eta2 * zeta2));
-      const sEta = wEta * Math.sqrt(Math.max(0.04, 1.0 - 0.38 * xi2 - zRoundness * zeta2 + 0.22 * xi2 * zeta2));
-      const sZeta = wZeta * Math.sqrt(Math.max(0.02, 1.0 - 0.48 * xi2 - 0.48 * eta2 + 0.30 * xi2 * eta2));
+      const sXi = wXi * Math.sqrt(Math.max(0.08, 1.0 - 0.24 * eta2 - 0.26 * zeta2 + 0.12 * eta2 * zeta2));
+      const sEta = wEta * Math.sqrt(Math.max(0.08, 1.0 - 0.22 * xi2 - 0.30 * zeta2 + 0.12 * xi2 * zeta2));
+      const sZeta = wZeta * Math.sqrt(Math.max(0.04, 1.0 - 0.34 * xi2 - 0.34 * eta2 + 0.18 * xi2 * eta2));
 
-      // 3. Map sXi [-1, 1] -> Anatomical X [-3.25, 2.75]
-      const x = sXi < 0.0 ? sXi * 3.25 : sXi * 2.75;
+      // 3. Map sXi [-1, 1] -> Anatomical X [-3.05, 2.85]
+      const x = sXi < 0.0 ? sXi * 3.05 : sXi * 2.85;
 
-      // 4. Anatomical Superior & Inferior Contours
-      const rightDome = 1.68 * Math.exp(-Math.pow((sXi + 0.42) / 0.78, 2));
-      const leftSuperior = 1.12 * Math.max(0.12, 1.0 - Math.pow(Math.max(0.0, sXi + 0.15) / 1.18, 1.45));
-      const cardiacDip = -0.14 * Math.exp(-Math.pow((sXi - 0.12) / 0.28, 2));
-      const yTop = Math.max(0.22, rightDome * 0.55 + leftSuperior * 0.68 + cardiacDip);
+      // 4. Anatomical Superior & Inferior Contours (rounded right dome, right-inferior apex, smooth oblique border)
+      const rightArch = 1.94 - 0.62 * Math.pow((sXi + 0.45) / 0.86, 2);
+      const leftShelf = 1.56 - 0.56 * Math.pow(Math.max(0.0, (sXi - 0.22) / 0.78), 1.85);
+      const topBlend = smoothStep(-0.24, 0.34, sXi);
+      const cardiacDip = -0.09 * Math.exp(-Math.pow((sXi - 0.14) / 0.20, 2));
+      const yTop = THREE.MathUtils.lerp(rightArch, leftShelf, topBlend) + cardiacDip;
 
-      const rightInfDepth = -1.72 * (1.0 - 0.22 * Math.pow(Math.min(0.0, sXi + 0.35), 2));
-      const obliqueSlope = smoothStep(-0.55, 0.95, sXi);
-      const leftApexY = -0.18;
-      const gbNotch = 0.14 * Math.exp(-Math.pow((sXi + 0.02) / 0.14, 2));
-      const umbNotch = 0.08 * Math.exp(-Math.pow((sXi - 0.38) / 0.10, 2));
-      const yBot = THREE.MathUtils.lerp(rightInfDepth, leftApexY, obliqueSlope) + gbNotch + umbNotch;
+      // Inferior border sweeps down to a rounded right-inferior apex (S6/S5) around sXi = -0.72, y ≈ -1.86
+      const obliqueBase = -1.88 + 2.44 * Math.pow(Math.max(0.0, (sXi + 0.76) / 1.76), 0.90);
+      const rightTipRise = 0.82 * Math.pow(Math.max(0.0, (-0.72 - sXi) / 0.28), 2.0);
+      const gbNotch = 0.12 * Math.exp(-Math.pow((sXi + 0.20) / 0.14, 2));
+      const umbNotch = 0.09 * Math.exp(-Math.pow((sXi - 0.36) / 0.10, 2));
+      const yBotRaw = (sXi < -0.72 ? -1.88 + rightTipRise : obliqueBase) + gbNotch + umbNotch;
+      const yBot = Math.min(yBotRaw, yTop - 0.38);
 
       const eta01 = (sEta + 1.0) * 0.5;
-      let y = THREE.MathUtils.lerp(yBot, yTop, eta01);
+      const y = THREE.MathUtils.lerp(yBot, yTop, eta01);
 
-      // 5. Anterior-Posterior Thickness & Visceral Topography (Z)
+      // 5. Organic Anterior-Posterior Thickness & Visceral Topography (Z)
       const latThickness = sXi < 0.0
-        ? (1.05 - 0.18 * Math.pow(-sXi, 1.6))
-        : Math.max(0.22, Math.pow(1.0 - sXi * 0.78, 1.35));
+        ? (1.02 - 0.16 * Math.pow(-sXi, 1.5))
+        : Math.max(0.34, 1.02 - 0.68 * Math.pow(sXi, 1.15));
 
       const verticalWedge = sEta < 0.0
-        ? Math.pow(1.0 + sEta * 0.68, 1.15)
-        : (1.0 - 0.12 * sEta * sEta);
+        ? Math.pow(Math.max(0.18, 1.0 + sEta * 0.55), 1.05)
+        : (1.0 - 0.10 * sEta * sEta);
 
-      const halfDepth = 1.38 * latThickness * verticalWedge;
+      const halfDepth = 1.32 * latThickness * verticalWedge;
 
-      const costalWrap = -0.22 * Math.pow(Math.max(0.0, -sXi - 0.2), 1.5);
+      const antConvex = 0.16 * (1.0 - 0.4 * sXi * sXi) * (1.0 - 0.3 * sEta * sEta);
+      const costalWrap = -0.18 * Math.pow(Math.max(0.0, -sXi - 0.22), 1.5);
       const renalFossa = (sXi < -0.15 && sEta < 0.25 && sZeta < 0.0)
-        ? 0.34 * (-sZeta) * Math.exp(-Math.pow((sXi + 0.58) / 0.36, 2) - Math.pow((sEta + 0.32) / 0.45, 2))
+        ? 0.30 * (-sZeta) * Math.exp(-Math.pow((sXi + 0.58) / 0.36, 2) - Math.pow((sEta + 0.32) / 0.45, 2))
         : 0.0;
       const gastricFossa = (sXi > 0.25 && sZeta < 0.0)
-        ? 0.20 * (-sZeta) * Math.exp(-Math.pow((sXi - 0.62) / 0.35, 2) - Math.pow((sEta + 0.15) / 0.55, 2))
+        ? 0.18 * (-sZeta) * Math.exp(-Math.pow((sXi - 0.62) / 0.35, 2) - Math.pow((sEta + 0.15) / 0.55, 2))
         : 0.0;
 
-      let z = sZeta * halfDepth + costalWrap + renalFossa + gastricFossa;
+      let z = sZeta * halfDepth + (sZeta > 0.0 ? antConvex * sZeta : 0.0) + costalWrap + renalFossa + gastricFossa;
       z *= edgeBevelFactor;
 
       return new THREE.Vector3(x, y, z);
@@ -747,6 +744,7 @@ import Layout from '../../layouts/Layout.astro';
       setTimeout(() => setSteatosisStage(0), 100);
       build3DVessels();
       buildFalciformLigament();
+      buildGallbladder();
 
       // 6. Raycast
       raycaster = new THREE.Raycaster();
@@ -759,7 +757,7 @@ import Layout from '../../layouts/Layout.astro';
       window.addEventListener('resize', onWindowResize);
 
       // Init explode and selection
-      onExplodeSlider(30);
+      onExplodeSlider(0);
       selectSegment('s6');
 
       setTimeout(onWindowResize, 100);
@@ -813,7 +811,7 @@ import Layout from '../../layouts/Layout.astro';
         const zeta = wLoc;
 
         const distToInternalEdge = Math.min(1.0 - Math.abs(uLoc), 1.0 - Math.abs(vLoc));
-        const edgeBevelFactor = 1.0 - 0.022 * Math.exp(-distToInternalEdge * 14.0) * (1.0 - wLoc * wLoc);
+        const edgeBevelFactor = 1.0 - 0.038 * Math.exp(-distToInternalEdge * 18.0) * (1.0 - wLoc * wLoc);
 
         const mapped = evaluateGlobalLiverHull(xi, eta, zeta, edgeBevelFactor);
         pos.setXYZ(i, mapped.x, mapped.y, mapped.z);
@@ -828,22 +826,22 @@ import Layout from '../../layouts/Layout.astro';
      */
     function createHepaticParenchymaMaterial(initialOpacity) {
       const mat = new THREE.MeshPhysicalMaterial({
-        color: 0xa83828,            // Deep oxygenated hepatic parenchyma base
-        roughness: 0.26,            // Moist visceral surface
+        color: 0x7e2a18,            // Rich anatomical reddish-brown hepatic parenchyma
+        roughness: 0.28,            // Moist visceral surface
         metalness: 0.02,
-        clearcoat: 0.88,            // Glistening Glisson's serous capsule
-        clearcoatRoughness: 0.14,
-        reflectivity: 0.75,
+        clearcoat: 0.72,            // Glistening Glisson's serous capsule
+        clearcoatRoughness: 0.20,
+        reflectivity: 0.70,
         transparent: true,
-        opacity: initialOpacity !== undefined ? initialOpacity : 1.0,
+        opacity: initialOpacity !== undefined ? initialOpacity : 0.98,
         side: THREE.DoubleSide
       });
 
       mat.userData.sssUniforms = {
-        uSSSColor: { value: new THREE.Color(0xe63926) },     // Warm arterial subsurface scatter
-        uDeepParenchyma: { value: new THREE.Color(0x52100c) }, // Deep venous hepatic core
+        uSSSColor: { value: new THREE.Color(0xb84326) },     // Warm hepatic subsurface scatter
+        uDeepParenchyma: { value: new THREE.Color(0x3b1008) }, // Deep venous hepatic core
         uCapsuleFresnel: { value: new THREE.Color(0xffd6cc) }, // Wet serosal rim highlight
-        uSSSIntensity: { value: 0.68 }
+        uSSSIntensity: { value: 0.40 }
       };
 
       mat.onBeforeCompile = function (shader) {
@@ -929,7 +927,7 @@ import Layout from '../../layouts/Layout.astro';
 
              float emissiveStrength = length(totalEmissiveRadiance);
              vec3 selectionRim = emissiveStrength > 0.01
-               ? totalEmissiveRadiance * pow(1.0 - ndotv, 2.0) * 0.85
+               ? totalEmissiveRadiance * pow(1.0 - ndotv, 2.0) * 0.45
                : vec3(0.0);
 
              gl_FragColor.rgb += sssContribution + capsuleSheen + selectionRim;
@@ -948,12 +946,12 @@ import Layout from '../../layouts/Layout.astro';
       name: '正常健康肝臟 (Normal Liver)',
       reversibility: 'reversible',
       reversibilityText: '🟢 100% 理想狀態',
-      color: 0xa83828,
-      roughness: 0.26,
-      clearcoat: 0.88,
+      color: 0x7e2a18,
+      roughness: 0.28,
+      clearcoat: 0.72,
       metalness: 0.02,
-      sssColor: 0xe63926,
-      deepColor: 0x52100c,
+      sssColor: 0xb84326,
+      deepColor: 0x3b1008,
       scale: 1.0,
       pathology: '肝細胞排列整齊呈放射狀肝索，三酸甘油脂累積 < 5%，無發炎或纖維化。',
       clinical: 'ALT / AST 肝功能正常，超音波影像穿透良好、深部無衰減、腎實質對比清晰。',
@@ -1182,7 +1180,14 @@ import Layout from '../../layouts/Layout.astro';
         segmentMeshes[key] = mesh;
 
         const sprite = createTextSprite(config.label);
-        sprite.position.set(config.labelOffset[0], config.labelOffset[1], config.labelOffset[2]);
+        if (key === 's1') {
+          sprite.position.set(config.labelOffset[0], config.labelOffset[1], config.labelOffset[2]);
+        } else {
+          const midXi = (config.xiRange[0] + config.xiRange[1]) * 0.5;
+          const midEta = (config.etaRange[0] + config.etaRange[1]) * 0.5;
+          const surfPt = evaluateGlobalLiverHull(midXi, midEta, 1.0, 1.0);
+          sprite.position.set(surfPt.x, surfPt.y, surfPt.z + 0.18);
+        }
         mesh.add(sprite);
         segmentLabelSprites[key] = sprite;
       });
@@ -1280,35 +1285,35 @@ import Layout from '../../layouts/Layout.astro';
       };
 
       // ── 1. HEPATIC VEINS (Blue - Intersegmental Scissurae Drainage to Suprahepatic IVC) ──
-      // Retrohepatic Inferior Vena Cava (IVC)
+      // Retrohepatic Inferior Vena Cava (IVC - peeking cleanly above superior notch and below S4)
       addVesselTo(vesselGroupHepatic, [
-        [-0.32, -1.55, -0.98], [-0.36, -0.45, -0.92], [-0.35, 0.55, -0.82], [-0.30, 1.55, -0.65]
-      ], 0.26, 0.29, hepaticVeinMat, 32, false);
+        [0.08, -2.05, -0.95], [0.06, -0.65, -0.95], [0.08, 0.70, -0.92], [0.10, 2.05, -0.88]
+      ], 0.26, 0.28, hepaticVeinMat, 32, false);
 
       // Right Hepatic Vein (RHV - runs in right scissura between S7/S6 and S8/S5)
       addVesselTo(vesselGroupHepatic, [
-        [-0.34, 1.32, -0.62], [-0.88, 0.95, -0.35], [-1.32, 0.35, -0.10],
-        [-1.58, -0.38, 0.05], [-1.95, -1.05, 0.12]
+        [0.04, 1.38, -0.78], [-0.82, 0.96, -0.35], [-1.32, 0.35, -0.10],
+        [-1.58, -0.38, 0.05], [-1.85, -0.98, 0.10]
       ], 0.13, 0.022, hepaticVeinMat, 40, true);
       // RHV Superior S7 Tributary
       addVesselTo(vesselGroupHepatic, [
-        [-1.02, 0.78, -0.28], [-1.65, 0.92, -0.22], [-2.25, 0.82, -0.10]
+        [-0.98, 0.80, -0.28], [-1.62, 0.92, -0.20], [-2.18, 0.86, -0.08]
       ], 0.068, 0.016, hepaticVeinMat, 24, true);
 
       // Middle Hepatic Vein (MHV - runs along Cantlie's line x ≈ 0 between S8/S5 and S4)
       addVesselTo(vesselGroupHepatic, [
-        [-0.22, 1.30, -0.58], [-0.10, 0.85, -0.15], [-0.04, 0.20, 0.18],
-        [-0.08, -0.52, 0.32], [-0.18, -1.12, 0.35]
+        [0.06, 1.36, -0.74], [-0.04, 0.88, -0.20], [-0.06, 0.25, 0.14],
+        [-0.12, -0.36, 0.24], [-0.22, -0.78, 0.26]
       ], 0.12, 0.020, hepaticVeinMat, 40, true);
 
-      // Left Hepatic Vein (LHV - drains S2/S3 & S4a along left scissura)
+      // Left Hepatic Vein (LHV - drains S2/S3 & S4a inside the curved left lobe)
       addVesselTo(vesselGroupHepatic, [
-        [-0.18, 1.30, -0.58], [0.42, 1.02, -0.25], [0.98, 0.58, 0.02],
-        [1.52, 0.15, 0.14], [1.98, -0.35, 0.18]
+        [0.08, 1.34, -0.74], [0.46, 1.12, -0.26], [0.98, 0.82, 0.02],
+        [1.52, 0.62, 0.12], [2.02, 0.56, 0.14]
       ], 0.11, 0.020, hepaticVeinMat, 36, true);
       // LHV S2 Superior Tributary
       addVesselTo(vesselGroupHepatic, [
-        [0.72, 0.82, -0.12], [1.38, 0.72, 0.05], [1.95, 0.55, 0.10]
+        [0.72, 0.96, -0.10], [1.38, 0.96, 0.06], [1.98, 0.86, 0.10]
       ], 0.062, 0.015, hepaticVeinMat, 24, true);
 
       scene.add(vesselGroupHepatic);
@@ -1344,57 +1349,112 @@ import Layout from '../../layouts/Layout.astro';
         [-0.95, -0.04, -0.05], [-1.65, -0.38, -0.15], [-2.25, -0.88, -0.05]
       ], 0.085, 0.018, portalVeinMat, 30, true);
 
-      // Left Portal Vein (LPV Transverse + Umbilical Portion at Rex Recess)
+      // Left Portal Vein (LPV Transverse + Umbilical Portion at Rex Recess, seated inside left lobe)
       addVesselTo(vesselGroupPortal, [
-        [0.0, -0.18, -0.22], [0.55, -0.04, -0.12], [0.95, 0.02, 0.12], [1.02, -0.22, 0.35]
+        [0.0, -0.18, -0.22], [0.55, 0.18, -0.10], [0.96, 0.42, 0.08], [1.04, 0.24, 0.22]
       ], 0.12, 0.075, portalVeinMat, 28, true);
 
       // P1 (Caudate Branch -> S1)
       addVesselTo(vesselGroupPortal, [
-        [0.22, -0.10, -0.20], [0.05, 0.28, -0.58], [-0.05, 0.62, -0.82]
+        [0.22, -0.05, -0.20], [0.05, 0.30, -0.58], [-0.05, 0.62, -0.82]
       ], 0.048, 0.014, portalVeinMat, 20, true);
 
-      // P4a & P4b (Medial Branches -> S4a / S4b)
+      // P4a & P4b (Medial Branches -> S4a / S4b, kept strictly inside S4)
       addVesselTo(vesselGroupPortal, [
-        [0.88, 0.0, 0.08], [0.58, 0.38, 0.32], [0.48, 0.72, 0.45]
+        [0.86, 0.34, 0.06], [0.58, 0.66, 0.28], [0.46, 0.94, 0.38]
       ], 0.062, 0.016, portalVeinMat, 24, true);
       addVesselTo(vesselGroupPortal, [
-        [0.95, -0.12, 0.24], [0.62, -0.48, 0.42], [0.48, -0.82, 0.48]
+        [0.94, 0.24, 0.18], [0.64, 0.02, 0.32], [0.46, -0.18, 0.36]
       ], 0.062, 0.016, portalVeinMat, 24, true);
 
-      // P2 (Left Lateral Superior -> S2)
+      // P2 (Left Lateral Superior -> S2, tucked inside upper rounded left lobe)
       addVesselTo(vesselGroupPortal, [
-        [0.92, 0.02, 0.08], [1.45, 0.28, 0.12], [1.98, 0.48, 0.14]
+        [0.94, 0.42, 0.06], [1.46, 0.70, 0.10], [2.00, 0.86, 0.12]
       ], 0.075, 0.016, portalVeinMat, 26, true);
 
-      // P3 (Left Lateral Inferior -> S3)
+      // P3 (Left Lateral Inferior -> S3, tucked inside lower rounded left lobe)
       addVesselTo(vesselGroupPortal, [
-        [0.98, -0.15, 0.28], [1.48, -0.35, 0.26], [1.95, -0.48, 0.20]
+        [1.00, 0.28, 0.18], [1.48, 0.38, 0.20], [1.98, 0.56, 0.14]
       ], 0.075, 0.016, portalVeinMat, 26, true);
 
       scene.add(vesselGroupPortal);
     }
 
     function buildFalciformLigament() {
-      const geom = new THREE.PlaneGeometry(0.12, 2.5, 8, 8);
-      const pos = geom.attributes.position;
-      for (let i = 0; i < pos.count; i++) {
-        const y = pos.getY(i);
-        pos.setZ(i, Math.sin((y + 1.2) * 1.4) * 0.35 + 0.4);
+      const rows = 28;
+      const positions = [];
+      const uvs = [];
+      const indices = [];
+
+      for (let i = 0; i <= rows; i++) {
+        const t = i / rows; // 0 = bottom (round ligament), 1 = top
+        const eta = THREE.MathUtils.lerp(-0.98, 0.98, t);
+        // Slightly wider at the bottom round-ligament margin and tapering at the top
+        const halfWidthXi = THREE.MathUtils.lerp(0.044, 0.022, t);
+        const pLeft = evaluateGlobalLiverHull(0.38 - halfWidthXi, eta, 1.0, 1.0);
+        const pRight = evaluateGlobalLiverHull(0.38 + halfWidthXi, eta, 1.0, 1.0);
+
+        positions.push(pLeft.x, pLeft.y, pLeft.z + 0.045);
+        positions.push(pRight.x, pRight.y, pRight.z + 0.045);
+        uvs.push(0, t, 1, t);
+
+        if (i < rows) {
+          const a = i * 2;
+          const b = a + 1;
+          const c = a + 2;
+          const d = a + 3;
+          indices.push(a, b, d, a, d, c);
+        }
       }
+
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geom.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geom.setIndex(indices);
       geom.computeVertexNormals();
 
-      const mat = new THREE.MeshStandardMaterial({
-        color: 0xe2e8f0,
-        roughness: 0.3,
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: 0xf1f5f9,
+        roughness: 0.25,
+        clearcoat: 0.65,
+        clearcoatRoughness: 0.18,
         transparent: true,
-        opacity: 0.65,
+        opacity: 0.94,
         side: THREE.DoubleSide
       });
 
       falciformMesh = new THREE.Mesh(geom, mat);
-      falciformMesh.position.set(1.15, 0.0, 0.3);
       scene.add(falciformMesh);
+    }
+
+    function buildGallbladder() {
+      // Smooth pear-shaped gallbladder via LatheGeometry
+      const pts = [
+        new THREE.Vector2(0.0, -0.58),
+        new THREE.Vector2(0.16, -0.55),
+        new THREE.Vector2(0.28, -0.44),
+        new THREE.Vector2(0.34, -0.25),
+        new THREE.Vector2(0.31, -0.02),
+        new THREE.Vector2(0.22, 0.22),
+        new THREE.Vector2(0.13, 0.40),
+        new THREE.Vector2(0.07, 0.56),
+        new THREE.Vector2(0.0, 0.59)
+      ];
+      const geom = new THREE.LatheGeometry(pts, 28);
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: 0x16a34a,
+        emissive: 0x052e16,
+        emissiveIntensity: 0.25,
+        roughness: 0.22,
+        clearcoat: 0.85,
+        clearcoatRoughness: 0.14
+      });
+
+      gallbladderMesh = new THREE.Mesh(geom, mat);
+      // Positioned in the gallbladder fossa so the emerald fundus peeks out below the S5/S4 border
+      gallbladderMesh.position.set(-0.46, -1.06, -0.04);
+      gallbladderMesh.rotation.set(0.38, 0.0, -0.22);
+      scene.add(gallbladderMesh);
     }
 
     function onExplodeSlider(val) {
@@ -1431,11 +1491,6 @@ import Layout from '../../layouts/Layout.astro';
     }
 
     function selectSegment(id) {
-      if (isQuizMode) {
-        handleQuizClick(id);
-        return;
-      }
-
       selectedId = id;
       const data = couinaudData[id];
       if (!data) return;
@@ -1447,9 +1502,9 @@ import Layout from '../../layouts/Layout.astro';
       Object.keys(segmentMeshes).forEach(key => {
         const mesh = segmentMeshes[key];
         if (key === id) {
-          mesh.material.emissive.setHex(0x00e5ff);
-          mesh.material.emissiveIntensity = 0.55;
-          mesh.material.opacity = Math.max(currentOpacity, 0.95);
+          mesh.material.emissive.setHex(0x38bdf8);
+          mesh.material.emissiveIntensity = 0.22;
+          mesh.material.opacity = Math.max(currentOpacity, 0.98);
         } else {
           mesh.material.emissive.setHex(0x000000);
           mesh.material.emissiveIntensity = 0.0;
@@ -1508,8 +1563,8 @@ import Layout from '../../layouts/Layout.astro';
     function reset3DCamera() {
       setPresetView('anterior');
       const slider = document.getElementById('slider-explode');
-      if (slider) slider.value = 30;
-      onExplodeSlider(30);
+      if (slider) slider.value = 0;
+      onExplodeSlider(0);
       selectSegment('s6');
       showToast('已重設為 3D 正面標準視角');
     }
@@ -1615,44 +1670,6 @@ import Layout from '../../layouts/Layout.astro';
       msgEl.textContent = msg;
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 2500);
-    }
-
-    const quizCandidates = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'];
-    function toggleQuizMode() {
-      isQuizMode = !isQuizMode;
-      const btn = document.getElementById('btn-toggle-quiz');
-      if (isQuizMode) {
-        btn.classList.add('btn-primary');
-        btn.classList.remove('btn-outline');
-        btn.textContent = '結束測驗';
-        nextQuizQuestion();
-      } else {
-        btn.classList.remove('btn-primary');
-        btn.classList.add('btn-outline');
-        btn.innerHTML = `
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-          3D 測驗模式
-        `;
-        selectSegment(selectedId);
-      }
-    }
-
-    function nextQuizQuestion() {
-      const idx = Math.floor(Math.random() * quizCandidates.length);
-      quizTarget = quizCandidates[idx];
-      const data = couinaudData[quizTarget];
-      showToast(`🎯 請在 3D 空間中找出並點擊：【${data.titleZh}】`);
-    }
-
-    function handleQuizClick(clickedId) {
-      if (clickedId === quizTarget) {
-        showToast('🎉 答對了！非常優秀！');
-        selectSegment(clickedId);
-        setTimeout(nextQuizQuestion, 1400);
-      } else {
-        const clickedName = couinaudData[clickedId] ? couinaudData[clickedId].titleZh : clickedId;
-        showToast(`❌ 答錯囉！您點到的是【${clickedName}】，旋轉一下角度再試一次！`);
-      }
     }
 
     function animate(time) {
