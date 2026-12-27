@@ -78,6 +78,19 @@ export function getVideoSectionType(category: string): 'medical' | 'book' {
 
 export const videos: VideoItem[] = [
   {
+    id: 'clqi2V-WO6s',
+    title: '膽固醇高沒症狀，能晚點再吃藥嗎？30年追蹤實證：降血脂藥早期治療的「遺產效應」｜黃冠智醫師',
+    description: '門診常有患者問：「膽固醇偏高但身體沒有不舒服，能不能等以後再吃藥？」但高膽固醇造成的動脈硬化，在早期往往沒有症狀。2026 年 12 月《JAMA》長達 30 年追蹤研究證實，早期使用降血脂藥能帶來持續護心的「遺產效應」，大幅降低未來心血管死亡與心肌梗塞風險！',
+    category: '高血脂',
+    duration: '0:33',
+    url: 'https://www.youtube.com/watch?v=clqi2V-WO6s',
+    featured: true,
+    order: 1,
+    thumbnail: '/images/【實証】降血脂藥要不要早期治療.webp',
+    articleSlug: '實証降血脂藥要不要早期治療',
+    articleTitle: '【實証】降血脂藥要不要早期治療',
+  },
+  {
     id: 'gqtlnD-2mio',
     title: '2027 糖尿病指引大洗牌！Metformin 退出第一線，最新護心護腎用藥一次看｜黃冠智醫師',
     description: '過去幾十年來，二甲雙胍（Metformin）一直是第 2 型糖尿病的第一線預設用藥。但美國糖尿病學會（ADA）最新發布的《2027 年糖尿病照護標準》迎來重大調整：二甲雙胍原則上改列第三線，第一線優先建議 SGLT2 抑制劑或 GLP-1 受體促效劑，提早保護心臟與腎臟健康！',
