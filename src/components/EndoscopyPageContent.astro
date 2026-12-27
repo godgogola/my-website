@@ -101,691 +101,472 @@ const extraVideos = [
 
 <div class:list={['endoscopy-special-container', { 'embed-mode': isEmbed }]}>
   <!-- ═══════════════════════════════════════════════════
-       1. HERO 專題主視覺區
+       1. FULL-BLEED EDITORIAL HERO
   ═══════════════════════════════════════════════════ -->
   <section class="endo-hero">
     <div class="endo-hero-inner">
-      <h1 class="endo-hero-title">
-        舒眠無痛腸胃鏡 <span class="highlight-text">守護全消化道健康</span>
-      </h1>
+      <h1 class="endo-hero-title">舒眠無痛腸胃鏡：守護全消化道健康</h1>
+      <p class="endo-hero-subtitle">
+        專科醫師親自操作，整合舒眠鎮靜、醫療級 CO2 減脹與個人化清腸試算工具。
+      </p>
 
-      <!-- 快速跳轉錨點 -->
-      <div class="endo-quick-anchors">
-        <a href="#video-showcase" class="anchor-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          觀看衛教影音
+      <nav class="endo-index-bar" aria-label="章節快捷跳轉">
+        <a href="#video-showcase" class="endo-index-cell">
+          <span class="endo-index-num">01</span>
+          <span class="endo-index-label">觀看衛教影音</span>
         </a>
-        <a href="#prep-calculator" class="anchor-btn primary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          個人化清腸試算
+        <a href="#prep-calculator" class="endo-index-cell">
+          <span class="endo-index-num">02</span>
+          <span class="endo-index-label">個人化清腸試算</span>
         </a>
-        <a href="#diet-guide" class="anchor-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          低渣飲食速查
+        <a href="#diet-guide" class="endo-index-cell">
+          <span class="endo-index-num">03</span>
+          <span class="endo-index-label">低渣飲食速查</span>
         </a>
-        <a href="#flow-steps" class="anchor-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          檢查流程說明
+        <a href="#flow-steps" class="endo-index-cell">
+          <span class="endo-index-num">04</span>
+          <span class="endo-index-label">檢查流程說明</span>
         </a>
-      </div>
+      </nav>
     </div>
   </section>
 
   <!-- ═══════════════════════════════════════════════════
-       2. 診所醫療品質四大王牌特色
+       2. 診所醫療品質四大核心特色 (2×2 Hairline Grid)
   ═══════════════════════════════════════════════════ -->
-  <section class="endo-features-section">
-    <div class="section-heading">
-      <h2 class="main-heading">為什麼選擇豐田診所無痛腸胃鏡？</h2>
-      <p class="desc-heading">超越傳統健檢的細膩照護，兼具醫學中心等級的儀器設備與基層診所的親切便利。</p>
-    </div>
+  <section class="endo-band">
+    <div class="endo-section-inner endo-features-section">
+      <div class="section-heading">
+        <h2 class="main-heading">為什麼選擇豐田診所無痛腸胃鏡？</h2>
+        <p class="desc-heading">超越傳統健檢的細膩照護，兼具醫學中心等級的儀器設備與基層診所的親切便利。</p>
+      </div>
 
-    <div class="features-grid">
-      <!-- 特色 1 -->
-      <div class="feature-card">
-        <div class="feature-card-top">
-          <span class="feature-icon-badge" aria-hidden="true">💤</span>
+      <div class="features-grid">
+        <div class="feature-cell">
+          <p class="feature-meta">01 · 鎮靜照護</p>
           <h3 class="card-title">安全靜脈舒眠麻醉</h3>
+          <p class="card-desc">
+            並非插管全身麻醉，而是使用安全短效的靜脈鎮靜藥物。檢查過程如同小睡片刻，全程由受過專業急救與鎮靜訓練的醫護團隊密集監測血壓、心跳與血氧，無痛、無嘔吐反射、無恐懼。
+          </p>
         </div>
-        <p class="card-desc">
-          並非插管全身麻醉，而是使用安全短效的靜脈鎮靜藥物。檢查過程如同小睡片刻，全程由受過專業急救與鎮靜訓練的醫護團隊密集監測血壓、心跳與血氧，無痛、無嘔吐反射、無恐懼。
-        </p>
-      </div>
 
-      <!-- 特色 2 -->
-      <div class="feature-card highlight">
-        <div class="popular-tag">大幅減脹</div>
-        <div class="feature-card-top">
-          <span class="feature-icon-badge highlight-icon" aria-hidden="true">🫧</span>
+        <div class="feature-cell">
+          <p class="feature-meta meta-accent">02 · 大幅減脹</p>
           <h3 class="card-title">醫療級 CO2 充氣系統</h3>
+          <p class="card-desc">
+            大腸鏡需充氣撐開腸道皺褶以利觀察。傳統灌入空氣難以吸收，術後常腹脹劇痛數小時；我們全面採用<strong>醫療級二氧化碳 (CO2)</strong>，人體吸收速度比空氣快 150 倍，檢查後迅速自然消脹、極速舒緩。
+          </p>
         </div>
-        <p class="card-desc">
-          大腸鏡需充氣撐開腸道皺褶以利觀察。傳統灌入空氣難以吸收，術後常腹脹劇痛數小時；我們全面採用<strong>醫療級二氧化碳 (CO2)</strong>，人體吸收速度比空氣快 150 倍，檢查後迅速自然消脹、極速舒緩。
-        </p>
-      </div>
 
-      <!-- 特色 3 -->
-      <div class="feature-card">
-        <div class="optical-tag">Fujifilm 6000</div>
-        <div class="feature-card-top">
-          <span class="feature-icon-badge" aria-hidden="true">🔬</span>
+        <div class="feature-cell">
+          <p class="feature-meta">03 · Fujifilm 6000</p>
           <h3 class="card-title">高解析 LCI / BLI 光學影像系統</h3>
-        </div>
-        <p class="card-desc">
-          引進日本 <strong>Fujifilm ELUXEO™ 數位高解析內視鏡</strong>，搭載<strong>連結色彩影像 (LCI)</strong> 與<strong>藍光影像 (BLI)</strong> 光學技術。可強化黏膜微差色澤、清晰顯現表層微血管與腺管結構，及時揪出早期平坦型微小腺瘤，防患大腸癌於未然。
+          <p class="card-desc">
+            引進日本 <strong>Fujifilm ELUXEO™ 數位高解析內視鏡</strong>，搭載<strong>連結色彩影像 (LCI)</strong> 與<strong>藍光影像 (BLI)</strong> 光學技術。可強化黏膜微差色澤、清晰顯現表層微血管與腺管結構，及時揪出早期平坦型微小腺瘤，防患大腸癌於未然。
+          </p>
           <a
             href={isEmbed ? 'https://drhuanggi.vercel.app/posts/豐田診所內視鏡介紹' : '/posts/豐田診所內視鏡介紹'}
             target={isEmbed ? '_blank' : undefined}
             rel={isEmbed ? 'noopener noreferrer' : undefined}
             class="feature-inline-link"
-          >了解 LCI / BLI 技術 ➔</a>
-        </p>
-      </div>
-
-      <!-- 特色 4 -->
-      <div class="feature-card">
-        <div class="feature-card-top">
-          <span class="feature-icon-badge" aria-hidden="true">⚕️</span>
-          <h3 class="card-title">當日瘜肉評估與微創切除</h3>
+          >了解 LCI / BLI 技術 →</a>
         </div>
-        <p class="card-desc">
-          檢查中若發現大腸瘜肉，經醫師專業評估符合適應症者，即可採<strong>微創冷切除／熱切除技術</strong>當場切除並送病理化驗。免除二次回診奔波與重新清腸服藥的痛苦。
-        </p>
+
+        <div class="feature-cell">
+          <p class="feature-meta">04 · 微創處置</p>
+          <h3 class="card-title">當日瘜肉評估與微創切除</h3>
+          <p class="card-desc">
+            檢查中若發現大腸瘜肉，經醫師專業評估符合適應症者，即可採<strong>微創冷切除／熱切除技術</strong>當場切除並送病理化驗。免除二次回診奔波與重新清腸服藥的痛苦。
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ═══════════════════════════════════════════════════
-       3. 核心衛教影音專題 SHOWCASE (以《無痛腸胃鏡》為首 + 四大清腸影片)
+       3. 核心衛教影音專題 SHOWCASE (Full-Bleed Dark Marine)
   ═══════════════════════════════════════════════════ -->
-  <section class="endo-video-showcase" id="video-showcase">
-    <div class="section-heading">
-      <h2 class="main-heading">動物農莊 · 內視鏡與清腸影音教室</h2>
-      <p class="desc-heading">由動物界專科醫師出診，以 1 分鐘生動實證短片為您說解檢查大小事。</p>
-    </div>
+  <section class="endo-video-band" id="video-showcase">
+    <div class="endo-section-inner">
+      <div class="section-heading dark-heading">
+        <h2 class="main-heading">動物農莊 · 內視鏡與清腸影音教室</h2>
+        <p class="desc-heading">由動物界專科醫師出診，以 1 分鐘生動實證短片解說檢查大小事。</p>
+      </div>
 
-    <div class="showcase-container">
-      <!-- 主播放焦點視窗 -->
-      <div class="player-main-card">
-        <div class="video-responsive-wrap">
-          <iframe
-            id="mainPlayerIframe"
-            src={`https://www.youtube.com/embed/${mainVideo.id}?rel=0&enablejsapi=1`}
-            title={mainVideo.title}
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-          ></iframe>
+      <div class="showcase-container">
+        <div class="player-main-card">
+          <div class="video-responsive-wrap">
+            <iframe
+              id="mainPlayerIframe"
+              src={`https://www.youtube.com/embed/${mainVideo.id}?rel=0&enablejsapi=1`}
+              title={mainVideo.title}
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="player-info-bar">
+            <h3 class="player-active-title" id="activeVideoTitle">{mainVideo.title}</h3>
+            <p class="player-active-desc" id="activeVideoDesc">{mainVideo.description}</p>
+          </div>
         </div>
-        <div class="player-info-bar">
-          <h3 class="player-active-title" id="activeVideoTitle">{mainVideo.title}</h3>
-          <p class="player-active-desc" id="activeVideoDesc">{mainVideo.description}</p>
+
+        <div class="showcase-playlist">
+          <div class="playlist-header">
+            <span class="playlist-title">核心清腸與檢查短影音</span>
+          </div>
+
+          <button
+            type="button"
+            class="playlist-item active"
+            data-video-id={mainVideo.id}
+            data-video-title={mainVideo.title}
+            data-video-desc={mainVideo.description}
+          >
+            <div class="item-thumb-wrap">
+              <img src={`https://i.ytimg.com/vi/${mainVideo.id}/hqdefault.jpg`} alt={mainVideo.title} loading="lazy" />
+            </div>
+            <div class="item-meta">
+              <span class="item-tag">主打推薦</span>
+              <div class="item-title">{mainVideo.title}</div>
+              <p class="item-desc">安心睡眠中完成，無懼鏡檢不適。</p>
+            </div>
+          </button>
+
+          {coreBowelVideos.map((video) => (
+            <button
+              type="button"
+              class="playlist-item"
+              data-video-id={video.id}
+              data-video-title={video.title}
+              data-video-desc={video.desc}
+            >
+              <div class="item-thumb-wrap">
+                <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={video.title} loading="lazy" />
+              </div>
+              <div class="item-meta">
+                <span class="item-tag">{video.tag}</span>
+                <div class="item-title">{video.title}</div>
+                <p class="item-desc">{video.desc}</p>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       4. 大腸鏡檢個人化時間試算表
+  ═══════════════════════════════════════════════════ -->
+  <section class="endo-band endo-calc-section" id="prep-calculator">
+    <div class="endo-section-inner">
+      <div class="section-heading">
+        <h2 class="main-heading">大腸鏡檢個人化時間試算表</h2>
+        <p class="desc-heading">輸入已預約的大腸鏡檢查時間，自動推算服藥、補水、飲食控制與絕對禁食禁水時間軸。</p>
+      </div>
+
+      <div class="calc-control-panel">
+        <div class="control-grid">
+          <div class="control-box">
+            <label for="endoExamDateTime" class="control-label">
+              <span class="step-num">01</span>
+              <span>選擇已安排的大腸鏡檢查時間</span>
+            </label>
+            <input type="datetime-local" id="endoExamDateTime" class="datetime-input" />
+
+            <div class="quick-chips" role="group" aria-label="快捷預設時間">
+              <button type="button" class="btn-chip" data-preset="tomorrow-morning">明日 08:30</button>
+              <button type="button" class="btn-chip" data-preset="tomorrow-afternoon">明日 13:30</button>
+              <button type="button" class="btn-chip" data-preset="dayafter-morning">後天 08:30</button>
+            </div>
+          </div>
+
+          <div class="control-box">
+            <span class="control-label">
+              <span class="step-num">02</span>
+              <span>選擇領取的清腸劑</span>
+            </span>
+            <div class="drug-segmented">
+              <label class="drug-tab-label active" id="label-bowklean">
+                <input type="radio" name="endoDrugType" value="bowklean" checked class="drug-radio-hidden" />
+                <div class="drug-tab-content">
+                  <span class="drug-meta">低容量 · 水分分段喝</span>
+                  <span class="drug-name-text">保可淨 (Bowklean)</span>
+                  <p class="drug-hint-text">單包以 150c.c. 冷水泡開，分兩劑服用，含鎂成分口感佳。</p>
+                </div>
+              </label>
+
+              <label class="drug-tab-label" id="label-niflec">
+                <input type="radio" name="endoDrugType" value="niflec" class="drug-radio-hidden" />
+                <div class="drug-tab-content">
+                  <span class="drug-meta">等滲透壓 · 2000c.c.</span>
+                  <span class="drug-name-text">耐福利散 (Niflec)</span>
+                  <p class="drug-hint-text">整包以 2000c.c. 冷開水沖泡分段飲用，嚴禁乾吞藥粉。</p>
+                </div>
+              </label>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 四部核心清腸推薦卡片清單 -->
-      <div class="showcase-playlist">
-        <div class="playlist-header">
-          <span class="playlist-icon">🎬</span>
-          <h4>核心清腸與檢查短影音</h4>
+      <div class="schedule-result-sheet" id="scheduleResultCard">
+        <div class="result-header">
+          <div class="result-header-main">
+            <p class="result-meta-line" id="displayDrugBadge">保可淨 (Bowklean) 專屬服藥時間表</p>
+            <h3 class="result-title">您的個人清腸準備時間軸</h3>
+            <div class="result-exam-time" id="displayExamTime">預約檢查時間：載入中...</div>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn-tool-action" id="btnEndoPrint">列印 / 存 PDF</button>
+            <button type="button" class="btn-tool-action primary" id="btnEndoCopy">複製 LINE 提醒</button>
+          </div>
         </div>
 
-        <!-- 主影片本身卡片 -->
-        <button
-          type="button"
-          class="playlist-item active"
-          data-video-id={mainVideo.id}
-          data-video-title={mainVideo.title}
-          data-video-desc={mainVideo.description}
-        >
-          <div class="item-thumb-wrap">
-            <img src={`https://i.ytimg.com/vi/${mainVideo.id}/hqdefault.jpg`} alt={mainVideo.title} loading="lazy" />
-            <span class="play-icon">▶</span>
-          </div>
-          <div class="item-meta">
-            <span class="item-tag tag-primary">主打推薦</span>
-            <div class="item-title">{mainVideo.title}</div>
-            <p class="item-desc">安心睡眠中完成，無懼鏡檢不適。</p>
-          </div>
-        </button>
+        <div class="timeline-nodes-wrap" id="endoTimelineContainer">
+          <!-- JS 動態填入 -->
+        </div>
 
-        {coreBowelVideos.map((video) => (
+        <div class="timeline-footer-notice">
+          <strong>專科醫師叮嚀：</strong>
+          若需實施無痛靜脈舒眠麻醉，在「禁水截止時間」過後<strong>嚴格禁止喝水或進食</strong>，以防止麻醉過程嘔吐引發吸入性肺炎。高血壓藥請於第二劑前一小時以少許白開水吞服；降血糖藥與胰島素於檢查當日早晨暫停使用。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       5. 飲食準備：低渣飲食指南 & 慢性病/瘦瘦針提醒
+  ═══════════════════════════════════════════════════ -->
+  <section class="endo-band endo-diet-section" id="diet-guide">
+    <div class="endo-section-inner">
+      <div class="section-heading">
+        <h2 class="main-heading">檢查前飲食指南：低渣飲食與清流質</h2>
+        <p class="desc-heading">清腸藥只能排除糞便，無法溶解高纖維蔬菜植物渣。請於檢查前 2 至 3 天落實低渣飲食。</p>
+      </div>
+
+      <div class="diet-compare-grid">
+        <div class="diet-col allow-col">
+          <p class="diet-status status-allow">建議攝取</p>
+          <h3 class="diet-col-title">低渣精緻食物</h3>
+          <p class="diet-col-desc">好消化、無粗纖維殘渣。</p>
+          <ul class="diet-check-list">
+            <li><strong>主食類：</strong> 白稀飯、白飯、白吐司、白麵條、去包子皮、白饅頭。</li>
+            <li><strong>蛋白質：</strong> 蒸蛋、水煮蛋、去皮去刺魚肉、嫩雞胸肉、清蒸嫩豆腐。</li>
+            <li><strong>湯品飲品：</strong> 過濾清肉湯、清魚湯、去渣蔬果汁、黑咖啡（不加奶）、無渣茶水、運動飲料。</li>
+          </ul>
+        </div>
+
+        <div class="diet-col deny-col">
+          <p class="diet-status status-deny">嚴格禁食</p>
+          <h3 class="diet-col-title">高纖油膩難消化食物</h3>
+          <p class="diet-col-desc">會在腸道壁黏附殘渣，影響息肉判讀。</p>
+          <ul class="diet-check-list danger">
+            <li><strong>高纖維蔬菜水果：</strong> 蔬菜根莖、葉菜、筍類、芹菜、芭樂、奇異果、番茄、火龍果、草莓等帶籽水果。</li>
+            <li><strong>全穀雜糧與堅果：</strong> 糙米、燕麥、全麥麵包、芝麻、核桃、杏仁、黑豆等。</li>
+            <li><strong>乳製品與豆漿：</strong> 牛奶、優酪乳、起司、未過濾濃豆漿（乳酪與奶類會形成黏稠白色凝乳）。</li>
+            <li><strong>油炸與高油食物：</strong> 油條、炸雞、五花肉、麻辣鍋、高油糕點。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="special-med-block">
+        <h3 class="med-block-title">慢性病與減重「瘦瘦針 (GLP-1)」用藥重要須知</h3>
+        <div class="med-reminder-grid">
+          <div class="med-cell">
+            <strong>高血壓藥物</strong>
+            <p>檢查當日清晨仍需以一小口水（約 30c.c.）照常服用，維持血壓穩定。</p>
+          </div>
+          <div class="med-cell">
+            <strong>糖尿病藥物</strong>
+            <p>檢查當天早晨因禁食，降血糖口服藥與胰島素<strong>請暫停一次</strong>，避免低血糖。</p>
+          </div>
+          <div class="med-cell">
+            <strong>抗凝血 / 抗血小板藥</strong>
+            <p>若有服用伯基 (Bokey)、保栓通 (Plavix) 等，請於門診事先告知醫師評估是否需暫停 3 至 7 天（以利瘜肉切除）。</p>
+          </div>
+          <div class="med-cell med-cell-alert">
+            <strong>瘦瘦針 (GLP-1 / GIP 腸泌素)</strong>
+            <p>週效型（如<strong>猛健樂 Mounjaro、週纖達 Wegovy、胰妥讚 Ozempic</strong>）建議於<strong>檢查前停用一週</strong>；日效型（如善纖達 Saxenda）建議<strong>檢查當日停用</strong>，以防胃排空延緩造成麻醉嘔吐。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       6. 檢查流程說明 (六步驟 Hairline Grid)
+  ═══════════════════════════════════════════════════ -->
+  <section class="endo-band endo-flow-section" id="flow-steps">
+    <div class="endo-section-inner">
+      <div class="section-heading">
+        <h2 class="main-heading">無痛腸胃鏡完整檢查流程</h2>
+        <p class="desc-heading">標準化醫學中心流程，每一步皆由專業醫護細心把關。</p>
+      </div>
+
+      <div class="steps-chain-grid">
+        <div class="chain-step-cell">
+          <span class="step-seq">01</span>
+          <h3 class="chain-step-title">門診諮詢評估</h3>
+          <p class="chain-step-desc">專科醫師評估病史、慢性病用藥與檢查適應症，開立最適清腸藥物。</p>
+        </div>
+
+        <div class="chain-step-cell">
+          <span class="step-seq">02</span>
+          <h3 class="chain-step-title">居家低渣清腸</h3>
+          <p class="chain-step-desc">遵循個人化試算表時程，實施 2 至 3 天低渣飲食，並依時喝下清腸劑與充足水分。</p>
+        </div>
+
+        <div class="chain-step-cell">
+          <span class="step-seq">03</span>
+          <h3 class="chain-step-title">檢查當日報到</h3>
+          <p class="chain-step-desc">核對身分與禁食禁水時間，建立靜脈留置針並由護理人員確認腸道排泄清澈度。</p>
+        </div>
+
+        <div class="chain-step-cell">
+          <span class="step-seq">04</span>
+          <h3 class="chain-step-title">舒眠鎮靜檢查</h3>
+          <p class="chain-step-desc">由醫師與麻醉專業人員執行無痛靜脈給藥，在舒適熟睡中完成胃鏡與大腸鏡檢查。</p>
+        </div>
+
+        <div class="chain-step-cell">
+          <span class="step-seq">05</span>
+          <h3 class="chain-step-title">瘜肉微創處置</h3>
+          <p class="chain-step-desc">若發現病灶即時評估，可採微創技術切除並送病理檢驗，使用單次無菌器械。</p>
+        </div>
+
+        <div class="chain-step-cell">
+          <span class="step-seq">06</span>
+          <h3 class="chain-step-title">甦醒與圖文解說</h3>
+          <p class="chain-step-desc">於舒適恢復室甦醒休息約 30 分鐘，由主治醫師當場提供彩色圖文報告並詳細解說。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════
+       7. 延伸衛教影音專區
+  ═══════════════════════════════════════════════════ -->
+  <section class="endo-band endo-extra-videos-section">
+    <div class="endo-section-inner">
+      <div class="section-heading">
+        <h2 class="main-heading">更多內視鏡與腸胃衛教影音</h2>
+        <p class="desc-heading">點擊任一影片即可切換至上方影音教室觀看。</p>
+      </div>
+
+      <div class="extra-videos-grid">
+        {extraVideos.map((item) => (
           <button
             type="button"
-            class="playlist-item"
-            data-video-id={video.id}
-            data-video-title={video.title}
-            data-video-desc={video.desc}
+            class="extra-video-card"
+            data-video-id={item.id}
+            data-video-title={item.title}
+            data-video-desc={item.desc}
           >
-            <div class="item-thumb-wrap">
-              <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={video.title} loading="lazy" />
-              <span class="play-icon">▶</span>
+            <div class="extra-thumb">
+              <img src={`https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`} alt={item.title} loading="lazy" />
             </div>
-            <div class="item-meta">
-              <span class="item-tag">{video.tag}</span>
-              <div class="item-title">{video.title}</div>
-              <p class="item-desc">{video.desc}</p>
+            <div class="extra-info">
+              <span class="extra-cat">{item.category}</span>
+              <h3 class="extra-title">{item.title}</h3>
+              <p class="extra-desc">{item.desc}</p>
             </div>
           </button>
         ))}
       </div>
-    </div>
-  </section>
 
-  <!-- ═══════════════════════════════════════════════════
-       4. 核心互動表單與試算模組 (大腸鏡檢個人化時間試算表)
-  ═══════════════════════════════════════════════════ -->
-  <section class="endo-calc-section" id="prep-calculator">
-    <div class="section-heading">
-      <h2 class="main-heading">大腸鏡檢個人化時間試算表</h2>
-      <p class="desc-heading">輸入您已預約的大腸鏡檢查時間，系統將精確為您推算出服藥、補水、飲食控制與絕對禁食禁水時間軸！</p>
-    </div>
-
-    <!-- 步驟 1：輸入時間與選擇藥物 -->
-    <div class="calc-control-card">
-      <div class="control-grid">
-        <!-- 檢查時間 -->
-        <div class="control-box">
-          <label for="endoExamDateTime" class="control-label">
-            <span class="step-num">1</span> 選擇已安排的大腸鏡檢查時間：
-          </label>
-          <input type="datetime-local" id="endoExamDateTime" class="datetime-input" />
-          
-          <div class="quick-chips">
-            <span class="chip-label">快捷預設：</span>
-            <button type="button" class="btn-chip" data-preset="tomorrow-morning">明日上午 08:30</button>
-            <button type="button" class="btn-chip" data-preset="tomorrow-afternoon">明日下午 13:30</button>
-            <button type="button" class="btn-chip" data-preset="dayafter-morning">後天上午 08:30</button>
-          </div>
-        </div>
-
-        <!-- 藥物選擇 -->
-        <div class="control-box">
-          <label class="control-label">
-            <span class="step-num">2</span> 選擇您所領取的清腸劑：
-          </label>
-          <div class="drug-tabs">
-            <label class="drug-tab-label active" id="label-bowklean">
-              <input type="radio" name="endoDrugType" value="bowklean" checked class="drug-radio-hidden" />
-              <div class="drug-tab-content">
-                <span class="drug-pill-badge badge-teal">低容量 / 水分分段喝</span>
-                <span class="drug-name-text">保可淨 (Bowklean)</span>
-                <p class="drug-hint-text">單包以 150c.c. 冷水泡開，分兩劑服用，含鎂成分口感佳。</p>
-              </div>
-            </label>
-
-            <label class="drug-tab-label" id="label-niflec">
-              <input type="radio" name="endoDrugType" value="niflec" class="drug-radio-hidden" />
-              <div class="drug-tab-content">
-                <span class="drug-pill-badge badge-amber">等滲透壓 / 2000c.c.</span>
-                <span class="drug-name-text">耐福利散 (Niflec)</span>
-                <p class="drug-hint-text">整包以 2000c.c. 冷開水沖泡分段飲用，⚠️ 絕不可乾吞藥粉。</p>
-              </div>
-            </label>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 步驟 2：動態生成的時間軸結果卡片 -->
-    <div class="schedule-result-card" id="scheduleResultCard">
-      <div class="result-header">
-        <div class="result-header-main">
-          <span class="result-badge" id="displayDrugBadge">保可淨 (Bowklean) 專屬服藥時間表</span>
-          <h3 class="result-title">您的個人清腸準備時間軸</h3>
-          <div class="result-exam-time" id="displayExamTime">📅 預約檢查時間：載入中...</div>
-        </div>
-        <div class="result-actions">
-          <button type="button" class="btn-tool-action" id="btnEndoPrint">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            列印 / 存 PDF
-          </button>
-          <button type="button" class="btn-tool-action primary" id="btnEndoCopy">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            複製 LINE 提醒
-          </button>
-        </div>
-      </div>
-
-      <!-- 時間軸節點容器 -->
-      <div class="timeline-nodes-wrap" id="endoTimelineContainer">
-        <!-- JS 動態填入 -->
-      </div>
-
-      <div class="timeline-footer-notice">
-        <strong>⚠️ 專科醫師溫馨叮嚀：</strong>
-        若需實施無痛靜脈舒眠麻醉，在「禁水截止時間」過後<strong>嚴格禁止喝水或進食</strong>，以防止麻醉過程嘔吐引發吸入性肺炎。高血壓藥請於第二劑前一小時以少許白開水吞服；降血糖藥與胰島素於檢查當日早晨請暫停使用。
+      <div class="endo-page-disclaimer">
+        <p>
+          <strong>豐田診所</strong> · 台中市南區建成路 1848 號 · 電話：(04) 2285-0066
+        </p>
+        <p>
+          本頁為黃冠智醫師專業醫學衛教專頁，旨在協助民眾了解無痛內視鏡與清腸流程；個人醫療用藥與檢查適應症請務必諮詢專科醫師當面評估。
+        </p>
       </div>
     </div>
   </section>
-
-  <!-- ═══════════════════════════════════════════════════
-       5. 飲食準備：低渣飲食指南 (紅黃綠燈圖鑑)
-  ═══════════════════════════════════════════════════ -->
-  <section class="endo-diet-section" id="diet-guide">
-    <div class="section-heading">
-      <h2 class="main-heading">檢查前飲食指南：低渣飲食與清流質</h2>
-      <p class="desc-heading">清腸藥只能排除糞便，無法溶解高纖維蔬菜植物渣。請於檢查前 2 至 3 天落實低渣飲食！</p>
-    </div>
-
-    <div class="diet-cards-grid">
-      <!-- 綠燈：可吃 -->
-      <div class="diet-box allow-box">
-        <div class="diet-box-head">
-          <span class="status-icon">⭕</span>
-          <div>
-            <h3>推薦攝取（低渣精緻食物）</h3>
-            <p>好消化、無粗纖維殘渣</p>
-          </div>
-        </div>
-        <ul class="diet-check-list">
-          <li><strong>主食類：</strong> 白稀飯、白飯、白吐司、白麵條、去包子皮、白饅頭。</li>
-          <li><strong>蛋白質：</strong> 蒸蛋、水煮蛋、去皮去刺魚肉、嫩雞胸肉、清蒸嫩豆腐。</li>
-          <li><strong>湯品飲品：</strong> 過濾清肉湯、清魚湯、去渣蔬果汁、黑咖啡（不加奶）、無渣茶水、運動飲料。</li>
-        </ul>
-      </div>
-
-      <!-- 紅燈：忌吃 -->
-      <div class="diet-box deny-box">
-        <div class="diet-box-head">
-          <span class="status-icon">❌</span>
-          <div>
-            <h3>嚴格禁食（高纖油膩難消化）</h3>
-            <p>會在腸道壁黏附殘渣，影響息肉判讀</p>
-          </div>
-        </div>
-        <ul class="diet-check-list danger">
-          <li><strong>高纖維蔬菜水果：</strong> 蔬菜根莖、葉菜、筍類、芹菜、芭樂、奇異果、番茄、火龍果、草莓等帶籽水果。</li>
-          <li><strong>全穀雜糧與堅果：</strong> 糙米、燕麥、全麥麵包、芝麻、核桃、杏仁、黑豆等。</li>
-          <li><strong>乳製品與豆漿：</strong> 牛奶、優酪乳、起司、未過濾濃豆漿（乳酪與奶類會形成黏稠白色凝乳）。</li>
-          <li><strong>油炸與高油食物：</strong> 油條、炸雞、五花肉、麻辣鍋、高油糕點。</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- 慢性病與減重瘦瘦針專題提醒 -->
-    <div class="special-med-alert">
-      <div class="alert-icon-sign">💡</div>
-      <div class="alert-text-body">
-        <h4>慢性病與減重「瘦瘦針 (GLP-1)」用藥重要須知</h4>
-        <div class="med-reminder-grid">
-          <div class="reminder-item">
-            <strong>🫀 高血壓藥物：</strong>
-            <span>檢查當日清晨仍需以一小口水（約 30c.c.）照常服用，維持血壓穩定。</span>
-          </div>
-          <div class="reminder-item">
-            <strong>🩸 糖尿病藥物：</strong>
-            <span>檢查當天早晨因禁食，降血糖口服藥與胰島素<strong>請暫停一次</strong>，避免低血糖。</span>
-          </div>
-          <div class="reminder-item">
-            <strong>💊 抗凝血/抗血小板藥：</strong>
-            <span>若有服用伯基 (Bokey)、保栓通 (Plavix) 等，請於門診事先告知醫師評估是否需暫停 3~7 天（以利瘜肉切除）。</span>
-          </div>
-          <div class="reminder-item highlight-glp1">
-            <strong>💉 瘦瘦針 (GLP-1 / GIP 腸泌素)：</strong>
-            <span>週效型（如<strong>猛健樂 Mounjaro、週纖達 Wegovy、胰妥讚 Ozempic</strong>）建議於<strong>檢查前停用一週</strong>；日效型（如善纖達 Saxenda）建議<strong>檢查當日停用</strong>，以防胃排空延緩造成麻醉嘔吐。</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════════════
-       6. 檢查流程說明 (六部曲)
-  ═══════════════════════════════════════════════════ -->
-  <section class="endo-flow-section" id="flow-steps">
-    <div class="section-heading">
-      <h2 class="main-heading">無痛腸胃鏡完整檢查流程</h2>
-      <p class="desc-heading">標準化醫學中心流程，每一步皆由專業醫護細心把關。</p>
-    </div>
-
-    <div class="steps-chain-grid">
-      <div class="chain-step-card">
-        <div class="step-card-header">
-          <span class="step-badge-num">01</span>
-          <h4 class="chain-step-title">門診諮詢評估</h4>
-        </div>
-        <p class="chain-step-desc">專業專科醫師評估病史、慢性病用藥與檢查適應症，開立最適清腸藥物。</p>
-      </div>
-
-      <div class="chain-step-card">
-        <div class="step-card-header">
-          <span class="step-badge-num">02</span>
-          <h4 class="chain-step-title">居家低渣清腸</h4>
-        </div>
-        <p class="chain-step-desc">遵循個人化試算表時程，實施 2~3 天低渣飲食，並依時喝下清腸劑與充足水分。</p>
-      </div>
-
-      <div class="chain-step-card">
-        <div class="step-card-header">
-          <span class="step-badge-num">03</span>
-          <h4 class="chain-step-title">檢查當日報到</h4>
-        </div>
-        <p class="chain-step-desc">核對身分與禁食禁水時間，建立靜脈留置針並由護理人員確認腸道排泄清澈度。</p>
-      </div>
-
-      <div class="chain-step-card">
-        <div class="step-card-header">
-          <span class="step-badge-num">04</span>
-          <h4 class="chain-step-title">舒眠鎮靜檢查</h4>
-        </div>
-        <p class="chain-step-desc">由醫師與麻醉專業人員執行無痛靜脈給藥，在舒適熟睡中完成胃鏡與大腸鏡檢查。</p>
-      </div>
-
-      <div class="chain-step-card">
-        <div class="step-card-header">
-          <span class="step-badge-num">05</span>
-          <h4 class="chain-step-title">瘜肉微創處置</h4>
-        </div>
-        <p class="chain-step-desc">若發現病灶即時評估，可採微創技術切除並送病理檢驗，使用單次無菌器械。</p>
-      </div>
-
-      <div class="chain-step-card">
-        <div class="step-card-header">
-          <span class="step-badge-num">06</span>
-          <h4 class="chain-step-title">甦醒與圖文解說</h4>
-        </div>
-        <p class="chain-step-desc">於舒適恢復室甦醒休息約 30 分鐘，由主治醫師當場提供彩色圖文報告並詳細解說。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════════════
-       7. 延伸衛教影音專區 (其他內視鏡與腸胃疾病短影音)
-  ═══════════════════════════════════════════════════ -->
-  <section class="endo-extra-videos-section">
-    <div class="section-heading">
-      <h2 class="main-heading">更多內視鏡與腸胃衛教影音</h2>
-      <p class="desc-heading">持續學習消化道保健知識，點擊即可切換至上方焦點視窗觀看！</p>
-    </div>
-
-    <div class="extra-videos-grid">
-      {extraVideos.map((item) => (
-        <button
-          type="button"
-          class="extra-video-card"
-          data-video-id={item.id}
-          data-video-title={item.title}
-          data-video-desc={item.desc}
-        >
-          <div class="extra-thumb">
-            <img src={`https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`} alt={item.title} loading="lazy" />
-            <div class="hover-play-btn">▶ 播放</div>
-          </div>
-          <div class="extra-info">
-            <span class="extra-cat">{item.category}</span>
-            <h4 class="extra-title">{item.title}</h4>
-            <p class="extra-desc">{item.desc}</p>
-          </div>
-        </button>
-      ))}
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════════════
-       8. 頁底資訊區 (診所衛教聲明)
-  ═══════════════════════════════════════════════════ -->
-  <div class="endo-page-disclaimer">
-    <p>
-      📍 <strong>豐田診所</strong> · 台中市南區建成路 1848 號 · 電話：(04) 2285-0066<br/>
-      💡 本頁內容為黃冠智醫師專業醫學衛教專頁，旨在增進民眾對無痛內視鏡與清腸流程之理解。個人醫療用藥與檢查適應症請務必諮詢專科醫師當面評估。
-    </p>
-  </div>
 </div>
 
 <style>
   /* ═══════════════════════════════════════════════════
-     全域與容器樣式
+     DESIGN TOKENS & STRICT 3-SIZE BODY SCALE
+     (Hero h1 exempt from 3-size body discipline)
   ═══════════════════════════════════════════════════ */
   .endoscopy-special-container {
-    max-width: 1160px;
-    margin: 0 auto;
-    padding: 16px 16px 64px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-    color: #2c3e50;
+    --endo-bg: #f6f9f9;
+    --endo-surface: #ffffff;
+    --endo-tint: #ecf3f5;
+    --endo-dark: #0f222a;
+    --endo-dark-elevated: #16303b;
+    --endo-ink: #0f242c;
+    --endo-muted: #475f68;
+    --endo-border: rgba(15, 36, 44, 0.12);
+    --endo-border-dark: rgba(255, 255, 255, 0.14);
+    --endo-accent: #165e73;
+    --endo-accent-hover: #0f4758;
+    --endo-allow: #0b6e5e;
+    --endo-deny: #b91c1c;
+    --endo-warn: #b45309;
+
+    /* Strict 3 body font sizes */
+    --endo-fs-heading: 1.5rem;  /* 24px */
+    --endo-fs-body: 1rem;       /* 16px */
+    --endo-fs-sm: 0.875rem;     /* 14px */
+
+    --endo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    width: 100%;
+    background-color: var(--endo-bg);
+    color: var(--endo-ink);
     line-height: 1.65;
   }
 
   .endoscopy-special-container.embed-mode {
-    padding: 12px 10px 40px;
-    background: transparent;
+    background-color: var(--endo-bg);
   }
 
-  /* 區塊標題公用樣式 */
-  .section-heading {
-    text-align: center;
-    margin-bottom: 28px;
-    padding: 0 4px;
+  .endo-band {
+    width: 100%;
+    padding: 72px 24px;
+    border-bottom: 1px solid var(--endo-border);
   }
-  .sub-label {
-    display: inline-block;
-    font-size: 0.84rem;
-    font-weight: 800;
-    letter-spacing: 2px;
-    color: #4a90a4;
-    text-transform: uppercase;
-    margin-bottom: 6px;
+  .endo-extra-videos-section {
+    border-bottom: none;
+    padding-bottom: 64px;
+  }
+
+  .endo-section-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  /* Section Headings (Direct h2, zero eyebrow kickers) */
+  .section-heading {
+    margin-bottom: 40px;
+    max-width: 65ch;
   }
   .main-heading {
-    font-size: 2rem;
-    font-weight: 900;
-    color: #1e3a47;
-    margin-bottom: 8px;
-    line-height: 1.35;
-    text-wrap: balance;
-    word-break: keep-all;
-    overflow-wrap: break-word;
+    margin: 0 0 10px;
+    font-size: var(--endo-fs-heading);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--endo-ink);
   }
   .desc-heading {
-    font-size: 1.08rem;
-    color: #475569;
-    max-width: 760px;
-    margin: 0 auto;
-    text-wrap: balance;
-    word-break: keep-all;
-    overflow-wrap: break-word;
+    margin: 0;
+    font-size: var(--endo-fs-body);
     line-height: 1.7;
-    font-weight: 500;
+    color: var(--endo-muted);
+  }
+  .dark-heading .main-heading {
+    color: #ffffff;
+  }
+  .dark-heading .desc-heading {
+    color: rgba(244, 248, 249, 0.78);
   }
 
-  /* ═══════════════════════════════════════════════════
-     1. HERO 專題主視覺
-  ═══════════════════════════════════════════════════ */
-  .endo-hero {
-    background: linear-gradient(135deg, #234b5b 0%, #3e7b8e 50%, #4a90a4 100%);
-    border-radius: 20px;
-    padding: 32px 24px 28px;
-    color: #ffffff;
-    margin-bottom: 32px;
-    box-shadow: 0 12px 32px rgba(35, 75, 91, 0.16);
-    position: relative;
-    overflow: hidden;
-  }
-  .endo-hero::before {
-    content: "";
-    position: absolute;
-    top: -60px;
-    right: -60px;
-    width: 240px;
-    height: 240px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
-    pointer-events: none;
-  }
-  .endo-hero-inner {
-    max-width: 860px;
-    margin: 0 auto;
-    text-align: center;
-    position: relative;
-    z-index: 2;
-  }
-  .endo-hero-title {
-    font-size: 2.15rem;
-    font-weight: 900;
-    letter-spacing: -0.5px;
-    line-height: 1.3;
-    margin-bottom: 20px;
-    text-wrap: balance;
-    word-break: keep-all;
-    overflow-wrap: break-word;
-  }
-  .highlight-text {
-    background: linear-gradient(120deg, #fcd34d 0%, #f59e0b 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: inline-block;
-  }
-  .endo-quick-anchors {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-  }
-  .anchor-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(255, 255, 255, 0.15);
-    color: #ffffff;
-    padding: 9px 18px;
-    border-radius: 9999px;
-    font-size: 0.94rem;
-    font-weight: 700;
-    text-decoration: none;
-    border: 1.5px solid rgba(255, 255, 255, 0.25);
-    transition: all 0.2s ease;
-  }
-  .anchor-btn:hover {
-    background: #ffffff;
-    color: #234b5b;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-  }
-  .anchor-btn.primary {
-    background: #ffffff;
-    color: #234b5b;
-    border-color: #ffffff;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-  }
-  .anchor-btn.primary:hover {
-    background: #eef7f9;
-    color: #1e3a47;
-  }
-
-  /* ═══════════════════════════════════════════════════
-     2. 四大品質亮點卡片 (大氣雙欄 2x2 排版，對齊診所圖二風格)
-  ═══════════════════════════════════════════════════ */
-  .endo-features-section {
-    margin-bottom: 48px;
-  }
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-  }
-  @media (max-width: 768px) {
-    .features-grid {
-      grid-template-columns: minmax(0, 1fr) !important;
-      gap: 14px !important;
-    }
-  }
-  .feature-card {
-    background: #ffffff;
-    border: 1.5px solid #e1edf0;
-    border-radius: 16px;
-    padding: 24px 26px;
-    box-shadow: 0 4px 18px rgba(74, 144, 164, 0.07);
-    position: relative;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .feature-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(74, 144, 164, 0.12);
-  }
-  .feature-card.highlight {
-    border-color: #e76f51;
-    background: linear-gradient(180deg, #ffffff 0%, #fff9f7 100%);
-  }
-  .popular-tag {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    background: #e76f51;
-    color: #ffffff;
-    font-size: 0.82rem;
-    font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 9999px;
-  }
-  .optical-tag {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    background: #eef7f9;
-    color: #2b677b;
-    border: 1px solid #cae2e9;
-    font-size: 0.78rem;
-    font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 9999px;
-    letter-spacing: 0.02em;
-  }
-  .feature-card-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
-    padding-right: 84px;
-  }
-  .feature-icon-badge {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: #f0f8fa;
-    border: 1px solid #d5e9ef;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    flex-shrink: 0;
-  }
-  .feature-icon-badge.highlight-icon {
-    background: #fff2ed;
-    border-color: #fad5c8;
-  }
-  .card-title {
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: #1e3a47;
-    margin-bottom: 0;
-    line-height: 1.35;
-    text-wrap: balance;
-  }
-  .card-desc {
-    font-size: 1.06rem;
-    color: #334155;
-    line-height: 1.75;
-  }
-  .card-desc strong {
-    color: #0f172a;
-    font-weight: 800;
-  }
-  .feature-inline-link {
-    display: inline-block;
-    margin-left: 6px;
-    color: #2b7a91;
-    font-size: 0.94rem;
-    font-weight: 800;
-    text-decoration: none;
-    border-bottom: 1.5px solid rgba(43, 122, 145, 0.35);
-    transition: color 0.2s ease, border-color 0.2s ease;
-  }
-  .feature-inline-link:hover {
-    color: #1e3a47;
-    border-color: #1e3a47;
-  }
-
-  /* 錨點區塊滾動緩衝，避免被頂部導覽列遮擋 */
+  /* Anchor scroll margin */
   #video-showcase,
   #prep-calculator,
   #diet-guide,
@@ -794,187 +575,277 @@ const extraVideos = [
   }
 
   /* ═══════════════════════════════════════════════════
-     3. 影音 SHOWCASE (主播放器 + 4 核心清腸卡片)
+     1. FULL-BLEED EDITORIAL HERO (bleeds to y = 0)
   ═══════════════════════════════════════════════════ */
-  .endo-video-showcase {
-    margin-bottom: 54px;
+  .endo-hero {
     width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    overflow: hidden;
+    margin-top: -112px;
+    padding: 152px 24px 0;
+    background:
+      radial-gradient(ellipse 80% 65% at 15% 10%, rgba(22, 94, 115, 0.12) 0%, transparent 65%),
+      radial-gradient(ellipse 70% 60% at 88% 22%, rgba(11, 110, 94, 0.08) 0%, transparent 60%),
+      linear-gradient(180deg, #e5eff2 0%, #f0f6f7 65%, var(--endo-bg) 100%);
+    border-bottom: 1px solid var(--endo-border);
+  }
+  .embed-mode .endo-hero {
+    margin-top: 0;
+    padding: 36px 20px 0;
+  }
+
+  .endo-hero-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .endo-hero-title {
+    margin: 0 auto 18px;
+    font-size: clamp(2.1rem, 4.3vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--endo-ink);
+  }
+  .endo-hero-subtitle {
+    margin: 0 auto 40px;
+    max-width: 56ch;
+    font-size: var(--endo-fs-body);
+    line-height: 1.75;
+    color: var(--endo-muted);
+  }
+
+  /* Connected 4-column index bar */
+  .endo-index-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--endo-border);
+    text-align: left;
+  }
+  .endo-index-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 22px 22px;
+    text-decoration: none;
+    color: var(--endo-ink);
+    border-right: 1px solid var(--endo-border);
+    transition: background-color 180ms var(--endo-ease), color 180ms var(--endo-ease);
+  }
+  .endo-index-cell:last-child {
+    border-right: none;
+  }
+  .endo-index-cell:hover {
+    background-color: var(--endo-tint);
+  }
+  .endo-index-num {
+    font-size: var(--endo-fs-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--endo-accent);
+  }
+  .endo-index-label {
+    font-size: var(--endo-fs-sm);
+    font-weight: 600;
+    color: var(--endo-ink);
+  }
+
+  /* ═══════════════════════════════════════════════════
+     2. FOUR CLINICAL PILLARS (2×2 Hairline Grid)
+  ═══════════════════════════════════════════════════ */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--endo-border);
+  }
+  .feature-cell {
+    padding: 32px 32px 32px 0;
+    border-bottom: 1px solid var(--endo-border);
+    border-right: 1px solid var(--endo-border);
+  }
+  .feature-cell:nth-child(even) {
+    padding-left: 32px;
+    padding-right: 0;
+    border-right: none;
+  }
+  .feature-cell:nth-last-child(-n+2) {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .feature-meta {
+    margin: 0 0 8px;
+    font-size: var(--endo-fs-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--endo-accent);
+  }
+  .feature-meta.meta-accent {
+    color: var(--endo-warn);
+  }
+  .card-title {
+    margin: 0 0 12px;
+    font-size: var(--endo-fs-heading);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--endo-ink);
+  }
+  .card-desc {
+    margin: 0;
+    max-width: 58ch;
+    font-size: var(--endo-fs-body);
+    line-height: 1.75;
+    color: var(--endo-muted);
+  }
+  .card-desc strong {
+    color: var(--endo-ink);
+    font-weight: 700;
+  }
+  .feature-inline-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: var(--endo-fs-body);
+    font-weight: 600;
+    color: var(--endo-accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(22, 94, 115, 0.35);
+    padding-bottom: 2px;
+    transition: color 180ms var(--endo-ease), border-color 180ms var(--endo-ease);
+  }
+  .feature-inline-link:hover {
+    color: var(--endo-accent-hover);
+    border-color: var(--endo-accent-hover);
+  }
+
+  /* ═══════════════════════════════════════════════════
+     3. VIDEO SHOWCASE (Full-Bleed Dark Marine Band)
+  ═══════════════════════════════════════════════════ */
+  .endo-video-band {
+    width: 100%;
+    padding: 72px 24px;
+    background-color: var(--endo-dark);
+    color: #f4f8f9;
   }
   .showcase-container {
     display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 24px;
-    background: #ffffff;
-    border: 1.5px solid #e1edf0;
-    border-radius: 20px;
-    padding: 20px;
-    box-shadow: 0 6px 24px rgba(74, 144, 164, 0.08);
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    overflow: hidden;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
   }
-  @media (max-width: 900px) {
-    .showcase-container {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
   .player-main-card {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 18px;
     min-width: 0;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    overflow: hidden;
   }
   .video-responsive-wrap {
     position: relative;
     width: 100%;
-    padding-bottom: 56.25%; /* 16:9 */
-    background: #0f172a;
-    border-radius: 14px;
+    padding-bottom: 56.25%;
+    background-color: #09151a;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
   }
   .video-responsive-wrap iframe {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
-    border: none;
+    border: 0;
   }
   .player-info-bar {
-    padding: 8px 4px;
-  }
-  .player-badge {
-    display: inline-block;
-    background: #eef7f9;
-    color: #3b7688;
-    font-size: 0.8rem;
-    font-weight: 800;
-    padding: 4px 12px;
-    border-radius: 6px;
-    margin-bottom: 8px;
+    padding: 0;
   }
   .player-active-title {
-    font-size: 1.45rem;
-    font-weight: 800;
-    color: #1e3a47;
-    margin-bottom: 8px;
-    line-height: 1.35;
+    margin: 0 0 8px;
+    font-size: var(--endo-fs-heading);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #ffffff;
   }
   .player-active-desc {
-    font-size: 1.06rem;
-    color: #334155;
-    line-height: 1.75;
+    margin: 0;
+    max-width: 62ch;
+    font-size: var(--endo-fs-body);
+    line-height: 1.7;
+    color: rgba(244, 248, 249, 0.78);
   }
 
   .showcase-playlist {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    border-top: 1px solid var(--endo-border-dark);
   }
   .playlist-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding-bottom: 10px;
-    border-bottom: 1.5px solid #eef3f5;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--endo-border-dark);
   }
-  .playlist-header h4 {
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: #1e3a47;
+  .playlist-title {
+    font-size: var(--endo-fs-sm);
+    font-weight: 700;
+    color: rgba(244, 248, 249, 0.72);
+    letter-spacing: 0.02em;
   }
   .playlist-item {
     display: flex;
-    gap: 12px;
-    padding: 12px;
-    border-radius: 12px;
-    background: #f8fbfc;
-    border: 1.5px solid #e8f0f3;
+    gap: 14px;
+    padding: 14px 12px;
+    background-color: transparent;
+    border: none;
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid var(--endo-border-dark);
     cursor: pointer;
     text-align: left;
-    transition: all 0.2s ease;
     font-family: inherit;
     width: 100%;
+    color: #f4f8f9;
+    transition: background-color 180ms var(--endo-ease), border-color 180ms var(--endo-ease);
   }
   .playlist-item:hover {
-    background: #eef7f9;
-    border-color: #bcdce5;
-    transform: translateX(3px);
+    background-color: rgba(255, 255, 255, 0.05);
   }
   .playlist-item.active {
-    background: #eaf5f8;
-    border-color: #4a90a4;
-    box-shadow: 0 2px 10px rgba(74, 144, 164, 0.15);
+    background-color: var(--endo-dark-elevated);
+    border-left-color: #5eead4;
   }
   .item-thumb-wrap {
-    position: relative;
-    width: 106px;
-    height: 60px;
-    border-radius: 8px;
+    width: 108px;
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
     overflow: hidden;
     flex-shrink: 0;
-    background: #0f172a;
+    background-color: #09151a;
   }
   .item-thumb-wrap img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-  .play-icon {
-    position: absolute;
-    bottom: 4px;
-    right: 4px;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.7);
-    color: #ffffff;
-    font-size: 0.65rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
   }
   .item-meta {
     flex: 1;
     min-width: 0;
   }
   .item-tag {
-    display: inline-block;
-    font-size: 0.76rem;
-    font-weight: 800;
-    color: #3b7688;
-    background: #e2f0f4;
-    padding: 2px 8px;
-    border-radius: 4px;
-    margin-bottom: 4px;
-  }
-  .item-tag.tag-primary {
-    background: #e76f51;
-    color: #ffffff;
+    display: block;
+    font-size: var(--endo-fs-sm);
+    font-weight: 600;
+    color: #5eead4;
+    margin-bottom: 2px;
   }
   .item-title {
-    font-size: 1.02rem;
-    font-weight: 800;
-    color: #1e3a47;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: var(--endo-fs-body);
+    font-weight: 700;
+    color: #ffffff;
     line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .item-desc {
-    font-size: 0.86rem;
-    color: #55707d;
     margin: 2px 0 0;
+    font-size: var(--endo-fs-sm);
+    color: rgba(244, 248, 249, 0.68);
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
@@ -982,388 +853,359 @@ const extraVideos = [
   }
 
   /* ═══════════════════════════════════════════════════
-     4. 互動表單與個人化時間試算
+     4. INTERACTIVE BOWEL PREP CALCULATOR
   ═══════════════════════════════════════════════════ */
-  .endo-calc-section {
-    margin-bottom: 54px;
-  }
-  .calc-control-card {
-    background: #ffffff;
-    border: 1.5px solid #e1edf0;
-    border-radius: 18px;
-    padding: 24px;
-    margin-bottom: 24px;
-    box-shadow: 0 4px 20px rgba(74, 144, 164, 0.08);
+  .calc-control-panel {
+    padding: 28px 0 36px;
+    border-top: 1px solid var(--endo-border);
+    border-bottom: 1px solid var(--endo-border);
+    margin-bottom: 40px;
   }
   .control-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 40px;
+    align-items: start;
   }
-  @media (max-width: 840px) {
-    .control-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
   .control-box {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
   .control-label {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: #1e3a47;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+    font-size: var(--endo-fs-body);
+    font-weight: 700;
+    color: var(--endo-ink);
   }
   .step-num {
-    width: 26px;
-    height: 26px;
-    background: #4a90a4;
-    color: #ffffff;
-    border-radius: 50%;
-    font-size: 0.85rem;
-    font-weight: 900;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    font-size: var(--endo-fs-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--endo-accent);
   }
   .datetime-input {
     width: 100%;
-    padding: 12px 16px;
-    font-size: 1.15rem;
+    padding: 12px 14px;
+    font-size: var(--endo-fs-body);
     font-family: inherit;
-    font-weight: 700;
-    color: #1e3a47;
-    background: #f8fbfc;
-    border: 2px solid #d4e5ea;
-    border-radius: 10px;
-    transition: all 0.2s ease;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--endo-ink);
+    background-color: var(--endo-surface);
+    border: 1px solid rgba(15, 36, 44, 0.25);
+    border-radius: 8px;
+    transition: border-color 180ms var(--endo-ease);
   }
   .datetime-input:focus {
     outline: none;
-    border-color: #4a90a4;
-    background: #ffffff;
-    box-shadow: 0 0 0 4px rgba(74, 144, 164, 0.15);
-  }
-  .quick-chips {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
-  .chip-label {
-    font-size: 0.88rem;
-    color: #74909e;
-    font-weight: 700;
-  }
-  .btn-chip {
-    background: #f0f7f9;
-    border: 1px solid #d2e4ea;
-    color: #3b7688;
-    font-size: 0.88rem;
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .btn-chip:hover {
-    background: #4a90a4;
-    color: #ffffff;
-    border-color: #4a90a4;
+    border-color: var(--endo-accent);
   }
 
-  .drug-tabs {
+  /* Connected segmented preset buttons */
+  .quick-chips {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    border: 1px solid rgba(15, 36, 44, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    width: fit-content;
+    background-color: var(--endo-surface);
+  }
+  .btn-chip {
+    padding: 8px 14px;
+    border: none;
+    border-right: 1px solid rgba(15, 36, 44, 0.16);
+    background-color: transparent;
+    color: var(--endo-ink);
+    font-family: inherit;
+    font-size: var(--endo-fs-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 180ms var(--endo-ease), color 180ms var(--endo-ease);
+  }
+  .btn-chip:last-child {
+    border-right: none;
+  }
+  .btn-chip:hover {
+    background-color: var(--endo-tint);
+    color: var(--endo-accent);
+  }
+
+  /* Connected 2-option drug selector */
+  .drug-segmented {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .drug-tab-label {
-    display: block;
-    cursor: pointer;
+    border: 1px solid rgba(15, 36, 44, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--endo-surface);
   }
   .drug-radio-hidden {
     position: absolute;
     opacity: 0;
     pointer-events: none;
   }
-  .drug-tab-content {
-    background: #f8fbfc;
-    border: 2px solid #dce8ec;
-    border-radius: 12px;
-    padding: 14px 16px;
-    transition: all 0.2s ease;
-    height: 100%;
+  .drug-tab-label {
+    display: block;
+    padding: 16px 18px;
+    cursor: pointer;
+    border-right: 1px solid rgba(15, 36, 44, 0.14);
+    transition: background-color 180ms var(--endo-ease), box-shadow 180ms var(--endo-ease);
   }
-  .drug-tab-label.active .drug-tab-content {
-    border-color: #4a90a4;
-    background: #ffffff;
-    box-shadow: 0 4px 14px rgba(74, 144, 164, 0.15);
+  .drug-tab-label:last-child {
+    border-right: none;
   }
-  .drug-pill-badge {
-    display: inline-block;
-    font-size: 0.76rem;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 4px;
+  .drug-tab-label:hover {
+    background-color: var(--endo-tint);
+  }
+  .drug-tab-label.active {
+    background-color: var(--endo-dark);
+    color: #ffffff;
+  }
+  .drug-meta {
+    display: block;
+    font-size: var(--endo-fs-sm);
+    font-weight: 600;
+    color: var(--endo-accent);
     margin-bottom: 4px;
   }
-  .badge-teal { background: #e0f2f1; color: #00796b; }
-  .badge-amber { background: #fef3c7; color: #b45309; }
+  .drug-tab-label.active .drug-meta {
+    color: #5eead4;
+  }
   .drug-name-text {
     display: block;
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: #1e3a47;
-    margin-bottom: 4px;
+    font-size: var(--endo-fs-body);
+    font-weight: 700;
+    color: var(--endo-ink);
+    margin-bottom: 6px;
+  }
+  .drug-tab-label.active .drug-name-text {
+    color: #ffffff;
   }
   .drug-hint-text {
-    font-size: 0.88rem;
-    color: #55707d;
     margin: 0;
+    font-size: var(--endo-fs-sm);
     line-height: 1.5;
+    color: var(--endo-muted);
+  }
+  .drug-tab-label.active .drug-hint-text {
+    color: rgba(244, 248, 249, 0.78);
   }
 
-  /* 試算結果時間表卡片 */
-  .schedule-result-card {
-    background: #ffffff;
-    border: 2px solid #4a90a4;
-    border-radius: 18px;
-    padding: 24px;
-    box-shadow: 0 8px 28px rgba(74, 144, 164, 0.12);
+  /* Timeline Result Sheet */
+  .schedule-result-sheet {
+    background-color: var(--endo-surface);
+    border: 1px solid var(--endo-border);
+    border-radius: 12px;
+    padding: 32px;
   }
   .result-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 16px;
-    padding-bottom: 18px;
-    border-bottom: 2px solid #edf4f6;
-    margin-bottom: 22px;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--endo-border);
+    margin-bottom: 28px;
   }
-  @media (max-width: 640px) {
-    .result-header {
-      flex-direction: column;
-    }
-  }
-  .result-badge {
-    display: inline-block;
-    background: #4a90a4;
-    color: #ffffff;
-    font-size: 0.82rem;
-    font-weight: 800;
-    padding: 3px 12px;
-    border-radius: 9999px;
-    margin-bottom: 6px;
+  .result-meta-line {
+    margin: 0 0 6px;
+    font-size: var(--endo-fs-sm);
+    font-weight: 700;
+    color: var(--endo-accent);
   }
   .result-title {
-    font-size: 1.45rem;
-    font-weight: 900;
-    color: #1e3a47;
-    margin-bottom: 4px;
+    margin: 0 0 6px;
+    font-size: var(--endo-fs-heading);
+    font-weight: 800;
+    color: var(--endo-ink);
   }
   .result-exam-time {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #e76f51;
+    font-size: var(--endo-fs-body);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--endo-muted);
   }
   .result-actions {
     display: flex;
-    gap: 8px;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
   }
   .btn-tool-action {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 16px;
-    font-size: 0.9rem;
-    font-weight: 700;
+    padding: 10px 18px;
     border-radius: 8px;
-    border: 1.5px solid #d4e3e8;
-    background: #ffffff;
-    color: #3b7688;
+    border: 1px solid rgba(15, 36, 44, 0.25);
+    background-color: var(--endo-surface);
+    color: var(--endo-ink);
+    font-family: inherit;
+    font-size: var(--endo-fs-sm);
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 180ms var(--endo-ease), border-color 180ms var(--endo-ease), color 180ms var(--endo-ease);
   }
   .btn-tool-action:hover {
-    border-color: #4a90a4;
-    background: #f0f7f9;
+    background-color: var(--endo-tint);
+    border-color: var(--endo-accent);
   }
   .btn-tool-action.primary {
-    background: #4a90a4;
-    border-color: #4a90a4;
+    background-color: var(--endo-accent);
+    border-color: var(--endo-accent);
     color: #ffffff;
   }
   .btn-tool-action.primary:hover {
-    background: #3b7688;
+    background-color: var(--endo-accent-hover);
+    border-color: var(--endo-accent-hover);
   }
 
-  /* 時間軸節點 */
   .timeline-nodes-wrap {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    position: relative;
-    padding-left: 28px;
-    margin-bottom: 24px;
+    padding-left: 24px;
   }
   .timeline-nodes-wrap::before {
-    content: "";
+    content: '';
     position: absolute;
-    left: 10px;
-    top: 14px;
-    bottom: 14px;
-    width: 3px;
-    background: #dbeef3;
-    border-radius: 3px;
+    left: 6px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background-color: var(--endo-border);
   }
 
   :global(.endo-timeline-item) {
     position: relative;
-    background: #f8fbfc;
-    border: 1.5px solid #e1edf0;
-    border-radius: 14px;
-    padding: 18px 22px;
-    transition: all 0.2s ease;
+    padding: 18px 0 22px;
+    border-bottom: 1px solid var(--endo-border);
+  }
+  :global(.endo-timeline-item:last-child) {
+    border-bottom: none;
+    padding-bottom: 0;
   }
   :global(.endo-timeline-item::before) {
-    content: "";
+    content: '';
     position: absolute;
-    left: -24px;
-    top: 22px;
-    width: 14px;
-    height: 14px;
+    left: -23px;
+    top: 24px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
-    background: #ffffff;
-    border: 3px solid #4a90a4;
-    z-index: 2;
+    background-color: var(--endo-surface);
+    border: 2.5px solid #165e73;
   }
   :global(.endo-timeline-item.item-critical) {
-    border-color: #fca5a5;
-    background: #fffafa;
+    padding-left: 16px;
+    border-left: 3px solid #b91c1c;
+    background-color: #fef2f2;
+    margin: 8px 0;
+    padding-top: 16px;
+    padding-right: 16px;
+    padding-bottom: 16px;
+    border-radius: 6px;
   }
   :global(.endo-timeline-item.item-critical::before) {
-    border-color: #ef4444;
-    background: #fef2f2;
+    border-color: #b91c1c;
+    background-color: #b91c1c;
   }
   :global(.endo-node-top) {
     display: flex;
+    align-items: baseline;
+    gap: 12px;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   :global(.endo-node-tag) {
-    font-size: 0.78rem;
-    font-weight: 800;
-    padding: 2px 8px;
-    border-radius: 4px;
-    background: #e0f2f1;
-    color: #00796b;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #165e73;
   }
   :global(.endo-node-tag.tag-danger) {
-    background: #fee2e2;
     color: #b91c1c;
   }
   :global(.endo-node-time) {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: #1e3a47;
+    font-size: 0.875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #475f68;
   }
   :global(.endo-node-title) {
-    font-size: 1.12rem;
-    font-weight: 800;
-    color: #2c5364;
-    margin-bottom: 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f242c;
+    margin-bottom: 6px;
   }
   :global(.endo-node-desc) {
-    font-size: 1.02rem;
-    color: #334155;
     margin: 0;
+    max-width: 65ch;
+    font-size: 1rem;
     line-height: 1.7;
+    color: #475f68;
   }
   :global(.endo-node-tip) {
     margin-top: 8px;
-    padding: 8px 14px;
-    border-radius: 6px;
-    background: #f0f7f9;
-    font-size: 0.9rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    color: #3b7688;
+    color: #b45309;
   }
   :global(.endo-node-tip.tip-danger) {
-    background: #fee2e2;
-    color: #991b1b;
+    color: #b91c1c;
   }
 
   .timeline-footer-notice {
-    padding: 16px 20px;
-    background: #fffbeb;
-    border-left: 4px solid #f59e0b;
-    border-radius: 8px;
-    font-size: 0.96rem;
-    color: #92400e;
-    line-height: 1.65;
+    margin-top: 28px;
+    padding: 4px 0 4px 16px;
+    border-left: 2px solid var(--endo-accent);
+    max-width: 68ch;
+    font-size: var(--endo-fs-body);
+    line-height: 1.7;
+    color: var(--endo-muted);
+  }
+  .timeline-footer-notice strong {
+    color: var(--endo-ink);
   }
 
   /* ═══════════════════════════════════════════════════
-     5. 低渣飲食指南與用藥專題
+     5. LOW-RESIDUE DIET & MEDICATION REMINDERS
   ═══════════════════════════════════════════════════ */
-  .endo-diet-section {
-    margin-bottom: 54px;
-  }
-  .diet-cards-grid {
+  .diet-compare-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-bottom: 24px;
+    gap: 40px;
+    margin-bottom: 52px;
   }
-  @media (max-width: 768px) {
-    .diet-cards-grid {
-      grid-template-columns: 1fr;
-    }
+  .diet-col {
+    padding-top: 24px;
+    border-top: 2px solid var(--endo-border);
   }
-
-  .diet-box {
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 24px 26px;
-    border: 1.5px solid #e1edf0;
-    box-shadow: 0 4px 16px rgba(74, 144, 164, 0.06);
+  .diet-col.allow-col {
+    border-top-color: var(--endo-allow);
   }
-  .diet-box.allow-box {
-    border-color: #86efac;
-    background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+  .diet-col.deny-col {
+    border-top-color: var(--endo-deny);
   }
-  .diet-box.deny-box {
-    border-color: #fca5a5;
-    background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%);
+  .diet-status {
+    margin: 0 0 6px;
+    font-size: var(--endo-fs-sm);
+    font-weight: 700;
   }
-  .diet-box-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  .status-allow { color: var(--endo-allow); }
+  .status-deny { color: var(--endo-deny); }
+  .diet-col-title {
+    margin: 0 0 6px;
+    font-size: var(--endo-fs-heading);
+    font-weight: 700;
+    color: var(--endo-ink);
   }
-  .status-icon {
-    font-size: 1.8rem;
-  }
-  .diet-box-head h3 {
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: #1e3a47;
-    margin: 0;
-  }
-  .diet-box-head p {
-    font-size: 0.95rem;
-    color: #688594;
-    margin: 2px 0 0;
+  .diet-col-desc {
+    margin: 0 0 18px;
+    font-size: var(--endo-fs-body);
+    color: var(--endo-muted);
   }
   .diet-check-list {
     list-style: none;
@@ -1372,465 +1214,352 @@ const extraVideos = [
     display: flex;
     flex-direction: column;
     gap: 12px;
-    font-size: 1.05rem;
-    color: #334155;
-    line-height: 1.75;
   }
-  .diet-check-list strong {
-    color: #0f172a;
-    font-weight: 800;
+  .diet-check-list li {
+    position: relative;
+    padding-left: 16px;
+    font-size: var(--endo-fs-body);
+    line-height: 1.7;
+    color: var(--endo-ink);
   }
-  .diet-check-list.danger strong {
-    color: #991b1b;
+  .diet-check-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 6px;
+    height: 1.5px;
+    background-color: var(--endo-allow);
+  }
+  .diet-check-list.danger li::before {
+    background-color: var(--endo-deny);
   }
 
-  .special-med-alert {
-    background: #ffffff;
-    border: 1.5px solid #d4e5ea;
-    border-radius: 16px;
-    padding: 24px 26px;
-    display: flex;
-    gap: 16px;
-    box-shadow: 0 4px 16px rgba(74, 144, 164, 0.06);
+  .special-med-block {
+    padding-top: 32px;
+    border-top: 1px solid var(--endo-border);
   }
-  .alert-icon-sign {
-    font-size: 2rem;
-    flex-shrink: 0;
-  }
-  .alert-text-body h4 {
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: #1e3a47;
-    margin-bottom: 16px;
+  .med-block-title {
+    margin: 0 0 24px;
+    font-size: var(--endo-fs-heading);
+    font-weight: 700;
+    color: var(--endo-ink);
   }
   .med-reminder-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--endo-border);
   }
-  @media (max-width: 768px) {
-    .med-reminder-grid {
-      grid-template-columns: 1fr;
-    }
+  .med-cell {
+    padding: 24px 28px 24px 0;
+    border-bottom: 1px solid var(--endo-border);
+    border-right: 1px solid var(--endo-border);
   }
-  .reminder-item {
-    background: #f8fbfc;
-    padding: 14px 16px;
-    border-radius: 10px;
-    border-left: 3.5px solid #4a90a4;
-    font-size: 1.02rem;
-    line-height: 1.7;
-    color: #334155;
+  .med-cell:nth-child(even) {
+    padding-left: 28px;
+    padding-right: 0;
+    border-right: none;
   }
-  .reminder-item strong {
+  .med-cell:nth-last-child(-n+2) {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .med-cell strong {
     display: block;
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: #1e3a47;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
+    font-size: var(--endo-fs-body);
+    font-weight: 700;
+    color: var(--endo-ink);
   }
-  .reminder-item.highlight-glp1 {
-    background: #fff7ed;
-    border-left-color: #ea580c;
+  .med-cell-alert strong {
+    color: var(--endo-warn);
   }
-  .reminder-item.highlight-glp1 strong {
-    color: #c2410c;
+  .med-cell p {
+    margin: 0;
+    font-size: var(--endo-fs-body);
+    line-height: 1.7;
+    color: var(--endo-muted);
+  }
+  .med-cell p strong {
+    display: inline;
+    color: var(--endo-ink);
+    font-weight: 700;
   }
 
   /* ═══════════════════════════════════════════════════
-     6. 檢查六部曲流程
+     6. 6-STEP FLOW (3×2 Hairline Grid)
   ═══════════════════════════════════════════════════ */
-  .endo-flow-section {
-    margin-bottom: 44px;
-  }
   .steps-chain-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--endo-border);
   }
-  .chain-step-card {
-    background: #ffffff;
-    border: 1.5px solid #e1edf0;
-    border-radius: 12px;
-    padding: 16px 18px;
-    box-shadow: 0 2px 8px rgba(74, 144, 164, 0.05);
-    position: relative;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  .chain-step-cell {
+    padding: 28px 28px 28px 0;
+    border-bottom: 1px solid var(--endo-border);
+    border-right: 1px solid var(--endo-border);
   }
-  .step-card-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  .chain-step-cell:not(:nth-child(3n+1)) {
+    padding-left: 28px;
   }
-  .step-badge-num {
-    width: 26px;
-    height: 26px;
-    border-radius: 6px;
-    background: #eef7f9;
-    color: #2b7084;
-    font-size: 0.82rem;
-    font-weight: 900;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+  .chain-step-cell:nth-child(3n) {
+    border-right: none;
+    padding-right: 0;
+  }
+  .chain-step-cell:nth-last-child(-n+3) {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .step-seq {
+    display: block;
+    margin-bottom: 8px;
+    font-size: var(--endo-fs-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--endo-accent);
   }
   .chain-step-title {
-    font-size: 1.12rem;
-    font-weight: 800;
-    color: #1e3a47;
-    margin: 0;
+    margin: 0 0 8px;
+    font-size: var(--endo-fs-body);
+    font-weight: 700;
+    color: var(--endo-ink);
   }
   .chain-step-desc {
-    font-size: 0.95rem;
-    color: #475569;
     margin: 0;
-    line-height: 1.6;
+    font-size: var(--endo-fs-body);
+    line-height: 1.7;
+    color: var(--endo-muted);
   }
 
   /* ═══════════════════════════════════════════════════
-     7. 延伸短影音專區
+     7. EXTRA VIDEOS GRID & DISCLAIMER
   ═══════════════════════════════════════════════════ */
-  .endo-extra-videos-section {
-    margin-bottom: 48px;
-  }
   .extra-videos-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 20px;
   }
   .extra-video-card {
-    background: #ffffff;
-    border: 1.5px solid #e1edf0;
-    border-radius: 14px;
-    overflow: hidden;
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.2s ease;
-    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: transparent;
+    border: none;
     padding: 0;
-    box-shadow: 0 2px 10px rgba(74, 144, 164, 0.05);
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--endo-ink);
+    transition: transform 200ms var(--endo-ease);
   }
   .extra-video-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(74, 144, 164, 0.12);
-    border-color: #4a90a4;
+    transform: translateY(-2px);
   }
   .extra-thumb {
-    position: relative;
     width: 100%;
-    padding-bottom: 56.25%;
-    background: #0f172a;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
     overflow: hidden;
+    background-color: var(--endo-dark);
   }
   .extra-thumb img {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
+    display: block;
+    transition: transform 240ms var(--endo-ease), opacity 240ms var(--endo-ease);
   }
   .extra-video-card:hover .extra-thumb img {
-    transform: scale(1.05);
-  }
-  .hover-play-btn {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    background: rgba(0, 0, 0, 0.75);
-    color: #ffffff;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
+    transform: scale(1.04);
+    opacity: 0.92;
   }
   .extra-info {
-    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
   .extra-cat {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 800;
-    color: #4a90a4;
-    background: #eef7f9;
-    padding: 2px 8px;
-    border-radius: 4px;
-    margin-bottom: 4px;
+    font-size: var(--endo-fs-sm);
+    font-weight: 600;
+    color: var(--endo-accent);
   }
   .extra-title {
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: #1e3a47;
-    margin-bottom: 4px;
+    margin: 0;
+    font-size: var(--endo-fs-body);
+    font-weight: 700;
     line-height: 1.35;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    color: var(--endo-ink);
   }
   .extra-desc {
-    font-size: 0.92rem;
-    color: #475569;
     margin: 0;
+    font-size: var(--endo-fs-sm);
+    line-height: 1.55;
+    color: var(--endo-muted);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    line-height: 1.6;
   }
 
-  /* ═══════════════════════════════════════════════════
-     8. 頁底資訊
-  ═══════════════════════════════════════════════════ */
   .endo-page-disclaimer {
-    background: #f0f7f9;
-    border: 1px solid #d8e8ed;
-    border-radius: 14px;
-    padding: 20px 24px;
-    text-align: center;
-    font-size: 0.96rem;
-    color: #475569;
-    line-height: 1.7;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--endo-border);
+    max-width: 68ch;
+  }
+  .endo-page-disclaimer p {
+    margin: 0 0 6px;
+    font-size: var(--endo-fs-sm);
+    line-height: 1.65;
+    color: var(--endo-muted);
+  }
+  .endo-page-disclaimer p:last-child {
+    margin-bottom: 0;
   }
 
   /* ═══════════════════════════════════════════════════
-     RWD 響應式微調 (手機版 & Wix iframe 深度優化，防止橫向溢出與截斷)
+     RESPONSIVE BREAKPOINTS
   ═══════════════════════════════════════════════════ */
-  @media (max-width: 860px) {
-    .showcase-container {
-      grid-template-columns: minmax(0, 1fr) !important;
-      padding: 12px 10px !important;
-      gap: 14px !important;
-      border-radius: 14px !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-      overflow: hidden !important;
+  @media (max-width: 960px) {
+    .endo-index-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .player-main-card,
-    .showcase-playlist {
-      min-width: 0 !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-      overflow: hidden !important;
+    .endo-index-cell:nth-child(2) {
+      border-right: none;
     }
-    .control-grid,
-    .diet-cards-grid,
-    .med-reminder-grid {
-      grid-template-columns: minmax(0, 1fr) !important;
-      gap: 12px !important;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .endoscopy-special-container {
-      padding: 8px 4px 36px !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-      overflow-x: hidden !important;
-    }
-    .endo-hero {
-      padding: 20px 14px !important;
-      border-radius: 14px !important;
-      margin-bottom: 20px !important;
-    }
-    .endo-hero-title {
-      font-size: 1.65rem !important;
-      line-height: 1.35 !important;
-      margin-bottom: 16px !important;
-      text-wrap: balance !important;
-      word-break: keep-all !important;
-      overflow-wrap: break-word !important;
-    }
-    .anchor-btn {
-      padding: 7px 13px !important;
-      font-size: 0.92rem !important;
-    }
-    .features-grid {
-      grid-template-columns: minmax(0, 1fr) !important;
-      gap: 14px !important;
-    }
-    .feature-card {
-      padding: 20px 18px !important;
-    }
-    .card-title {
-      font-size: 1.35rem !important;
-      margin-bottom: 8px !important;
-    }
-    .card-desc {
-      font-size: 1.08rem !important;
-      line-height: 1.75 !important;
-    }
-    .drug-tabs {
-      grid-template-columns: minmax(0, 1fr) !important;
-      gap: 12px !important;
-    }
-    .calc-control-card, .schedule-result-card {
-      padding: 16px 12px !important;
-      border-radius: 14px !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-      overflow: hidden !important;
-    }
-    .main-heading {
-      font-size: 1.45rem !important;
-      line-height: 1.35 !important;
-      text-wrap: balance !important;
-      word-break: keep-all !important;
-      overflow-wrap: break-word !important;
-    }
-    .desc-heading {
-      font-size: 1.0rem !important;
-      line-height: 1.65 !important;
-      text-wrap: balance !important;
-      word-break: keep-all !important;
-      overflow-wrap: break-word !important;
+    .endo-index-cell:nth-child(1),
+    .endo-index-cell:nth-child(2) {
+      border-bottom: 1px solid var(--endo-border);
     }
     .showcase-container {
-      padding: 12px 10px !important;
-      border-radius: 14px !important;
-      margin-left: 0 !important;
-      margin-right: 0 !important;
+      grid-template-columns: minmax(0, 1fr);
     }
-    .video-responsive-wrap {
-      border-radius: 10px !important;
-    }
-    .player-info-bar {
-      padding: 10px 0 !important;
-      word-break: break-word !important;
-    }
-    .player-active-title {
-      font-size: 1.25rem !important;
-      line-height: 1.35 !important;
-      word-break: break-word !important;
-    }
-    .player-active-desc {
-      font-size: 0.98rem !important;
-      line-height: 1.6 !important;
-      word-break: break-word !important;
-    }
-    .playlist-header h4 {
-      font-size: 0.98rem !important;
-      word-break: break-word !important;
-      white-space: normal !important;
-    }
-    .playlist-item {
-      padding: 8px 8px !important;
-      gap: 8px !important;
-      border-radius: 10px !important;
-      width: 100% !important;
-      box-sizing: border-box !important;
-      overflow: hidden !important;
-    }
-    .item-thumb-wrap {
-      width: 80px !important;
-      height: 45px !important;
-      flex-shrink: 0 !important;
-      border-radius: 6px !important;
-    }
-    .item-meta {
-      min-width: 0 !important;
-      flex: 1 !important;
-      overflow: hidden !important;
-    }
-    .item-title {
-      font-size: 0.95rem !important;
-      line-height: 1.35 !important;
-      white-space: nowrap !important;
-      overflow: hidden !important;
-      text-overflow: ellipsis !important;
-    }
-    .item-desc {
-      font-size: 0.85rem !important;
-      line-height: 1.35 !important;
-      display: -webkit-box !important;
-      -webkit-line-clamp: 1 !important;
-      -webkit-box-orient: vertical !important;
-      overflow: hidden !important;
+    .control-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
     }
     .steps-chain-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-      gap: 8px !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .chain-step-card {
-      padding: 12px 10px !important;
-      gap: 6px !important;
+    .chain-step-cell,
+    .chain-step-cell:not(:nth-child(3n+1)),
+    .chain-step-cell:nth-child(3n) {
+      padding: 24px 20px 24px 0;
+      border-right: 1px solid var(--endo-border);
+      border-bottom: 1px solid var(--endo-border);
     }
-    .step-card-header {
-      gap: 6px !important;
+    .chain-step-cell:nth-child(even) {
+      padding-left: 20px;
+      padding-right: 0;
+      border-right: none;
     }
-    .step-badge-num {
-      width: 22px !important;
-      height: 22px !important;
-      font-size: 0.78rem !important;
-      border-radius: 5px !important;
-    }
-    .chain-step-title {
-      font-size: 0.98rem !important;
-      line-height: 1.3 !important;
-    }
-    .chain-step-desc {
-      font-size: 0.88rem !important;
-      line-height: 1.5 !important;
+    .chain-step-cell:nth-last-child(-n+2) {
+      border-bottom: none;
+      padding-bottom: 0;
     }
     .extra-videos-grid {
-      grid-template-columns: minmax(0, 1fr) !important;
-      gap: 12px !important;
-    }
-    .timeline-nodes-wrap {
-      padding-left: 18px !important;
-      gap: 12px !important;
-    }
-    .timeline-nodes-wrap::before {
-      left: 4px !important;
-    }
-    :global(.endo-timeline-item) {
-      padding: 12px 12px !important;
-    }
-    :global(.endo-timeline-item::before) {
-      left: -20px !important;
-      width: 12px !important;
-      height: 12px !important;
-      border-width: 2.5px !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 380px) {
-    .steps-chain-grid {
-      grid-template-columns: minmax(0, 1fr) !important;
+  @media (max-width: 768px) {
+    .endo-hero {
+      margin-top: 0;
+      padding: 40px 18px 0;
+    }
+    .endo-hero-title {
+      font-size: 2rem;
+    }
+    .endo-hero-subtitle {
+      margin-bottom: 28px;
+    }
+    .endo-band,
+    .endo-video-band {
+      padding: 48px 18px;
+    }
+    .features-grid,
+    .diet-compare-grid,
+    .med-reminder-grid,
+    .drug-segmented {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .feature-cell,
+    .feature-cell:nth-child(even),
+    .med-cell,
+    .med-cell:nth-child(even) {
+      padding: 22px 0;
+      border-right: none;
+      border-bottom: 1px solid var(--endo-border);
+    }
+    .feature-cell:last-child,
+    .med-cell:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .drug-tab-label {
+      border-right: none;
+      border-bottom: 1px solid rgba(15, 36, 44, 0.14);
+    }
+    .drug-tab-label:last-child {
+      border-bottom: none;
+    }
+    .schedule-result-sheet {
+      padding: 22px 18px;
+    }
+    .steps-chain-grid,
+    .extra-videos-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .chain-step-cell,
+    .chain-step-cell:nth-child(even),
+    .chain-step-cell:not(:nth-child(3n+1)),
+    .chain-step-cell:nth-child(3n) {
+      padding: 20px 0;
+      border-right: none;
+      border-bottom: 1px solid var(--endo-border);
+    }
+    .chain-step-cell:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
     .quick-chips {
-      flex-direction: column !important;
-      align-items: stretch !important;
+      width: 100%;
     }
     .btn-chip {
-      text-align: center !important;
+      flex: 1;
+      text-align: center;
+      padding: 8px 6px;
     }
     .result-actions {
-      flex-direction: column !important;
-      width: 100% !important;
+      width: 100%;
     }
     .btn-tool-action {
-      justify-content: center !important;
-      width: 100% !important;
+      flex: 1;
+      text-align: center;
     }
   }
 
-  /* 列印樣式 */
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .endoscopy-special-container * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
+  /* Print styles */
   @media print {
-    .endo-hero, .endo-features-section, .endo-video-showcase, .calc-control-card, .endo-flow-section, .endo-extra-videos-section, .result-actions {
+    .endo-hero,
+    .endo-features-section,
+    .endo-video-band,
+    .calc-control-panel,
+    .endo-flow-section,
+    .endo-extra-videos-section,
+    .result-actions {
       display: none !important;
     }
-    .schedule-result-card {
+    .schedule-result-sheet {
       border: 1px solid #000000 !important;
-      box-shadow: none !important;
     }
   }
 </style>
