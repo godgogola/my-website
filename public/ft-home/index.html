@@ -696,6 +696,14 @@
       padding: 8px 4px;
     }
 
+    .schedule-table-container .clinic-table thead th:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background-color: var(--bg-subtle);
+      box-shadow: inset -1px 0 0 var(--border-subtle), inset 0 -1px 0 var(--border-strong);
+    }
+
     @media (min-width: 768px) {
       .schedule-table-container .clinic-table thead th {
         padding: 9px 4px;
@@ -730,9 +738,13 @@
 
     .schedule-table-container .room-col {
       width: 64px;
+      position: sticky;
+      left: 0;
+      z-index: 2;
       background-color: var(--bg-page);
       font-weight: 700;
       color: var(--text-secondary);
+      box-shadow: inset -1px 0 0 var(--border-subtle);
     }
 
     .schedule-table-container .clinic-table td.time-slot {
@@ -2409,6 +2421,7 @@
       }
 
       updateClinicAlertAndLiveStatus();
+      scrollVisibleScheduleToToday();
       notifyParentHeight();
     };
 
@@ -2789,15 +2802,45 @@
       return html;
     }
 
+    function scrollScheduleToToday(containerEl) {
+      if (!containerEl) return;
+      var scrollEl = containerEl.closest ? containerEl.closest('.schedule-scroll') : containerEl.parentElement;
+      if (!scrollEl || scrollEl.dataset.userScrolled === '1') return;
+      if (scrollEl.clientWidth === 0) return;
+      var maxScroll = scrollEl.scrollWidth - scrollEl.clientWidth;
+      if (maxScroll <= 1) return;
+      var todayTh = containerEl.querySelector('thead th.today-th');
+      if (!todayTh) return;
+      var scrollRect = scrollEl.getBoundingClientRect();
+      var thRect = todayTh.getBoundingClientRect();
+      var stickyCol = containerEl.querySelector('thead th:first-child');
+      var stickyWidth = stickyCol ? stickyCol.getBoundingClientRect().width : 0;
+      var targetLeft = scrollEl.scrollLeft + (thRect.left - (scrollRect.left + scrollEl.clientLeft)) - stickyWidth;
+      scrollEl.scrollLeft = Math.max(0, Math.min(Math.round(targetLeft), maxScroll));
+      scrollEl.dataset.todayScrolled = '1';
+    }
+
+    function scrollVisibleScheduleToToday() {
+      var activePanel = document.querySelector('.clinic-panel.active');
+      if (!activePanel) return;
+      var container = activePanel.querySelector('.schedule-table-container');
+      if (!container) return;
+      requestAnimationFrame(function() {
+        scrollScheduleToToday(container);
+      });
+    }
+
     function renderScheduleTables() {
       if (!cachedScheduleData) return;
       var toyotaEl = document.getElementById('schedule-toyota');
       if (toyotaEl && cachedScheduleData['豐田']) {
         toyotaEl.innerHTML = buildScheduleTable(cachedScheduleData['豐田'], '豐田');
+        requestAnimationFrame(function() { scrollScheduleToToday(toyotaEl); });
       }
       var renaiEl = document.getElementById('schedule-renai');
       if (renaiEl && cachedScheduleData['豐田仁愛']) {
         renaiEl.innerHTML = buildScheduleTable(cachedScheduleData['豐田仁愛'], '豐田仁愛');
+        requestAnimationFrame(function() { scrollScheduleToToday(renaiEl); });
       }
     }
 
@@ -3200,6 +3243,15 @@
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.schedule-scroll').forEach(function(scrollEl) {
+        var markUserScrolled = function() {
+          scrollEl.dataset.userScrolled = '1';
+        };
+        scrollEl.addEventListener('touchstart', markUserScrolled, { passive: true });
+        scrollEl.addEventListener('pointerdown', markUserScrolled, { passive: true });
+        scrollEl.addEventListener('wheel', markUserScrolled, { passive: true });
+      });
+
       updateClinicAlertAndLiveStatus();
       initSchedule();
       initNews();
@@ -3208,7 +3260,14 @@
       initScrollChrome();
       initParallaxStages();
       notifyParentHeight();
-      window.addEventListener('resize', notifyParentHeight);
+      window.addEventListener('resize', function() {
+        notifyParentHeight();
+        var activePanel = document.querySelector('.clinic-panel.active');
+        var scrollEl = activePanel ? activePanel.querySelector('.schedule-scroll') : null;
+        if (scrollEl && !scrollEl.dataset.todayScrolled && !scrollEl.dataset.userScrolled) {
+          scrollVisibleScheduleToToday();
+        }
+      });
       if (typeof ResizeObserver !== 'undefined') {
         var ro = new ResizeObserver(notifyParentHeight);
         ro.observe(document.body);
