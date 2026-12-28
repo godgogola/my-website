@@ -78,6 +78,19 @@ export function getVideoSectionType(category: string): 'medical' | 'book' {
 
 export const videos: VideoItem[] = [
   {
+    id: 'KsekvukLSVk',
+    title: '早上喝葡萄柚汁、晚上吃降血脂藥安全嗎？錯開時間照樣濃度暴衝15倍！醫師揭Statin安全替代清單｜黃冠智醫師',
+    description: '門診常有患者問：「我早上喝葡萄柚汁，晚上才吃降血脂藥，錯開時間應該就安全了吧？」其實完全沒效！這個交互作用會讓小腸代謝酵素被不可逆地鎖死，就算間隔一整天依然有風險。葡萄柚、文旦、白柚都會影響，快看醫師解析哪些 Statin 最安全！',
+    category: '高血脂',
+    duration: '0:33',
+    url: 'https://www.youtube.com/watch?v=KsekvukLSVk',
+    featured: true,
+    order: 1,
+    thumbnail: '/images/【Statin】降血脂藥和葡萄柚汁的交互作用.webp',
+    articleSlug: 'statin降血脂藥和葡萄柚汁的交互作用',
+    articleTitle: '【Statin】降血脂藥和葡萄柚汁的交互作用',
+  },
+  {
     id: 'clqi2V-WO6s',
     title: '膽固醇高沒症狀，能晚點再吃藥嗎？30年追蹤實證：降血脂藥早期治療的「遺產效應」｜黃冠智醫師',
     description: '門診常有患者問：「膽固醇偏高但身體沒有不舒服，能不能等以後再吃藥？」但高膽固醇造成的動脈硬化，在早期往往沒有症狀。2026 年 12 月《JAMA》長達 30 年追蹤研究證實，早期使用降血脂藥能帶來持續護心的「遺產效應」，大幅降低未來心血管死亡與心肌梗塞風險！',
