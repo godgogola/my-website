@@ -78,6 +78,19 @@ export function getVideoSectionType(category: string): 'medical' | 'book' {
 
 export const videos: VideoItem[] = [
   {
+    id: 'lAk5gXYBNmo',
+    title: '壞膽固醇沒達標，為何醫師不直接把藥加倍？破解降血脂「6%法則」：雙管齊下多降24%更少副作用｜黃冠智醫師',
+    description: '我們體內的壞膽固醇（LDL-C）約有七成由肝臟自行製造、另外約三成從小腸吸收。很多病友在回診時會好奇：「壞膽固醇還沒達標，為什麼醫師不直接把原本的藥劑量加倍？」其實背後有一個關鍵的「6%法則」：單靠加倍劑量只多降約 4%–6%，改採雙管齊下搭配不同機轉藥物反而能多降約 18%–24%！',
+    category: '高血脂',
+    duration: '0:33',
+    url: 'https://www.youtube.com/watch?v=lAk5gXYBNmo',
+    featured: true,
+    order: 1,
+    thumbnail: '/images/6法則_為什麼壞膽固醇沒達標，醫師不直接把藥加倍.webp',
+    articleSlug: '6-法則_為什麼壞膽固醇沒達標醫師不直接把藥加倍',
+    articleTitle: '6% 法則_為什麼壞膽固醇沒達標，醫師不直接把藥加倍？',
+  },
+  {
     id: 'KsekvukLSVk',
     title: '早上喝葡萄柚汁、晚上吃降血脂藥安全嗎？錯開時間照樣濃度暴衝15倍！醫師揭Statin安全替代清單｜黃冠智醫師',
     description: '門診常有患者問：「我早上喝葡萄柚汁，晚上才吃降血脂藥，錯開時間應該就安全了吧？」其實完全沒效！這個交互作用會讓小腸代謝酵素被不可逆地鎖死，就算間隔一整天依然有風險。葡萄柚、文旦、白柚都會影響，快看醫師解析哪些 Statin 最安全！',
