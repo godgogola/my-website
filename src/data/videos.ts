@@ -78,6 +78,19 @@ export function getVideoSectionType(category: string): 'medical' | 'book' {
 
 export const videos: VideoItem[] = [
   {
+    id: 'v0JOsvv4bH0',
+    title: '糞便潛血正常還是得大腸癌？揭開隱形殺手「鋸齒狀腺瘤」：漏檢率破8成，清腸與藍光染色關鍵一次看｜黃冠智醫師',
+    description: '很多病友常疑惑：「我每年糞便潛血檢查都正常，怎麼還是會得大腸癌？」事實上，約有 20% 至 30% 的大腸癌並非源自傳統腺瘤，而是來自大腸鏡防癌盲區中的「隱形殺手」——鋸齒狀息肉症候群（SPS）。因為外觀扁平蒼白、容易漏檢，必須靠徹底清腸與藍光染色內視鏡仔細揪出！',
+    category: '內視鏡檢查',
+    duration: '0:33',
+    url: 'https://www.youtube.com/watch?v=v0JOsvv4bH0',
+    featured: true,
+    order: 1,
+    thumbnail: '/images/鋸齒狀息肉症候群（SPS）.webp',
+    articleSlug: '鋸齒狀息肉症候群sps',
+    articleTitle: '鋸齒狀息肉症候群（SPS）',
+  },
+  {
     id: 'lAk5gXYBNmo',
     title: '壞膽固醇沒達標，為何醫師不直接把藥加倍？破解降血脂「6%法則」：雙管齊下多降24%更少副作用｜黃冠智醫師',
     description: '我們體內的壞膽固醇（LDL-C）約有七成由肝臟自行製造、另外約三成從小腸吸收。很多病友在回診時會好奇：「壞膽固醇還沒達標，為什麼醫師不直接把原本的藥劑量加倍？」其實背後有一個關鍵的「6%法則」：單靠加倍劑量只多降約 4%–6%，改採雙管齊下搭配不同機轉藥物反而能多降約 18%–24%！',
