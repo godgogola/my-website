@@ -78,6 +78,19 @@ export function getVideoSectionType(category: string): 'medical' | 'book' {
 
 export const videos: VideoItem[] = [
   {
+    id: 'mlZz0KTSDgs',
+    title: '頭暈缺鐵別只顧補血！成人缺鐵性貧血最高18%潛藏腸胃腫瘤：胃鏡大腸鏡排查與正確補鐵攻略｜黃冠智醫師',
+    description: '頭暈、疲倦檢查出缺鐵性貧血，可別只顧著吃補鐵藥！成年人與停經後女性的缺鐵性貧血，最高有 18% 潛藏腸胃道腫瘤風險。務必透過胃鏡與大腸鏡雙向排查出血原因，並掌握正確補鐵與飲食搭配攻略！',
+    category: '慢性病',
+    duration: '0:33',
+    url: 'https://www.youtube.com/watch?v=mlZz0KTSDgs',
+    featured: true,
+    order: 1,
+    thumbnail: '/images/【貧血】缺鐵性貧血.webp',
+    articleSlug: '貧血缺鐵性貧血',
+    articleTitle: '【貧血】缺鐵性貧血',
+  },
+  {
     id: 'v0JOsvv4bH0',
     title: '糞便潛血正常還是得大腸癌？揭開隱形殺手「鋸齒狀腺瘤」：漏檢率破8成，清腸與藍光染色關鍵一次看｜黃冠智醫師',
     description: '很多病友常疑惑：「我每年糞便潛血檢查都正常，怎麼還是會得大腸癌？」事實上，約有 20% 至 30% 的大腸癌並非源自傳統腺瘤，而是來自大腸鏡防癌盲區中的「隱形殺手」——鋸齒狀息肉症候群（SPS）。因為外觀扁平蒼白、容易漏檢，必須靠徹底清腸與藍光染色內視鏡仔細揪出！',
