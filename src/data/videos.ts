@@ -78,6 +78,19 @@ export function getVideoSectionType(category: string): 'medical' | 'book' {
 
 export const videos: VideoItem[] = [
   {
+    id: 'WpEvNxJQjtk',
+    title: '沒減肥卻半年瘦超過5%？別高興太早！非預期體重減輕最高36%藏癌症：腸胃腫瘤、甲亢與用藥警訊全解析｜黃冠智醫師',
+    description: '沒有刻意節食或運動，半年內體重卻莫名下降超過 5%？千萬別高興太早！臨床統計顯示，非預期體重減輕最高有 36% 潛藏癌症風險，也可能是甲狀腺亢進、糖尿病或藥物副作用。快看醫師解析何時該立即檢查！',
+    category: '消化道癌症專區',
+    duration: '0:33',
+    url: 'https://www.youtube.com/watch?v=WpEvNxJQjtk',
+    featured: true,
+    order: 1,
+    thumbnail: '/images/體重減輕的原因.webp',
+    articleSlug: '體重減輕的原因',
+    articleTitle: '體重減輕的原因',
+  },
+  {
     id: 'fm1pC8nZZwA',
     title: '胃藥一吃好幾年當保養？小心「PPI」長期服用4大隱形副作用：骨鬆、缺B12、傷腎與停藥反彈全解析｜黃冠智醫師',
     description: '胃藥一吃好幾年當保養，小心不知不覺傷身！長期服用質子幫浦抑制劑（PPI）可能帶來骨質疏鬆、維生素 B12 缺乏、慢性腎臟負擔與停藥反彈等 4 大隱形副作用。如何安全評估與循序減藥？一次看懂醫師解析！',
