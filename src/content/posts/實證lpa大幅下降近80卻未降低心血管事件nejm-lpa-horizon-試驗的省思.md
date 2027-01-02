@@ -5,7 +5,7 @@ publishDate: "2026-11-09"
 draft: false
 slug: "實證lpa大幅下降近80卻未降低心血管事件nejm-lpa-horizon-試驗的省思"
 order: 21
-coverImage: "【ApoB, Lp(a), sdLDL, ApoA1】四大進階脂蛋白指標.webp"
+coverImage: "【實證】Lp(a)大幅下降近80%卻未降低心血管事件：NEJM Lp(a) HORIZON 試驗的省思.webp"
 ---
 
 
