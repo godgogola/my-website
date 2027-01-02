@@ -78,6 +78,19 @@ export function getVideoSectionType(category: string): 'medical' | 'book' {
 
 export const videos: VideoItem[] = [
   {
+    id: 'fm1pC8nZZwA',
+    title: '胃藥一吃好幾年當保養？小心「PPI」長期服用4大隱形副作用：骨鬆、缺B12、傷腎與停藥反彈全解析｜黃冠智醫師',
+    description: '胃藥一吃好幾年當保養，小心不知不覺傷身！長期服用質子幫浦抑制劑（PPI）可能帶來骨質疏鬆、維生素 B12 缺乏、慢性腎臟負擔與停藥反彈等 4 大隱形副作用。如何安全評估與循序減藥？一次看懂醫師解析！',
+    category: '藥物介紹',
+    duration: '0:33',
+    url: 'https://www.youtube.com/watch?v=fm1pC8nZZwA',
+    featured: true,
+    order: 1,
+    thumbnail: '/images/【PPI】長期服用之副作用.webp',
+    articleSlug: 'ppi長期服用之副作用',
+    articleTitle: '【PPI】長期服用之副作用',
+  },
+  {
     id: 'mlZz0KTSDgs',
     title: '頭暈缺鐵別只顧補血！成人缺鐵性貧血最高18%潛藏腸胃腫瘤：胃鏡大腸鏡排查與正確補鐵攻略｜黃冠智醫師',
     description: '頭暈、疲倦檢查出缺鐵性貧血，可別只顧著吃補鐵藥！成年人與停經後女性的缺鐵性貧血，最高有 18% 潛藏腸胃道腫瘤風險。務必透過胃鏡與大腸鏡雙向排查出血原因，並掌握正確補鐵與飲食搭配攻略！',
